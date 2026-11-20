@@ -22,6 +22,7 @@ describe('plugin contract', () => {
       'max-lines-per-callback',
       'no-complex-template-expression',
       'no-complex-v-for-source',
+      'no-reactive-composable-return',
       'no-restricted-html-elements',
       'no-template-type-assertion',
       'no-watcher-cleanup-after-await',

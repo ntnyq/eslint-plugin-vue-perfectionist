@@ -45,6 +45,8 @@ Vue 用 `key` 跨渲染识别节点。把新生成的随机数拼进 `key`，可
 
 ### 3. `no-reactive-composable-return` {#no-reactive-composable-return}
 
+已实现为 [`no-reactive-composable-return`](../rules/no-reactive-composable-return.md)。
+
 Vue 推荐组合式函数返回包含 ref 状态的普通对象，这样调用方可以解构 API 并保留响应性。有些 API 有意返回完整的响应式代理供调用方使用，因此适合作为按需启用的约定。参阅 [Vue 的组合式函数返回值指南](https://vuejs.org/guide/reusability/composables.html#return-values)和 [VueUse 编写指南](https://vueuse.org/guidelines#general)。
 
 ```ts

@@ -39,6 +39,7 @@ export const EXAMPLE_RULES: Record<string, Linter.RuleEntry> = {
   'vue-perfectionist/max-lines-per-callback': 'error',
   'vue-perfectionist/no-complex-template-expression': 'error',
   'vue-perfectionist/no-complex-v-for-source': 'error',
+  'vue-perfectionist/no-reactive-composable-return': 'error',
   'vue-perfectionist/no-restricted-html-elements': [
     'error',
     {

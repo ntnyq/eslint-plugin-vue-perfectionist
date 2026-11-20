@@ -78,6 +78,8 @@ and the [index key proposal](https://github.com/vuejs/eslint-plugin-vue/issues/3
 
 ### 3. `no-reactive-composable-return`
 
+Implemented as [`no-reactive-composable-return`](../rules/no-reactive-composable-return.md).
+
 Vue recommends returning a plain object with ref-valued state so callers can
 destructure the public API and retain reactivity. Returning a reactive proxy can
 be intentional when callers keep the object intact, so this is an opt-in

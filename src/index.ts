@@ -36,6 +36,7 @@ export type {
   NoComplexTemplateExpressionDirective,
   NoComplexTemplateExpressionOptions,
   NoComplexVForSourceOptions,
+  NoReactiveComposableReturnOptions,
   NoRestrictedHtmlElementsOptions,
   PaddingLineBetweenTagsBlankLine,
   PaddingLineBetweenTagsEntry,

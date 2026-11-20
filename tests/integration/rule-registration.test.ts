@@ -5,6 +5,13 @@ import { vueLanguageOptions } from '../helpers/rule-tester.ts'
 
 it.each([
   {
+    name: 'no-reactive-composable-return',
+    source:
+      '<script setup>function usePage() { const state = reactive({}); return state }</script>',
+    options: [{ ignoreNames: ['useLegacyPage'] }],
+    messageIds: ['unexpectedReactiveReturn'],
+  },
+  {
     name: 'require-composable-return-bindings',
     source:
       '<script setup>function usePage(target) { const count = 0; return { total: count, target, enabled: true } }</script>',

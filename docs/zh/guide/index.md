@@ -104,6 +104,9 @@ pnpm exec eslint . --fix
 使用 [require-composable-return-bindings](/zh/rules/require-composable-return-bindings)
 要求返回字段显式暴露本地绑定。默认允许改名，对内联表达式只报告、不修复。
 
+如果项目约定调用方可以直接解构组合式函数的返回值，可以返回包含 ref 的普通对象，并启用
+[no-reactive-composable-return](/zh/rules/no-reactive-composable-return)。
+
 使用 [sort-composable-body](/zh/rules/sort-composable-body) 检查具名组合式函数体的
 直接语句。它沿用 setup 排序偏好，独立于成员排序应用保守的移动修复。
 

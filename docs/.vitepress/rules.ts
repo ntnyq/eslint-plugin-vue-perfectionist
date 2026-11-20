@@ -93,6 +93,22 @@ export const RULE_DOCS: RuleDocumentation[] = [
     typeInformation: false,
   },
   {
+    name: 'no-reactive-composable-return',
+    group: 'callbacks-and-composables',
+    description: {
+      en: 'Disallow returning Vue reactive proxies directly from composables.',
+      zh: '禁止组合式函数直接返回 Vue 响应式代理。',
+    },
+    scope: 'Scripts',
+    fix: '—',
+    defaults: {
+      en: 'Report direct returns of reactive() and shallowReactive() results in named useXxx composables.',
+      zh: '报告具名 useXxx 组合式函数直接返回 reactive() 或 shallowReactive() 结果的写法。',
+    },
+    requiresOptions: false,
+    typeInformation: false,
+  },
+  {
     name: 'no-watcher-cleanup-after-await',
     group: 'callbacks-and-composables',
     description: {

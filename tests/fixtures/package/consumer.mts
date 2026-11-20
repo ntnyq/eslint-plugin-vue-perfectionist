@@ -36,6 +36,7 @@ import type {
   NoComplexTemplateExpressionDirective,
   NoComplexTemplateExpressionOptions,
   NoComplexVForSourceOptions,
+  NoReactiveComposableReturnOptions,
   NoRestrictedHtmlElementsOptions,
   PaddingLineBetweenTagsBlankLine,
   PaddingLineBetweenTagsEntry,
@@ -117,6 +118,7 @@ export interface PublicTypes {
   NoComplexTemplateExpressionDirective: NoComplexTemplateExpressionDirective
   NoComplexTemplateExpressionOptions: NoComplexTemplateExpressionOptions
   NoComplexVForSourceOptions: NoComplexVForSourceOptions
+  NoReactiveComposableReturnOptions: NoReactiveComposableReturnOptions
   NoRestrictedHtmlElementsOptions: NoRestrictedHtmlElementsOptions
   PaddingLineBetweenTagsBlankLine: PaddingLineBetweenTagsBlankLine
   PaddingLineBetweenTagsEntry: PaddingLineBetweenTagsEntry

@@ -116,6 +116,10 @@ Require explicit local fields with
 [require-composable-return-bindings](/rules/require-composable-return-bindings).
 It allows aliases by default and reports inline expressions without fixes.
 
+To keep returned state reactive when consumers destructure it, return a plain
+object of refs and enable
+[no-reactive-composable-return](/rules/no-reactive-composable-return).
+
 For direct statements inside named composables, enable
 [sort-composable-body](/rules/sort-composable-body). It shares setup sorting
 preferences and applies conservative movement fixes independently of member sorting.
