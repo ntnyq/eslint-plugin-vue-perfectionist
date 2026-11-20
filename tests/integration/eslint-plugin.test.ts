@@ -24,6 +24,7 @@ describe('plugin contract', () => {
       'no-complex-v-for-source',
       'no-restricted-html-elements',
       'no-template-type-assertion',
+      'no-watcher-cleanup-after-await',
       'padding-line-between-tags',
       'prefer-composable-options',
       'prefer-define-model',

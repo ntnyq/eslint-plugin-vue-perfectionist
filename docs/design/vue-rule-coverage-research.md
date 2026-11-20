@@ -4,111 +4,154 @@ description: Upstream coverage and boundaries for potential Vue-specific rules.
 
 # Vue Rule Coverage Research
 
-Reviewed on October 25, 2026. This is a research note, not a rule specification.
-The absence of a dedicated rule below is an inference from the current
-[official rule catalog](https://eslint.vuejs.org/rules/) and the relevant source.
-Upstream coverage should be checked again before implementation.
+Reviewed on November 20, 2026, against eslint-plugin-vue 10.12.1 and the
+repository's Vue 3.5.42 minimum. See the
+[eslint-plugin-vue rule catalog](https://eslint.vuejs.org/rules/).
 
-## Candidates with a clear upstream gap
+## Recommended candidates
 
-### Composable member grouping
+### 1. `no-watcher-cleanup-after-await`
 
-The catalog has no dedicated rule grouping state before methods with a blank line
-in composable returns or destructured results. A Vue-specific implementation needs
-an explicit composable matching policy. A function name beginning with `use` alone
-does not establish Vue semantics, and a destructured identifier alone does not
-establish whether its value is callable. Start with known local declarations or
-configured member patterns rather than assuming every `handle*` member is a method.
+Implemented as [`no-watcher-cleanup-after-await`](../rules/no-watcher-cleanup-after-await.md).
 
-### Prefer defineModel
+`onWatcherCleanup()` registers cleanup on the active watcher during its
+synchronous execution. Calling it after suspension can leave stale work running.
+The callback argument `onCleanup` is bound to the watcher and has a different
+timing contract. See [watcher cleanup in the Vue guide](https://vuejs.org/guide/essentials/watchers.html#side-effect-cleanup)
+and the [documentation discussion](https://github.com/vuejs/docs/issues/3222).
 
-Vue recommends `defineModel()` for component two-way bindings starting in Vue 3.4.
-Its expansion includes the corresponding prop and update event.
-[Component v-model](https://vuejs.org/guide/components/v-model.html).
+Report a resolved Vue `onWatcherCleanup` call after an `await` in the same
+identified `watch`, `watchEffect`, `watchPostEffect`, or `watchSyncEffect`
+callback. Start with inline callbacks and paths where suspension is certain.
+Support Vue import aliases and distinguish the callback's `onCleanup` binding.
+Report without a fix because moving the call can change which resources are
+available and when they are disposed.
 
-Upstream `prefer-v-model` handles the consuming template's binding and update
-listener pair. Its visitor does not inspect child-side prop and emit declarations.
-A separate rule could suggest replacing a simple child-side model bridge with
-`defineModel`, preserving required/default options, types, and other emits.
-Automatic conversion requires additional analysis when setters transform values,
-trigger side effects, or update multiple fields.
-[Rule source](https://github.com/vuejs/eslint-plugin-vue/blob/master/lib/rules/prefer-v-model.ts).
+```ts
+watch(source, async () => {
+  const resource = await openResource()
+  onWatcherCleanup(() => resource.close())
+})
+```
 
-### defineModel name casing
+Upstream `no-watch-after-await` and `no-restricted-call-after-await` check
+registration or configured calls in component `setup()`. In 10.12.1,
+configuring the latter to restrict `onWatcherCleanup` reports a call after
+`await` in `setup()` itself and accepts the watcher callback above. See
+[`no-watch-after-await`](https://eslint.vuejs.org/rules/no-watch-after-await.html)
+and [`no-restricted-call-after-await` source](https://github.com/vuejs/eslint-plugin-vue/blob/v10.12.1/lib/rules/no-restricted-call-after-await.ts).
 
-`prop-name-casing` registers an `onDefinePropsEnter` visitor and an Options API
-props visitor. It does not register `onDefineModelEnter`, so its existing prop
-name check does not enforce the string argument of `defineModel`.
-[Rule source](https://github.com/vuejs/eslint-plugin-vue/blob/master/lib/rules/prop-name-casing.ts).
+### 2. `no-unstable-v-for-key`
 
-A rule could enforce a convention for explicit model names, independently of
-template attribute casing. Changing a model name changes the component contract;
-an automatic single-file rename cannot assume all consumers are updated.
+Vue uses keys to track node identity across renders. A key that includes a fresh
+random value can replace a row and discard its local component or DOM state on
+re-render. See [list identity in the Vue guide](https://vuejs.org/guide/essentials/list.html#maintaining-state-with-key)
+and [the `key` API](https://vuejs.org/api/built-in-special-attributes.html#key).
 
-### Template expression complexity
+Check the `:key` on the element or `<template>` that owns the `v-for`. Start
+with direct calls to the unshadowed template globals `Math.random()` and
+`Date.now()` evaluated as part of the key, including interpolations and
+concatenation. A fresh `Symbol(item.id)` is another candidate. Leave item IDs
+assigned when data is created and deliberate resets outside the loop alone.
+Keep index keys out of scope and report without a fix because the rule cannot
+choose a domain ID. See [Vue 3.5.42's template globals](https://github.com/vuejs/core/blob/v3.5.42/packages/shared/src/globalsAllowList.ts).
 
-The catalog does not include a dedicated expression complexity budget.
-`vue/no-restricted-syntax` can already ban AST expression shapes in templates;
-a new rule should add configurable thresholds and focused diagnostics rather
-than duplicate a selector restriction.
-[Template syntax restriction documentation](https://eslint.vuejs.org/rules/no-restricted-syntax.html).
+```vue
+<template>
+  <Row
+    v-for="item in items"
+    :key="`${item.id}-${Math.random()}`"
+    :item
+  />
+</template>
+```
 
-Keep this rule scoped to conditions and bindings, leaving `v-for` source
-expressions to `no-complex-v-for-source`. Expressions depending on slot or loop
-locals cannot always be moved to component-level computed values, so the rule
-should not blindly recommend or automatically perform that extraction.
+`require-v-for-key` checks key presence. `valid-v-for` requires the key to use a
+loop variable, so it already catches a bare `:key="Math.random()"` on that
+basis. The composite key above uses `item.id` and still changes identity. It
+passes those two checks and `no-v-for-template-key-on-child` in eslint-plugin-vue
+10.12.1. Index keys have a separate proposal. See
+[`require-v-for-key`](https://eslint.vuejs.org/rules/require-v-for-key.html),
+[`valid-v-for`](https://eslint.vuejs.org/rules/valid-v-for.html),
+[`no-v-for-template-key-on-child`](https://eslint.vuejs.org/rules/no-v-for-template-key-on-child.html),
+and the [index key proposal](https://github.com/vuejs/eslint-plugin-vue/issues/3031).
 
-## Overlaps and lower-priority directions
+### 3. `no-reactive-composable-return`
 
-| Direction                          | Coverage and boundary                                                                                                                                                                                                                          |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ref or computed variable naming    | No dedicated Composition API naming rule appears in the upstream catalog. Check this plugin's existing naming rules before adding another.                                                                                                     |
-| Invalid watch source               | `no-watch-after-await` checks registration timing. `no-ref-object-reactivity-loss` already catches same-scope reads of known refs, overlapping the usual `watch(count.value, callback)` mistake. A new rule needs a narrower demonstrated gap. |
-| Deep prop mutation through v-model | Already covered by `vue/no-mutating-props` with its default `shallowOnly: false`; its tests include nested `v-model` targets.                                                                                                                  |
+Vue recommends returning a plain object with ref-valued state so callers can
+destructure the public API and retain reactivity. Returning a reactive proxy can
+be intentional when callers keep the object intact, so this is an opt-in
+convention. See [Vue's composable return guidance](https://vuejs.org/guide/reusability/composables.html#return-values)
+and [VueUse's authoring guidelines](https://vueuse.org/guidelines#general).
 
-The overlap conclusions follow the
-[watch timing documentation](https://eslint.vuejs.org/rules/no-watch-after-await.html),
-[ref-loss implementation](https://github.com/vuejs/eslint-plugin-vue/blob/master/lib/rules/no-ref-object-reactivity-loss.ts),
-[prop mutation documentation](https://eslint.vuejs.org/rules/no-mutating-props.html),
-and [prop mutation tests](https://github.com/vuejs/eslint-plugin-vue/blob/master/tests/lib/rules/no-mutating-props.test.ts).
+```ts
+function useCounter() {
+  return reactive({ count: 0 })
+}
+```
 
-## Further candidates
+Reuse the existing composable selection policy. Start with direct returns of
+Vue's `reactive()` or `shallowReactive()`, plus unchanged local bindings whose
+initializers establish that origin. Allow return objects that contain refs,
+including a field that deliberately exposes a reactive object. Report without a
+fix because migrating an existing return can change consumer access patterns.
+The local `require-composable-return-bindings` rule checks fields in returned
+object literals. Upstream `no-ref-object-reactivity-loss` checks reads of known
+refs. See [`require-composable-return-bindings`](../rules/require-composable-return-bindings.md)
+and [`no-ref-object-reactivity-loss`](https://eslint.vuejs.org/rules/no-ref-object-reactivity-loss.html).
 
-These are additional opt-in directions, rather than confirmed implementation
-requirements. No dedicated counterpart appears in the upstream catalog.
+### 4. `no-eager-composable-input-normalization`
 
-- **Watch source style:** Prefer an array of independent sources over a getter
-  returning an array, for example `watch([first, second], callback)` instead of
-  `watch(() => [first.value, second.value], callback)`. Report without automatic
-  fixes: the getter's array identity and multiple-source value comparisons can
-  produce different callback behavior, and the first old value with `immediate`
-  differs. See the [watch implementation](https://github.com/vuejs/core/blob/main/packages/reactivity/src/watch.ts).
-- **Composable cleanup:** Suggest `onScopeDispose` for reusable, scope-owned
-  resource cleanup currently registered with `onUnmounted`. Exclude DOM lifecycle
-  work and code intentionally tied to component unmounting; stopping a scope can
-  occur before component unmounting. Vue documents this API as a replacement
-  that avoids component coupling in composables. See
-  [onScopeDispose](https://vuejs.org/api/reactivity-advanced.html#onscopedispose).
-- **Template event handler names:** Check local functions actually referenced by
-  template events against a configurable pattern such as `handle*`, with
-  `allowNames` exceptions such as `fetchData`. Skip unresolved, imported,
-  object-member, and slot-provided functions. Upstream checks handler expression
-  style, not identifier names. See
-  [v-on-handler-style](https://eslint.vuejs.org/rules/v-on-handler-style.html).
-- **Typed injection keys:** Require Vue `provide` and `inject` calls to use
-  `InjectionKey<T>` symbols, with exceptions for external string-key contracts.
-  Confirming the type of imported keys requires type information; rejecting only
-  string literals is a narrower syntax policy. Vue supports both forms. See
-  [typing provide/inject](https://vuejs.org/guide/typescript/composition-api.html#typing-provide-inject).
-- **Watch effect aliases, lower priority:** Prefer `watchPostEffect` or
-  `watchSyncEffect` for static `watchEffect` options containing `flush: 'post'`
-  or `flush: 'sync'`. Vue defines these APIs as aliases. Preserve other options
-  and skip ambiguous spreads or duplicate keys. See
-  [watchPostEffect](https://vuejs.org/api/reactivity-core.html#watchposteffect).
+Vue's adaptable composable example calls `toValue()` during an effect so that a
+ref or getter input can be tracked. Normalizing the input before the effect and
+closing over a scalar result captures a single value. See
+[Vue's composable input guidance](https://vuejs.org/guide/reusability/composables.html#input-arguments)
+and [the `toValue()` API](https://vuejs.org/api/reactivity-utilities.html#tovalue).
 
-Do not add a separate `no-expose-ref-value` rule for the typical
-`defineExpose({ count: count.value })` case: the existing ref-loss implementation
-already reports same-scope reads of known refs. It distinguishes reads inside
-ordinary function bodies through its scope tracking. A new rule needs a proven
-recognition gap before it adds value. See the
-[ref-loss implementation](https://github.com/vuejs/eslint-plugin-vue/blob/master/lib/rules/no-ref-object-reactivity-loss.ts).
+```ts
+function useRequest(source: MaybeRefOrGetter<string>) {
+  const url = toValue(source)
+  watchEffect(() => fetch(url))
+}
+```
+
+Start with a selected composable, an explicitly annotated Vue
+`MaybeRefOrGetter` scalar parameter, and an unchanged local binding initialized
+by Vue's `toValue()` outside a known effect. Require evidence that an identified
+effect closes over the binding. For `watch()`, inspect its source getter since
+its callback reads do not establish dependencies. Allow intentional one-shot
+normalization outside effects. Report without a fix because moving
+normalization changes evaluation timing and may re-evaluate a getter.
+The example passes the upstream prop and ref reactivity loss checks in
+eslint-plugin-vue 10.12.1. See [`no-setup-props-reactivity-loss`](https://eslint.vuejs.org/rules/no-setup-props-reactivity-loss.html)
+and [`no-ref-object-reactivity-loss`](https://eslint.vuejs.org/rules/no-ref-object-reactivity-loss.html).
+
+## Existing coverage and deferred ideas
+
+- The repository already covers composable return and destructuring order,
+  child-side `defineModel` migrations and model name casing, template expression
+  complexity, composable cleanup scope, typed injection keys, and
+  `watchEffect` alias style. See the [plugin rule catalog](../rules/).
+- Passing a destructured prop directly to a composable from the root of
+  `<script setup>` already overlaps
+  [`no-setup-props-reactivity-loss`](https://eslint.vuejs.org/rules/no-setup-props-reactivity-loss.html).
+  Vue also diagnoses direct use of a destructured prop as a `watch()` source.
+  A broader argument rule would need evidence that the specific parameter is
+  intended to stay reactive. See
+  [passing destructured props to functions](https://vuejs.org/guide/components/props.html#passing-destructured-props-into-functions).
+- `no-define-model-default` and `require-explicit-slots` already have dedicated
+  [upstream rules](https://eslint.vuejs.org/rules/). The local
+  [`require-component-slots`](../rules/require-component-slots.md) checks
+  configured slots at component usage sites.
+- An array of independent `watch()` sources and a getter returning an array can
+  differ in callback frequency and the initial old value. Treat a preference as
+  opt-in style guidance and avoid automatic conversion. See
+  [the watcher implementation](https://github.com/vuejs/core/blob/main/packages/reactivity/src/watch.ts).
+- A configurable naming convention for local template event handlers could
+  complement [`v-on-handler-style`](https://eslint.vuejs.org/rules/v-on-handler-style.html).
+  Limit it to resolved local declarations so imported, member, and slot-provided
+  handlers can retain their existing names.
+- Upstream [`no-mutating-props`](https://eslint.vuejs.org/rules/no-mutating-props.html)
+  covers deep prop mutation, including nested `v-model` targets. A same-scope
+  `defineExpose({ count: count.value })` read of a known ref overlaps
+  [`no-ref-object-reactivity-loss`](https://eslint.vuejs.org/rules/no-ref-object-reactivity-loss.html).

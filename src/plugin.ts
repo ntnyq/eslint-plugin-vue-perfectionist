@@ -12,6 +12,7 @@ import { noComplexTemplateExpression } from './rules/no-complex-template-express
 import { noComplexVForSource } from './rules/no-complex-v-for-source.ts'
 import { noRestrictedHtmlElements } from './rules/no-restricted-html-elements.ts'
 import { noTemplateTypeAssertion } from './rules/no-template-type-assertion.ts'
+import { noWatcherCleanupAfterAwait } from './rules/no-watcher-cleanup-after-await.ts'
 import { paddingLineBetweenTags } from './rules/padding-line-between-tags.ts'
 import { preferComposableOptions } from './rules/prefer-composable-options.ts'
 import { preferDefineModel } from './rules/prefer-define-model.ts'
@@ -54,6 +55,7 @@ export const rules = {
   'no-complex-v-for-source': noComplexVForSource,
   'no-restricted-html-elements': noRestrictedHtmlElements,
   'no-template-type-assertion': noTemplateTypeAssertion,
+  'no-watcher-cleanup-after-await': noWatcherCleanupAfterAwait,
   'padding-line-between-tags': paddingLineBetweenTags,
   'prefer-composable-options': preferComposableOptions,
   'prefer-define-model': preferDefineModel,

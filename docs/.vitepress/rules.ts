@@ -93,6 +93,22 @@ export const RULE_DOCS: RuleDocumentation[] = [
     typeInformation: false,
   },
   {
+    name: 'no-watcher-cleanup-after-await',
+    group: 'callbacks-and-composables',
+    description: {
+      en: 'Disallow calling onWatcherCleanup after await in inline Vue watcher callbacks.',
+      zh: '禁止在 Vue 内联侦听回调的 await 之后调用 onWatcherCleanup。',
+    },
+    scope: 'Scripts',
+    fix: '—',
+    defaults: {
+      en: 'Report cleanup registration when every path reaching it has awaited.',
+      zh: '到达清理注册的每条路径均已执行 await 时报告。',
+    },
+    requiresOptions: false,
+    typeInformation: false,
+  },
+  {
     name: 'prefer-composable-options',
     group: 'callbacks-and-composables',
     description: {

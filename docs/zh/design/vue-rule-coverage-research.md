@@ -4,50 +4,75 @@ description: 潜在 Vue 专用规则的上游覆盖情况及边界。
 
 # Vue 规则覆盖调研 {#vue-rule-coverage-research}
 
-审查日期：2026 年 10 月 25 日。这是调研记录，不是规则规范。下文“没有专用规则”的结论根据当时的[官方规则目录](https://eslint.vuejs.org/rules/)及相关源码推断，实施前应再次检查上游覆盖。
+2026 年 11 月 20 日，对照了 eslint-plugin-vue 10.12.1 和仓库支持的最低 Vue 版本 3.5.42。参阅 [eslint-plugin-vue 规则目录](https://eslint.vuejs.org/rules/)。
 
-## 上游存在明确空缺的候选 {#candidates-with-a-clear-upstream-gap}
+## 推荐候选 {#recommended-candidates}
 
-### 组合式函数成员分组 {#composable-member-grouping}
+### 1. `no-watcher-cleanup-after-await` {#no-watcher-cleanup-after-await}
 
-目录中没有在组合式函数返回值或解构结果中，将状态放在方法前并用空行分隔的专用规则。Vue 实现需显式的组合式函数匹配策略。仅以 `use` 开头不能确定 Vue 语义，仅有解构标识符不能证明值可调用。应从已知本地声明或配置成员模式开始，而非假定全部 `handle*` 都是方法。
+已实现为 [`no-watcher-cleanup-after-await`](../rules/no-watcher-cleanup-after-await.md)。
 
-### 优先使用 defineModel {#prefer-definemodel}
+`onWatcherCleanup()` 在侦听器同步执行时，将清理函数注册到当前侦听器。异步暂停后再调用，可能使已经失效的任务继续运行。回调参数 `onCleanup` 已绑定到对应的侦听器实例，具有不同的时序约束。参阅 [Vue 侦听器清理指南](https://vuejs.org/guide/essentials/watchers.html#side-effect-cleanup)和[文档讨论](https://github.com/vuejs/docs/issues/3222)。
 
-Vue 从 3.4 起推荐用 `defineModel()` 实现组件双向绑定，其展开包含对应 prop 和更新事件。参阅[组件 v-model](https://vuejs.org/guide/components/v-model.html)。
+检查同一个 Vue `watch`、`watchEffect`、`watchPostEffect` 或 `watchSyncEffect` 回调中，在 `await` 之后调用 Vue 的 `onWatcherCleanup` 的情况。首版支持内联回调、导入别名，以及能确定已经执行过 `await` 的路径。回调参数 `onCleanup` 可以正常使用。仅报告，因为移动调用可能改变清理时机，也可能引用尚未创建的资源。
 
-上游 `prefer-v-model` 处理使用方模板的绑定和更新监听器对，不检查子组件 prop/emits 声明。独立规则可建议以 `defineModel` 替换简单子组件模型桥接，保留 required/default、类型及其他 emits。setter 转换、触发副作用或更新多字段时，自动转换需额外分析。参阅[规则源码](https://github.com/vuejs/eslint-plugin-vue/blob/master/lib/rules/prefer-v-model.ts)。
+```ts
+watch(source, async () => {
+  const resource = await openResource()
+  onWatcherCleanup(() => resource.close())
+})
+```
 
-### defineModel 名称大小写 {#definemodel-name-casing}
+上游 `no-watch-after-await` 和 `no-restricted-call-after-await` 检查组件 `setup()` 中的侦听器注册或配置指定的调用。在 10.12.1 中，将 `onWatcherCleanup` 加入后者的限制后，`setup()` 自身在 `await` 后调用它会收到诊断，上例中的侦听器回调仍能通过。参阅 [`no-watch-after-await`](https://eslint.vuejs.org/rules/no-watch-after-await.html) 和 [`no-restricted-call-after-await` 源码](https://github.com/vuejs/eslint-plugin-vue/blob/v10.12.1/lib/rules/no-restricted-call-after-await.ts)。
 
-`prop-name-casing` 注册 `onDefinePropsEnter` 和选项式 props 访问器，未注册 `onDefineModelEnter`，因此现有 prop 名检查不约束 `defineModel` 字符串参数。参阅[规则源码](https://github.com/vuejs/eslint-plugin-vue/blob/master/lib/rules/prop-name-casing.ts)。
+### 2. `no-unstable-v-for-key` {#no-unstable-v-for-key}
 
-可以独立于模板属性大小写，约束显式模型名称。重命名会改变组件约定，单文件自动修复不能假定全部使用方已更新。
+Vue 用 `key` 跨渲染识别节点。把新生成的随机数拼进 `key`，可能导致重新渲染时替换该行，丢失子组件或 DOM 的本地状态。参阅 [Vue 列表渲染指南](https://vuejs.org/guide/essentials/list.html#maintaining-state-with-key)和 [`key` API](https://vuejs.org/api/built-in-special-attributes.html#key)。
 
-### 模板表达式复杂度 {#template-expression-complexity}
+检查带 `v-for` 的元素或 `<template>` 自身的 `:key`。首版识别求值时直接调用且未被遮蔽的模板全局 API，包括 `Math.random()` 和 `Date.now()`，也覆盖字符串插值和拼接。每次创建新符号的 `Symbol(item.id)` 也可以纳入。允许数据创建时分配的稳定 ID，以及循环外有意用变化的 `key` 重置组件的写法。索引作为 `key` 有单独的[上游提案](https://github.com/vuejs/eslint-plugin-vue/issues/3031)。仅报告，因为规则无法选择合适的业务 ID。参阅 [Vue 3.5.42 的模板全局变量白名单](https://github.com/vuejs/core/blob/v3.5.42/packages/shared/src/globalsAllowList.ts)。
 
-目录中没有专用表达式复杂度限额。`vue/no-restricted-syntax` 已可禁止模板 AST 形式；新规则应增加可配置阈值和针对性诊断，而非重复选择器限制。参阅[模板语法限制文档](https://eslint.vuejs.org/rules/no-restricted-syntax.html)。
+```vue
+<template>
+  <Row
+    v-for="item in items"
+    :key="`${item.id}-${Math.random()}`"
+    :item
+  />
+</template>
+```
 
-范围应限于条件和绑定，`v-for` 数据源交给 `no-complex-v-for-source`。依赖插槽或循环局部值的表达式不能总是移到组件级计算属性，因此不应盲目建议或自动提取。
+`require-v-for-key` 检查是否提供了 `key`，`valid-v-for` 检查 `key` 是否引用循环变量，因此可以捕获单独使用的 `:key="Math.random()"`。上例引用了 `item.id`，其节点身份仍会变化。用 eslint-plugin-vue 10.12.1 实测，上例通过了这两条规则以及 `no-v-for-template-key-on-child`。参阅 [`require-v-for-key`](https://eslint.vuejs.org/rules/require-v-for-key.html)、[`valid-v-for`](https://eslint.vuejs.org/rules/valid-v-for.html) 和 [`no-v-for-template-key-on-child`](https://eslint.vuejs.org/rules/no-v-for-template-key-on-child.html)。
 
-## 重叠与较低优先级方向 {#overlaps-and-lower-priority-directions}
+### 3. `no-reactive-composable-return` {#no-reactive-composable-return}
 
-| 方向                       | 覆盖与边界                                                                                                                                                                     |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| ref 或 computed 变量命名   | 上游目录未见专用组合式 API 命名规则，新增前先检查本插件现有命名规则。                                                                                                          |
-| 无效 watch 源              | `no-watch-after-await` 检查注册时机，`no-ref-object-reactivity-loss` 已捕获已知 ref 的同作用域读取，与常见 `watch(count.value, callback)` 错误重叠。新规则需要证明更具体空缺。 |
-| 通过 v-model 深层修改 prop | `vue/no-mutating-props` 默认 `shallowOnly: false` 已覆盖，测试包含嵌套 `v-model` 目标。                                                                                        |
+Vue 推荐组合式函数返回包含 ref 状态的普通对象，这样调用方可以解构 API 并保留响应性。有些 API 有意返回完整的响应式代理供调用方使用，因此适合作为按需启用的约定。参阅 [Vue 的组合式函数返回值指南](https://vuejs.org/guide/reusability/composables.html#return-values)和 [VueUse 编写指南](https://vueuse.org/guidelines#general)。
 
-重叠结论基于[侦听时机文档](https://eslint.vuejs.org/rules/no-watch-after-await.html)、[ref 丢失实现](https://github.com/vuejs/eslint-plugin-vue/blob/master/lib/rules/no-ref-object-reactivity-loss.ts)、[prop 修改文档](https://eslint.vuejs.org/rules/no-mutating-props.html)及 [prop 修改测试](https://github.com/vuejs/eslint-plugin-vue/blob/master/tests/lib/rules/no-mutating-props.test.ts)。
+```ts
+function useCounter() {
+  return reactive({ count: 0 })
+}
+```
 
-## 其他候选 {#further-candidates}
+沿用仓库的组合式函数选择方式。首版检查直接返回 Vue 的 `reactive()` 或 `shallowReactive()`，以及能从初始化表达式确认来源且未重新赋值的局部绑定。允许普通对象的某个字段显式暴露响应式对象。仅报告，因为迁移会影响调用方访问状态的方式。本仓库的 [`require-composable-return-bindings`](../rules/require-composable-return-bindings.md) 检查返回的对象字面量字段。上游 [`no-ref-object-reactivity-loss`](https://eslint.vuejs.org/rules/no-ref-object-reactivity-loss.html) 检查已知 ref 的读取。
 
-以下是额外的可选方向，不是已确认实施需求。上游目录未见专用对应规则。
+### 4. `no-eager-composable-input-normalization` {#no-eager-composable-input-normalization}
 
-- **侦听源风格**：优先独立来源数组，如 `watch([first, second], callback)`，而非返回数组的 getter `watch(() => [first.value, second.value], callback)`。仅报告不修复：getter 数组身份与多源值比较可能产生不同回调行为，`immediate` 首次旧值也不同。见[侦听实现](https://github.com/vuejs/core/blob/main/packages/reactivity/src/watch.ts)。
-- **组合式函数清理**：对目前使用 `onUnmounted` 的可复用、归属作用域的资源清理，建议 `onScopeDispose`。排除依赖 DOM 生命周期或有意绑定组件卸载的代码，因为作用域停止可能早于组件卸载。Vue 将此 API 描述为避免组合式函数耦合组件的替代方式，见 [onScopeDispose](https://vuejs.org/api/reactivity-advanced.html#onscopedispose)。
-- **模板事件处理器名称**：对模板事件实际引用的本地函数按 `handle*` 等可配置模式检查，用 `allowNames` 豁免 `fetchData` 等。跳过未解析、导入、对象成员及插槽提供函数。上游检查处理器表达式风格，不检查标识符名称，见 [v-on-handler-style](https://eslint.vuejs.org/rules/v-on-handler-style.html)。
-- **带类型的注入键**：要求 Vue `provide`/`inject` 使用 `InjectionKey<T>` symbol，允许外部字符串约定例外。确认导入键类型需要类型信息；仅禁止字符串字面量是更窄的语法策略，Vue 支持两者。见[带类型的 provide/inject](https://vuejs.org/guide/typescript/composition-api.html#typing-provide-inject)。
-- **侦听副作用别名，较低优先级**：静态 `watchEffect` 选项含 `flush: 'post'` 或 `'sync'` 时，优先 `watchPostEffect` / `watchSyncEffect`，Vue 将其定义为别名。保留其他选项，跳过歧义展开或重复键，见 [watchPostEffect](https://vuejs.org/api/reactivity-core.html#watchposteffect)。
+Vue 的示例在副作用内调用 `toValue()`，以便追踪 ref 或 getter 输入。在副作用外解析成标量，再从副作用中读取这个值，会捕获当时的快照。参阅 [Vue 的组合式函数参数指南](https://vuejs.org/guide/reusability/composables.html#input-arguments)和 [`toValue()` API](https://vuejs.org/api/reactivity-utilities.html#tovalue)。
 
-不应为典型 `defineExpose({ count: count.value })` 单独增加 `no-expose-ref-value`，现有 ref 丢失实现已报告已知 ref 的同作用域读取，并通过作用域跟踪区分普通函数体内读取。只有证明识别空缺后，新规则才有价值。参阅 [ref 丢失实现](https://github.com/vuejs/eslint-plugin-vue/blob/master/lib/rules/no-ref-object-reactivity-loss.ts)。
+```ts
+function useRequest(source: MaybeRefOrGetter<string>) {
+  const url = toValue(source)
+  watchEffect(() => fetch(url))
+}
+```
+
+首版针对选定的组合式函数。要求参数显式标注为 Vue 的 `MaybeRefOrGetter` 标量类型，通过 Vue 的 `toValue()` 在副作用外初始化未重新赋值的局部绑定，而且能确认该绑定被后续副作用读取。对 `watch()` 检查它的来源 getter，因为回调中的读取不会收集依赖。允许在副作用外有意读取一次的场景。仅报告，因为移动调用会改变求值时机，getter 也可能被重复执行。上例通过了 eslint-plugin-vue 10.12.1 的 prop 和 ref 响应性丢失检查。参阅 [`no-setup-props-reactivity-loss`](https://eslint.vuejs.org/rules/no-setup-props-reactivity-loss.html) 和 [`no-ref-object-reactivity-loss`](https://eslint.vuejs.org/rules/no-ref-object-reactivity-loss.html)。
+
+## 已有覆盖和暂缓方向 {#existing-coverage-and-deferred-ideas}
+
+- 本仓库已经覆盖组合式函数的返回和解构顺序、子组件迁移到 `defineModel`、model 命名、模板表达式复杂度、组合式函数清理作用域、类型化注入键以及 `watchEffect` 别名风格。参阅[插件规则目录](../rules/)。
+- 在 `<script setup>` 顶层将解构的 prop 直接传给组合式函数，与上游 [`no-setup-props-reactivity-loss`](https://eslint.vuejs.org/rules/no-setup-props-reactivity-loss.html) 重叠。Vue 编译器也会诊断直接将解构 prop 作为 `watch()` 来源的写法。更广泛的参数规则需要确认目标参数确实要保留响应性。参阅[将解构的 prop 传入函数](https://vuejs.org/guide/components/props.html#passing-destructured-props-into-functions)。
+- `no-define-model-default` 和 `require-explicit-slots` 已有[上游专用规则](https://eslint.vuejs.org/rules/)。本仓库的 [`require-component-slots`](../rules/require-component-slots.md) 检查组件使用处是否提供配置指定的插槽。
+- 独立来源数组与返回数组的 getter 可能有不同的 `watch()` 回调频率，首次回调收到的旧值也可能不同。可作为显式启用的风格约定，仅报告。参阅 [Vue 的侦听器实现](https://github.com/vuejs/core/blob/main/packages/reactivity/src/watch.ts)。
+- 可配置的本地模板事件处理器命名约定可以补充 [`v-on-handler-style`](https://eslint.vuejs.org/rules/v-on-handler-style.html)。将范围限制到能解析到本地声明的处理器，允许导入、对象成员和插槽提供的处理器保留原名。
+- 上游 [`no-mutating-props`](https://eslint.vuejs.org/rules/no-mutating-props.html) 覆盖 prop 深层修改，包括以嵌套 prop 为目标的 `v-model`。同一作用域内的 `defineExpose({ count: count.value })` 若引用已知 ref，也与 [`no-ref-object-reactivity-loss`](https://eslint.vuejs.org/rules/no-ref-object-reactivity-loss.html) 重叠。
