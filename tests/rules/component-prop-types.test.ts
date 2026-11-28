@@ -18,6 +18,7 @@ function optionsFor(
     unknownValues,
   }
 }
+
 const options = optionsFor()
 
 const counter = (attributes: string) =>
@@ -32,8 +33,10 @@ await run<ComponentPropTypesOptions, ComponentPropTypesMessageId>({
     if (testcase.type !== 'invalid') {
       return
     }
+
     expect(result.fixed).toBe(false)
     expect(result.output).toBe(testcase.code)
+
     for (const message of result.messages) {
       expect(message.fix).toBeUndefined()
       expect(message.suggestions).toBeUndefined()
@@ -458,6 +461,7 @@ const tester = createRuleTester<unknown>({
   languageOptions: vueLanguageOptions,
   defaultFilenames: { js: 'Test.vue' },
 })
+
 describe('component-prop-types configuration', () => {
   it.each([
     { unknownValues: 'allow' },

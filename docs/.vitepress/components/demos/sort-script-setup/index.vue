@@ -21,9 +21,11 @@ let requestId = 0
 
 const example = computed(() => {
   const selected = data.find(item => item.id === exampleId.value) ?? data[0]
+
   if (!selected) {
     throw new Error('The sort-script-setup demo requires at least one example.')
   }
+
   return selected
 })
 const variant = computed(() =>
@@ -48,14 +50,17 @@ function reset() {
 
 async function selectMode(mode: SortMode) {
   const currentRequest = ++requestId
+
   pendingMode.value = mode
   hasLoadError.value = false
 
   try {
     const loaded = await loadDemoVariants(mode)
+
     if (currentRequest !== requestId) {
       return
     }
+
     modeData.value = loaded
     selectedMode.value = mode
   } catch {

@@ -11,6 +11,7 @@ import type { Statement } from '../../src/utils/sort-statements/types.ts'
 
 function createStatements(names: string[]): Statement[] {
   const node = parse('const value = 0').body[0]
+
   if (!node) {
     throw new Error('Expected a statement fixture.')
   }
@@ -47,39 +48,49 @@ it.each([1, 150])(
         DEFAULT_OPTIONS,
         index,
       )
+
       return statement ? [statement] : []
     })
     let nameReads = 0
     let variableCount = 0
+
     for (const scope of sourceCode.scopeManager?.scopes ?? []) {
       for (const variable of scope.variables) {
         const name = variable.name
+
         variableCount++
         Object.defineProperty(variable, 'name', {
           configurable: true,
           get() {
             nameReads++
+
             return name
           },
         })
       }
     }
+
     const analyze = createDependencyAnalyzer(sourceCode, DEFAULT_OPTIONS)
     const partitionSize = size / partitionCount
+
     for (let offset = 0; offset < size; offset += partitionSize) {
       const partition = statements.slice(offset, offset + partitionSize)
       const dependencies = analyze(partition)
+
       for (let index = 1; index < partition.length; index += 2) {
         const declaration = partition[index - 1]
         const consumer = partition[index]
+
         expect(consumer && dependencies.get(consumer)).toEqual(
           new Set([declaration]),
         )
       }
     }
+
     // Count work rather than elapsed time so this remains stable across CI hosts.
     expect(nameReads).toBeLessThan(variableCount * 5 + size * 5)
     const consumer = statements[1]
+
     expect(consumer && analyze([consumer]).get(consumer)).toEqual(new Set())
   },
 )
@@ -126,11 +137,13 @@ it.each([
       new Set(
         (graph[statement.name] ?? []).flatMap(name => {
           const prerequisite = byName.get(name)
+
           return prerequisite ? [prerequisite] : []
         }),
       ),
     ]),
   )
+
   expect(
     sortByDependencies(statements, dependencies, (left, right) =>
       ties ? 0 : left.name.localeCompare(right.name),
@@ -164,9 +177,11 @@ it.each([false, true])(
       dependencies,
       (left, right) => {
         comparisons++
+
         return left.name.localeCompare(right.name)
       },
     )
+
     expect(sorted.map(statement => statement.name)).toEqual(
       statements.map(statement => statement.name).toSorted(),
     )

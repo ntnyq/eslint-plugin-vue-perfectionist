@@ -221,6 +221,7 @@ export function analyzeComponentBindings(
       }
 
       uncertain(node, undefined, true)
+
       return
     }
 

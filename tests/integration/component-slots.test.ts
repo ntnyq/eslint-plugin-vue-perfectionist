@@ -12,6 +12,7 @@ function resolveRuntimeSlots(template: string): string[] {
   const AppButton = defineComponent({
     setup(_props, { slots }) {
       supplied = Object.keys(slots)
+
       return () => null
     },
   })
@@ -31,8 +32,10 @@ function resolveRuntimeSlots(template: string): string[] {
     components: { AppButton },
     render: compile(template),
   })
+
   app.mount({})
   app.unmount()
+
   return supplied
 }
 
@@ -69,6 +72,7 @@ describe('component slot contracts with Vue compilation and runtime', () => {
         },
         'Test.vue',
       )
+
       expect(result.messages.map(message => message.messageId)).toEqual(
         hasDefault ? [] : ['missingSlot'],
       )

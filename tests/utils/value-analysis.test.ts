@@ -7,15 +7,18 @@ import type { ExpressionValueVariant } from '../../src/utils/ast/value-analysis.
 
 function expression(code: string) {
   const statement = createSourceCode(`(${code})`).ast.body[0]
+
   if (statement?.type !== 'ExpressionStatement') {
     throw new Error('Expected an expression fixture.')
   }
+
   return statement.expression
 }
 
 describe('shared expression value evidence', () => {
   it('retains known branches independently of unresolved possibilities', () => {
     const node = expression('ok ? ("ready" as string) : external')
+
     expect(inferExpressionValueShape(node, () => false)).toMatchObject({
       variants: [{ type: 'string', value: 'ready' }],
       hasUnknownVariants: true,
@@ -25,6 +28,7 @@ describe('shared expression value evidence', () => {
 
   it('keeps concrete arithmetic exclusive to the prop constraint analyzer', () => {
     const node = expression('2 + 3')
+
     expect(inferExpressionValueShape(node, () => false)).toMatchObject({
       variants: [],
       hasUnknownVariants: true,
@@ -54,6 +58,7 @@ describe('shared expression value evidence', () => {
 
   it('requires explicit scope evidence before recognizing global undefined', () => {
     const node = expression('undefined')
+
     expect(
       inferExpressionValueShape(node, () => false).hasUnknownVariants,
     ).toBe(true)

@@ -27,39 +27,49 @@ function useCounter${index}() {
       ).join('\n'),
     )
     const bodies: TSESTree.Statement[][] = []
+
     function collect(node: TSESTree.Node) {
       if (node.type === 'FunctionDeclaration') {
         bodies.push(node.body.body)
       }
+
       getChildren(node, sourceCode).forEach(collect)
     }
+
     collect(sourceCode.ast)
     let rangeReads = 0
     let definitionReads = 0
     let variableCount = 0
+
     for (const comment of sourceCode.getAllComments()) {
       const range = comment.range
+
       Object.defineProperty(comment, 'range', {
         configurable: true,
         get() {
           rangeReads++
+
           return range
         },
       })
     }
+
     for (const scope of sourceCode.scopeManager?.scopes ?? []) {
       for (const variable of scope.variables) {
         variableCount++
         const definitions = variable.defs
+
         Object.defineProperty(variable, 'defs', {
           configurable: true,
           get() {
             definitionReads++
+
             return definitions
           },
         })
       }
     }
+
     const comments = vi.spyOn(TSESLint.SourceCode.prototype, 'getAllComments')
     const collectPartitions = createPartitionCollector(
       sourceCode,
@@ -68,6 +78,7 @@ function useCounter${index}() {
       () => false,
     )
     const analyze = createDependencyAnalyzer(sourceCode, DEFAULT_OPTIONS)
+
     for (const body of bodies) {
       for (const partition of collectPartitions(body)) {
         const dependencies = analyze(partition)
@@ -75,9 +86,11 @@ function useCounter${index}() {
         const consumer = partition.find(
           statement => statement.name === 'consumer',
         )
+
         expect(consumer && dependencies.get(consumer)).toEqual(new Set([input]))
       }
     }
+
     expect(comments).toHaveBeenCalledTimes(1)
     expect(definitionReads).toBeLessThan(variableCount * 3)
     expect(rangeReads).toBeLessThan(count * Math.ceil(Math.log2(count)) * 50)

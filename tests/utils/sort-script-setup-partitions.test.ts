@@ -12,22 +12,27 @@ it('indexes contained comments without rescanning every comment for each stateme
   )
   const sourceCode = createSourceCode(chunks.join('\n'))
   let rangeReads = 0
+
   for (const comment of sourceCode.getAllComments()) {
     const range = comment.range
+
     Object.defineProperty(comment, 'range', {
       configurable: true,
       get() {
         rangeReads++
+
         return range
       },
     })
   }
+
   const partitions = createPartitionCollector(
     sourceCode,
     DEFAULT_OPTIONS,
     () => true,
     () => false,
   )(sourceCode.ast.body)
+
   expect(partitions).toHaveLength(1)
   expect(
     partitions

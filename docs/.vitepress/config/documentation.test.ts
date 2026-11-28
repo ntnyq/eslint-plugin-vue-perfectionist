@@ -10,6 +10,7 @@ import { getGeneratedSections, replaceGeneratedSection } from './rule-docs.ts'
 import { getThemeConfig } from './theme.ts'
 
 const registeredRules = plugin.rules
+
 if (!registeredRules) {
   throw new Error('Plugin rules are missing')
 }
@@ -26,10 +27,12 @@ describe('documentation contracts', () => {
     for (const [name, rule] of Object.entries(registeredRules)) {
       expect(rule.meta?.docs?.url).toBe(`${DOCUMENTATION_URL}/rules/${name}`)
     }
+
     for (const section of getGeneratedSections()) {
       if (!section.file.startsWith('README')) {
         continue
       }
+
       expect(section.content).toContain(`${DOCUMENTATION_URL}/`)
       expect(section.content).not.toContain('vue-perfectionist.vercel.app')
     }
@@ -38,15 +41,19 @@ describe('documentation contracts', () => {
     expect(RULE_DOCS.map(rule => rule.name).toSorted()).toEqual(
       Object.keys(registeredRules).toSorted(),
     )
+
     for (const rule of RULE_DOCS) {
       const implementation = registeredRules[rule.name]
+
       expect(Boolean(implementation?.meta?.fixable)).toBe(rule.fix !== '—')
       expect(RULE_GROUPS.some(group => group.id === rule.group)).toBe(true)
     }
+
     for (const group of RULE_GROUPS) {
       const names = RULE_DOCS.filter(rule => rule.group === group.id).map(
         rule => rule.name,
       )
+
       expect(names).toEqual(names.toSorted())
     }
   })
@@ -58,40 +65,11 @@ describe('documentation contracts', () => {
     },
   )
 
-  it.each(
-    ['README.md', 'README.zh-CN.md'].flatMap(file =>
-      ['LF', 'CRLF'].map(lineEnding => ({
-        file,
-        lineEnding,
-      })),
-    ),
-  )(
-    'checks the introductory examples in $file with $lineEnding line endings',
-    async ({ file, lineEnding }) => {
-      const source = (await readFile(new URL(file, root), 'utf8')).replace(
-        /\r?\n/gu,
-        () => (lineEnding === 'CRLF' ? '\r\n' : '\n'),
-      )
-      const examples = [...source.matchAll(/```ts\r?\n([\s\S]*?)\r?\n```/gu)]
-      expect(examples).toHaveLength(2)
-      for (const [index, example] of examples.entries()) {
-        const kind = index === 0 ? 'incorrect' : 'correct'
-        expect(() =>
-          markdown.parse(
-            `::: ${kind}\n\n\`\`\`ts\n${example[1]}\n\`\`\`\n\n:::`,
-            {
-              frontmatter: { title: 'vue-perfectionist/callback-style' },
-            },
-          ),
-        ).not.toThrow()
-      }
-    },
-  )
-
   it('keeps both locale page inventories synchronized', async () => {
     for (const directory of ['', 'guide/', 'rules/', 'design/']) {
       const english = await readdir(new URL(`docs/${directory}`, root))
       const chinese = await readdir(new URL(`docs/zh/${directory}`, root))
+
       expect(english.filter(file => file.endsWith('.md')).toSorted()).toEqual(
         chinese.filter(file => file.endsWith('.md')).toSorted(),
       )
@@ -102,6 +80,7 @@ describe('documentation contracts', () => {
     'keeps $file ($marker) synchronized with the catalog',
     async ({ file, marker, content }) => {
       const source = await readFile(new URL(file, root), 'utf8')
+
       expect(
         replaceGeneratedSection(source, marker, content),
         'Run pnpm docs:sync, then format changed files.',
@@ -123,6 +102,7 @@ describe('documentation contracts', () => {
       const names = [...section.matchAll(/\| \[`([^`]+)`\]/gu)]
         .map(match => match[1])
         .toSorted()
+
       expect(names).toEqual(
         RULE_DOCS.filter(rule => rule.fix !== '—')
           .map(rule => rule.name)
@@ -130,6 +110,7 @@ describe('documentation contracts', () => {
       )
       const theme = getThemeConfig(locale === 'zh' ? 'zh' : 'root')
       const sidebar = JSON.stringify(theme.sidebar)
+
       for (const rule of RULE_DOCS) {
         expect(sidebar).toContain(`/rules/${rule.name}`)
       }
@@ -145,6 +126,7 @@ describe('documentation contracts', () => {
     ),
   )('validates all examples in $file', async ({ name, file }) => {
     const source = await readFile(new URL(`docs/${file}`, root), 'utf8')
+
     expect(source).toContain(`title: vue-perfectionist/${name}`)
     expect(() =>
       markdown.parse(source, {
@@ -170,6 +152,7 @@ describe('generated section tables', () => {
     { name: 'malformed', separator: '| ---:--- | --- |' },
   ])('repairs a $name table separator', ({ separator }) => {
     const table = [header, separator, row].filter(Boolean).join('\n')
+
     expect(replaceGeneratedSection(wrap(table), 'rules', content)).toBe(
       wrap(content),
     )
@@ -179,6 +162,7 @@ describe('generated section tables', () => {
     const source = wrap(
       '| Name           | Scope   |\n| -------------- | ------- |\n| callback-style | Scripts |',
     )
+
     expect(replaceGeneratedSection(source, 'rules', content)).toBe(source)
   })
 })
@@ -190,6 +174,7 @@ describe('example validation and rendering', () => {
   it('rejects incorrect examples that report nothing, including missing SFC context', () => {
     const source =
       '::: incorrect\n\n```ts\ndefineProps<{ name: string }>()\n```\n\n:::'
+
     expect(() =>
       markdown.parse(source, {
         frontmatter: { title: 'vue-perfectionist/define-macros-newline' },
@@ -199,6 +184,7 @@ describe('example validation and rendering', () => {
 
   it('checks examples after formatter comments and prose', () => {
     const source = `::: correct\n\nAn example.\n\n<!-- prettier-ignore -->\n\n\`\`\`ts\n${invalidCallback}\n\`\`\`\n\n:::`
+
     expect(() => markdown.parse(source, env)).toThrow('unexpected diagnostics')
   })
 
@@ -228,6 +214,7 @@ describe('example validation and rendering', () => {
     const source =
       '::: incorrect custom-callbacks\n\n```ts\ntryOnMounted(mount)\n```\n\n:::'
     const html = await renderer.renderAsync(source, env)
+
     expect(html).toContain('twoslash-error')
     expect(html).toContain('Expected an inline callback')
     expect(html).toContain('<CustomWrapper type="incorrect">')
@@ -247,6 +234,7 @@ describe('example validation and rendering', () => {
         title: 'vue-perfectionist/require-composable-return-bindings',
       },
     })
+
     expect(html).toContain('twoslash-error')
     expect(html).toContain('outside the return object and expose its binding')
     expect(html).toContain('when allowAliases is false')

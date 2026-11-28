@@ -19,6 +19,7 @@ const declarations = [
   ['const useCounter = (() => {', '}) satisfies Function'],
   ['const useCounter = (function internal() {', '}) as Function'],
 ]
+
 await run<SortComposableBodyOptions, SortComposableBodyMessageId>({
   name: 'sort-composable-body selection',
   rule: sortComposableBody,
@@ -138,6 +139,7 @@ await run<SortComposableBodyOptions, SortComposableBodyMessageId>({
   onResult(testcase, result) {
     if (testcase.type === 'invalid' && testcase.output === null) {
       expect(result.fixed).toBe(false)
+
       for (const message of result.messages) {
         expect(message.fix).toBeUndefined()
         expect(message.suggestions).toBeUndefined()

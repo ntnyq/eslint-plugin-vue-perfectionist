@@ -30,12 +30,15 @@ export function createSourceCode(text: string): TSESLint.SourceCode {
       ),
     ),
   })
+
   function attachParents(node: TSESTree.Node) {
     for (const child of getChildren(node, sourceCode)) {
       Reflect.set(child, 'parent', node)
       attachParents(child)
     }
   }
+
   attachParents(sourceCode.ast)
+
   return sourceCode
 }

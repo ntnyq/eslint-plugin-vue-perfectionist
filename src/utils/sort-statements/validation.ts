@@ -31,6 +31,7 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 export function validateDefinedOptions(value: unknown) {
   if (isArray(value)) {
     value.forEach(validateDefinedOptions)
+
     return
   }
 
@@ -107,6 +108,7 @@ export function createPatternMatcher(options: unknown): PatternMatcher {
 
     if (isRecord(value) && !('pattern' in value)) {
       Object.values(value).forEach(visitComments)
+
       return
     }
 

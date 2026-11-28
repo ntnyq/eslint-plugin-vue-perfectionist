@@ -276,6 +276,7 @@ export function createInterpolationReplacement(
        */
       variant => ['null', 'undefined'].includes(variant.type),
     )
+
     content += `\${(${expression})${nullable ? " ?? ''" : ''}}`
   }
 

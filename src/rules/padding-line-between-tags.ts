@@ -224,6 +224,7 @@ export const paddingLineBetweenTags = createRule<
             }
 
             const blankLines = Math.max(0, gap.count + remaining)
+
             remaining -= blankLines - gap.count
 
             if (blankLines === gap.count) {
@@ -252,6 +253,7 @@ export const paddingLineBetweenTags = createRule<
               gap.text.slice(0, firstBreak.index) +
               firstBreak[0].repeat(requiredBreaks) +
               gap.text.slice(lastBreak + 1)
+
             fixes.push(fixer.replaceTextRange(gap.range, replacement))
           }
 

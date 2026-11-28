@@ -41,6 +41,7 @@ export async function buildDemo(
 
   function createResult(code: string, messages: Linter.LintMessage[]) {
     const fatal = messages.find(message => message.fatal)
+
     if (fatal) {
       throw new Error(`Invalid demo source: ${fatal.message}`)
     }

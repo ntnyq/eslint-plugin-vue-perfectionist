@@ -51,7 +51,9 @@ export function getReachableWatcherPoints(
     }
 
     const result = walk(finalizer.entries, finalizer)
+
     summaries.set(finalizer, result)
+
     return result
   }
 

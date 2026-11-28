@@ -99,6 +99,7 @@ export function createDependencyAnalyzer(
         }
 
         const variables = variablesByDeclaration.get(declaration) ?? new Set()
+
         variables.add(variable)
         variablesByDeclaration.set(declaration, variables)
       }
@@ -120,6 +121,7 @@ export function createDependencyAnalyzer(
 
     for (const statement of statements) {
       const required = new Set<Statement>()
+
       dependencies.set(statement, required)
 
       if (statement.selector === 'type' || statement.selector === 'interface') {
@@ -143,6 +145,7 @@ export function createDependencyAnalyzer(
 
         if (isFunctionNode(expression)) {
           visit(expression, true)
+
           return
         }
 
@@ -324,6 +327,7 @@ export function sortByDependencies(
 
   function push(entry: RankedStatement) {
     let position = ready.length
+
     ready.push(entry)
 
     while (position > 0) {

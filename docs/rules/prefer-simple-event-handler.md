@@ -425,6 +425,7 @@ function handleClick() {
   if (ok) {
     save()
   }
+
   close()
 }
 </script>

@@ -38,6 +38,7 @@ await run<MaxLinesPerCallbackOptions, MaxLinesPerCallbackMessageId>({
   onResult(testcase, result) {
     expect(result.fixed).toBe(false)
     expect(result.output).toBe(testcase.code)
+
     for (const message of result.messages) {
       expect(message.fix).toBeUndefined()
       expect(message.suggestions).toBeUndefined()

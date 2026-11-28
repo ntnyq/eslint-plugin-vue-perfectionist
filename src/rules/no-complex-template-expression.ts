@@ -203,6 +203,7 @@ export const noComplexTemplateExpression = createRule<
 
         const expression = node.expression
         const { logicalCount, deepestConditional } = active
+
         active = undefined
 
         if (logicalCount > maxLogical) {

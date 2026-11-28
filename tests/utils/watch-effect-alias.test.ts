@@ -7,26 +7,32 @@ import { createSourceCode } from '../helpers/source-code.ts'
 function plan(code: string, sources = ['vue']) {
   const sourceCode = createSourceCode(code)
   const statement = sourceCode.ast.body.at(-1)
+
   if (
     statement?.type !== 'ExpressionStatement' ||
     statement.expression.type !== 'CallExpression'
   ) {
     throw new Error('Expected a call fixture.')
   }
+
   const call = statement.expression
   const argument = call.arguments[1]
   const object = argument && unwrapExpression(argument)
   const identity = getCallIdentity(call, sourceCode)
+
   if (object?.type !== 'ObjectExpression' || !identity) {
     throw new Error('Expected recognized options and call identity.')
   }
+
   const result = createWatchEffectAliasFixPlanner(
     sourceCode,
     new Set(sources),
     undefined,
   )(call, object, identity, 'watchPostEffect')
+
   expect(sourceCode.text).toBe(code)
   expect(call.arguments[1]).toBe(argument)
+
   return result
 }
 
@@ -34,17 +40,22 @@ it('plans independent import, callee, and options edits without mutating source'
   const code =
     "import { watchEffect } from 'vue'; watchEffect(update, { flush: 'post', onTrack: debug })"
   const result = plan(code)
+
   expect(result.safe).toBe(true)
+
   if (!result.safe) {
     throw new Error(result.reason)
   }
+
   let output = code
+
   for (const edit of result.edits.toSorted(
     (left, right) => right.range[0] - left.range[0],
   )) {
     output =
       output.slice(0, edit.range[0]) + edit.text + output.slice(edit.range[1])
   }
+
   expect(output).toBe(
     "import { watchEffect, watchPostEffect } from 'vue'; watchPostEffect(update, {  onTrack: debug })",
   )

@@ -187,6 +187,7 @@ const emit = defineEmits(['save'])
 <script setup>
 const props = defineProps({ modelValue: String })
 const emit = defineEmits(['update:modelValue'])
+
 globalThis.useVModel = customModel
 const inputValue = useVModel(props, 'modelValue', emit, { passive: true })
 </script>

@@ -28,6 +28,7 @@ describe('composable sorting composition and formatter stability', () => {
   }
 }`
     const result = linter.verifyAndFix(source, config, 'test.ts')
+
     expect(result.fixed).toBe(true)
     expect(result.output).toBe(source.replace('    reset,', '\n    reset,'))
     expect(result.messages).toHaveLength(1)
@@ -55,18 +56,22 @@ describe('composable sorting composition and formatter stability', () => {
           const fn = parsed.ast.body[0]
           const statement =
             fn?.type === 'FunctionDeclaration' ? fn.body.body[0] : undefined
+
           if (
             statement?.type !== 'ReturnStatement' ||
             statement.argument?.type !== 'ObjectExpression'
           ) {
             throw new Error('Expected a local composable return object.')
           }
+
           for (const property of statement.argument.properties) {
             if (property.type === 'Property') {
               const key = property.key
+
               Object.defineProperty(property, 'key', {
                 get() {
                   propertyKeyReads++
+
                   return key
                 },
                 enumerable: true,
@@ -74,6 +79,7 @@ describe('composable sorting composition and formatter stability', () => {
               })
             }
           }
+
           return {
             ...parsed,
             visitorKeys: new Proxy(parsed.visitorKeys, {
@@ -81,6 +87,7 @@ describe('composable sorting composition and formatter stability', () => {
                 if (key === 'BlockStatement') {
                   blockVisits++
                 }
+
                 return Reflect.get(target, key)
               },
             }),
@@ -108,6 +115,7 @@ describe('composable sorting composition and formatter stability', () => {
         },
         'test.ts',
       )
+
       expect(messages).toEqual([])
       // Count AST work rather than elapsed time. Repeated return scans grow
       // with members or calls; indexed property reads remain linear.
@@ -141,9 +149,11 @@ const {
   submit,
 } = usePage()`
     const fixed = linter.verifyAndFix(source, config, 'test.js')
+
     expect(fixed.fixed).toBe(true)
     expect(fixed.messages).toEqual([])
     const formatted = await format('test.js', fixed.output, { semi: false })
+
     expect(formatted.errors).toEqual([])
     expect(linter.verifyAndFix(formatted.code, config, 'test.js')).toEqual({
       fixed: false,
@@ -165,9 +175,11 @@ const {
       },
     }
     const fixed = linter.verifyAndFix(source, config, 'test.js')
+
     expect(fixed.fixed).toBe(true)
     expect(fixed.messages).toEqual([])
     const formatted = await format('test.js', fixed.output, { semi: false })
+
     expect(formatted.errors).toEqual([])
     const reportOnly = linter.verifyAndFix(
       formatted.code,
@@ -186,12 +198,14 @@ const {
       },
       'test.js',
     )
+
     expect(reportOnly.fixed).toBe(false)
     expect(reportOnly.output).toBe(formatted.code)
     expect(reportOnly.messages.map(message => message.messageId)).toEqual([
       'unexpectedNewlinesBetween',
       'unexpectedNewlinesBetween',
     ])
+
     for (const message of reportOnly.messages) {
       expect(message.fix).toBeUndefined()
       expect(message.suggestions).toBeUndefined()
@@ -223,6 +237,7 @@ const {
 submit()
 JSON.stringify([events, Object.keys(usePage()), value])`
     const result = linter.verifyAndFix(source, config, 'test.js')
+
     expect(result.fixed).toBe(true)
     expect(result.messages).toEqual([])
     expect(runInNewContext(result.output)).toBe(runInNewContext(source))
@@ -234,6 +249,7 @@ JSON.stringify([events, Object.keys(usePage()), value])`
       semi: false,
       singleQuote: true,
     })
+
     expect(formatted.errors).toEqual([])
     expect(linter.verifyAndFix(formatted.code, config, 'test.js')).toEqual({
       fixed: false,
@@ -276,16 +292,19 @@ function useOther() { return { submit() {}, state: 1 } }
 const { submit = events.push('default'), state } = usePage()
 JSON.stringify([events, Object.keys(useOther())])`
     const result = linter.verifyAndFix(source, config, 'test.js')
+
     expect(result.fixed).toBe(false)
     expect(result.output).toBe(source)
     expect(result.messages.map(message => message.messageId)).toEqual([
       'unexpectedGroupOrder',
       'unexpectedGroupOrder',
     ])
+
     for (const message of result.messages) {
       expect(message.fix).toBeUndefined()
       expect(message.suggestions).toBeUndefined()
     }
+
     expect(runInNewContext(result.output)).toBe(
       '[["get","default"],["submit","state"]]',
     )
@@ -325,6 +344,7 @@ const {
 JSON.stringify([step, reset(), outer])
 </script>`
   const result = linter.verifyAndFix(source, config, 'Test.vue')
+
   expect(result.fixed).toBe(true)
   expect(result.messages).toEqual([])
   expect(result.output).toContain('const outer = 2\nfunction useCounter()')
@@ -333,6 +353,7 @@ JSON.stringify([step, reset(), outer])
   expect(result.output).toContain('  step,\n\n  reset,')
   const script = (value: string) =>
     value.slice(value.indexOf('>') + 1, value.lastIndexOf('</script>'))
+
   expect(runInNewContext(script(result.output))).toBe(
     runInNewContext(script(source)),
   )
@@ -344,6 +365,7 @@ JSON.stringify([step, reset(), outer])
     semi: false,
     singleQuote: true,
   })
+
   expect(formatted.errors).toEqual([])
   expect(linter.verifyAndFix(formatted.code, config, 'Test.vue')).toEqual({
     fixed: false,

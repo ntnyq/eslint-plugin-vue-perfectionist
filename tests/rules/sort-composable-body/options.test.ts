@@ -10,6 +10,7 @@ import type {
 
 const body = (source: string) =>
   `function useCounter() {\n  ${source.replaceAll('\n', '\n  ')}\n}`
+
 await run<SortComposableBodyOptions, SortComposableBodyMessageId>({
   name: 'sort-composable-body options',
   rule: sortComposableBody,
@@ -196,6 +197,7 @@ await run<SortComposableBodyOptions, SortComposableBodyMessageId>({
   onResult(testcase, result) {
     if (testcase.type === 'invalid' && testcase.output === null) {
       expect(result.fixed).toBe(false)
+
       for (const message of result.messages) {
         expect(message.fix).toBeUndefined()
         expect(message.suggestions).toBeUndefined()
@@ -210,6 +212,7 @@ const tester = createRuleTester<unknown>({
   languageOptions: { parser: tsParser },
   defaultFilenames: { js: 'test.ts' },
 })
+
 it.each([
   { functionPattern: '[' },
   { functionPattern: 0 },

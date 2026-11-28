@@ -156,7 +156,11 @@ export const requireMacroTypeName = createRule<
           context.report({
             node: node.typeName,
             messageId: 'unexpectedTypeName',
-            data: { macro, expected, actual: node.typeName.name },
+            data: {
+              macro,
+              expected,
+              actual: node.typeName.name,
+            },
           })
         }
       },

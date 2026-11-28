@@ -212,6 +212,7 @@ export const consistentTemplateElementLayout = createRule<
           (node.parent.type === 'VElement' && skipped.has(node.parent))
         ) {
           skipped.add(node)
+
           return
         }
 

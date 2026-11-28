@@ -265,6 +265,7 @@ export const preferUseTemplateRefInference = createRule<
                 sourceCode.text
                   .slice(attribute.value.range[0], attribute.value.range[1])
                   .replace(/^(['"])([\s\S]*)\1$/u, '$2') === key
+
               refs.set(
                 key,
                 !refs.has(key) && hasMatchingRawKey && isStaticElement,

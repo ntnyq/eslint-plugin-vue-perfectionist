@@ -54,10 +54,12 @@ await run<
   defaultFilenames: { js: 'test.ts' },
   onResult(testcase, result) {
     expect(result.fixed).toBe(false)
+
     for (const message of result.messages) {
       expect(message.fix).toBeUndefined()
       expect(message.suggestions).toBeUndefined()
     }
+
     if (testcase.type === 'invalid') {
       expect(result.output).toBe(testcase.code)
     }

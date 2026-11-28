@@ -570,6 +570,7 @@ await runSortScriptSetup({
       }),
       after({ output }) {
         const parsed = parse(output)
+
         expect(parsed.errors).toEqual([])
         expect(() =>
           compileScript(parsed.descriptor, { id: 'test' }),
@@ -740,6 +741,7 @@ await runSortScriptSetup({
         )
         const before: unknown[] = []
         const after: unknown[] = []
+
         runInNewContext(original, {
           record: (value: unknown) => before.push(value),
         })

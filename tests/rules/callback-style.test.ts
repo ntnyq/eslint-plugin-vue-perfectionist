@@ -55,6 +55,7 @@ await run<CallbackStyleOptions, CallbackStyleMessageId>({
   onResult(testcase, result) {
     if (testcase.type === 'invalid' && testcase.output === null) {
       expect(result.fixed).toBe(false)
+
       for (const message of result.messages) {
         expect(message.fix).toBeUndefined()
         expect(message.suggestions).toBeUndefined()
@@ -225,6 +226,7 @@ await run<CallbackStyleOptions, CallbackStyleMessageId>({
         "import { watchDebounced as watchLater } from '@vueuse/core'; watchLater(() => source.value, () => update())"
       const output =
         "import { watchDebounced as watchLater } from '@vueuse/core'; watchLater(() => source.value, () => { return (update()) })"
+
       return {
         description:
           'fixes VueUse callback bodies without changing watch sources',
@@ -626,6 +628,7 @@ await run<CallbackStyleOptions, CallbackStyleMessageId>({
           : ['expectedBlockBody' as const],
       output(output: string, input: string) {
         expect(output).toContain('return (')
+
         for (const comment of input.match(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g) ??
           []) {
           expect(output).toContain(comment)
@@ -661,6 +664,7 @@ await run<CallbackStyleOptions, CallbackStyleMessageId>({
         const fixed: unknown = await runInNewContext(output, {
           onMounted: (fn: () => unknown) => fn(),
         })
+
         expect(fixed).toEqual(original)
       },
     })),

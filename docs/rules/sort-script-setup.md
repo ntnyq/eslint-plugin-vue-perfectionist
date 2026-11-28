@@ -64,6 +64,7 @@ interface Props {
 }
 const z = 2
 const a = 1
+
 function run() {}
 </script>
 ```
@@ -75,8 +76,10 @@ function run() {}
 ```vue
 <script setup lang="ts">
 function run() {}
+
 const z = 2
 const a = 1
+
 interface Props {
   title: string
 }

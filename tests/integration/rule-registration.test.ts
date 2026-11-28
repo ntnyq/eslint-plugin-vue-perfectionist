@@ -50,6 +50,7 @@ it.each([
       rules: { [`vp/${name}`]: ['error', ...options] },
     }
     const messages = linter.verify(source, configuration, 'Test.vue')
+
     expect(
       messages.map(message => [message.ruleId, message.messageId]),
     ).toEqual(messageIds.map(messageId => [`vp/${name}`, messageId]))
@@ -77,6 +78,7 @@ describe('individual rules through the public namespace', () => {
       },
     }
     const result = linter.verifyAndFix(source, configuration, 'Test.vue')
+
     expect(result.messages.map(message => message.message)).toEqual([
       'Native HTML element <button> is not allowed.',
       'Native HTML element <input> is not allowed. Use <AppInput> instead.',
@@ -87,10 +89,12 @@ describe('individual rules through the public namespace', () => {
     ])
     expect(result.fixed).toBe(false)
     expect(result.output).toBe(source)
+
     for (const message of result.messages) {
       expect(message.fix).toBeUndefined()
       expect(message.suggestions).toBeUndefined()
     }
+
     expect(
       linter.verifyAndFix(result.output, configuration, 'Test.vue'),
     ).toEqual(result)
@@ -118,6 +122,7 @@ describe('individual rules through the public namespace', () => {
       },
     }
     const result = linter.verifyAndFix(source, configuration, 'Test.vue')
+
     expect(result.messages.map(message => message.messageId)).toEqual([
       'unverifiableRequiredSlot',
       'missingSlot',
@@ -125,11 +130,13 @@ describe('individual rules through the public namespace', () => {
     ])
     expect(result.fixed).toBe(false)
     expect(result.output).toBe(source)
+
     for (const message of result.messages) {
       expect(message.ruleId).toBe('vp/require-component-slots')
       expect(message.fix).toBeUndefined()
       expect(message.suggestions).toBeUndefined()
     }
+
     expect(
       linter.verifyAndFix(result.output, configuration, 'Test.vue'),
     ).toEqual(result)
@@ -151,6 +158,7 @@ describe('individual rules through the public namespace', () => {
     const source =
       '<template><Other />\n<Other />\n<Item />\n<Item /></template>'
     const result = linter.verifyAndFix(source, configuration, 'Test.vue')
+
     expect(result).toEqual({
       fixed: true,
       messages: [],
@@ -203,6 +211,7 @@ describe('individual rules through the public namespace', () => {
       },
     }
     const result = linter.verifyAndFix(source, configuration, 'Test.vue')
+
     expect(result.messages).toHaveLength(1)
     expect(result.messages[0]).toMatchObject({
       ruleId: 'vp/require-vue-generic',
@@ -232,6 +241,7 @@ describe('individual rules through the public namespace', () => {
       configuration,
       'Test.vue',
     )
+
     expect(result.fixed).toBe(true)
     expect(result.messages).toEqual([])
     expect(result.output).toBe(
@@ -257,6 +267,7 @@ watchEffect(update, { flush: 'post' })
 watchEffect(update, { flush: 'sync', onTrack: debug })
 </script>`
     const result = linter.verifyAndFix(source, configuration, 'Test.vue')
+
     expect(result).toEqual({
       fixed: true,
       messages: [],

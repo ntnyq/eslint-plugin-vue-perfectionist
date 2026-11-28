@@ -73,6 +73,7 @@ for (const [name, rule, wrap] of [
   ],
 ] as const) {
   const imports = "import { usePage, state, submit } from './composables';\n"
+
   await run<SortComposableOptions, SortComposableMessageId>({
     name,
     rule,
@@ -81,6 +82,7 @@ for (const [name, rule, wrap] of [
     onResult(testcase, result) {
       if (testcase.type === 'invalid' && testcase.output === null) {
         expect(result.fixed).toBe(false)
+
         for (const message of result.messages) {
           expect(message.fix).toBeUndefined()
           expect(message.suggestions).toBeUndefined()

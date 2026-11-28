@@ -25,6 +25,7 @@ function template(content: string) {
  */
 function createCommentRangeCounter() {
   let rangeReads = 0
+
   return {
     get rangeReads() {
       return rangeReads
@@ -35,19 +36,23 @@ function createCommentRangeCounter() {
         const result = vueParser.parseForESLint(...args)
         const services = result.services
         const fragment = services?.getDocumentFragment()
+
         if (!services || !fragment) {
           return result
         }
+
         const trackedFragment = {
           ...fragment,
           comments: fragment.comments.map(comment => ({
             ...comment,
             get range() {
               rangeReads++
+
               return comment.range
             },
           })),
         }
+
         return {
           ...result,
           services: {
@@ -102,6 +107,7 @@ await run<[PaddingLineBetweenTagsOptions], PaddingLineBetweenTagsMessageId>({
     if (testcase.type === 'invalid' && testcase.output === null) {
       expect(result.fixed).toBe(false)
       expect(result.output).toBe(testcase.code)
+
       for (const message of result.messages) {
         expect(message.fix).toBeUndefined()
         expect(message.suggestions).toBeUndefined()
@@ -111,6 +117,7 @@ await run<[PaddingLineBetweenTagsOptions], PaddingLineBetweenTagsMessageId>({
   valid: [
     ...[128, 1024].map(size => {
       const counter = createCommentRangeCounter()
+
       return {
         description: `bounds comment scanning across ${size} sibling tags`,
         code: template('<Item />\n\n<!-- keep -->\n'.repeat(size)),
@@ -126,6 +133,7 @@ await run<[PaddingLineBetweenTagsOptions], PaddingLineBetweenTagsMessageId>({
     }),
     ...['ignore', 'unmatched'].map(policy => {
       const counter = createCommentRangeCounter()
+
       return {
         description: `does not inspect comment ranges for ${policy} pairs`,
         code: template('<Item />\n<!-- keep -->\n'.repeat(128)),
@@ -703,6 +711,7 @@ await run<[PaddingLineBetweenTagsOptions], PaddingLineBetweenTagsMessageId>({
                   }),
                 )
               }
+
               expect(await render(result.output)).toBe(
                 await render(
                   template(
@@ -727,6 +736,7 @@ await run<[PaddingLineBetweenTagsOptions], PaddingLineBetweenTagsMessageId>({
       ),
       async after(result) {
         const formatted = await format('Test.vue', result.output, {})
+
         expect(formatted.errors).toEqual([])
         await tester.valid({
           code: formatted.code,
@@ -759,6 +769,7 @@ await run<[PaddingLineBetweenTagsOptions], PaddingLineBetweenTagsMessageId>({
               }),
             )
           }
+
           expect(await render(result.output)).toBe(
             await render(
               template('<span>first</span>\n\n\n\n<span>second</span>'),
@@ -774,6 +785,7 @@ await run<[PaddingLineBetweenTagsOptions], PaddingLineBetweenTagsMessageId>({
       output: template('<Item />\n\n<Item />'),
       async after(result) {
         const formatted = await format('Test.vue', result.output, {})
+
         expect(formatted.errors).toEqual([])
         await tester.valid({ code: formatted.code })
       },

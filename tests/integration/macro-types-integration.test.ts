@@ -28,6 +28,7 @@ const props = withDefaults(defineProps<{ title: string }>(), ${defaults})
       },
       'Test.vue',
     )
+
     expect(messages.map(message => message.messageId)).toEqual([
       'unexpectedTypeStyle',
       'expectedNamedType',
@@ -117,9 +118,11 @@ ${script}
       },
     }
     const result = linter.verifyAndFix(source, config, 'Test.vue')
+
     expect(result.messages.map(message => message.messageId)).toEqual(messages)
     expect(result.fixed).toBe(false)
     expect(result.output).toBe(source)
+
     for (const message of result.messages) {
       expect(message.fix).toBeUndefined()
       expect(message.suggestions).toBeUndefined()
@@ -174,10 +177,12 @@ it.each([
   })}<script lang="ts">export interface Props { title: string }</script>`,
 ])('accepts contracts supported by the Vue compiler: %s', source => {
   const { descriptor } = parse(source)
+
   expect(() =>
     compileScript(descriptor, { id: 'macro-contract' }),
   ).not.toThrow()
   const linter = new Linter()
+
   expect(
     linter.verify(
       source,

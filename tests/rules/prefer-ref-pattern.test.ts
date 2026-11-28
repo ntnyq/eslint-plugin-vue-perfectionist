@@ -19,6 +19,7 @@ await run<PreferRefPatternOptions, PreferRefPatternMessageId>({
     if (testcase.type === 'invalid') {
       expect(result.fixed).toBe(false)
       expect(result.output).toBe(testcase.code)
+
       for (const message of result.messages) {
         expect(message.fix).toBeUndefined()
         expect(message.suggestions).toBeUndefined()
@@ -49,6 +50,7 @@ let panel = ref(null)
 export function renderPanel() { return h('div', { ref: panel }) }
 </script>`
         const setup = `<script setup lang="ts">${write}</script>`
+
         return {
           description: `recognizes setup writes to an ordinary ref (${write}, setup first: ${setupFirst})`,
           code: setupFirst ? setup + ordinary : ordinary + setup,
@@ -360,6 +362,7 @@ ${script}; h("div", { ref: panel })
         ['ref', 'shallowRef', 'useTemplateRef'].flatMap(api =>
           [false, true].map(typeFirst => {
             const value = `const panel = ${api}(${api === 'useTemplateRef' ? "'panelRef'" : 'null'})`
+
             return {
               description: `recognizes ${api} alongside ${declaration} (type first: ${typeFirst})`,
               code: `<script setup lang="ts">
@@ -398,6 +401,7 @@ const panel = ref(null)
 export function renderPanel() { return h('div', { ref: panel }) }
 </script>`
             const setup = `<script setup${language}>${local}; h('div', { ref: panel })</script>`
+
             return {
               description: `isolates ordinary refs from setup locals (${language || 'JavaScript'}, setup first: ${setupFirst}, ${local})`,
               code: `${setupFirst ? setup + ordinary : ordinary + setup}<template><div :ref="panel" /></template>`,
@@ -479,6 +483,7 @@ const panel = ${api}(null)
       [false, true].map(setupFirst => {
         const ordinary = `<script${language}>let panel = 1; panel = 2</script>`
         const setup = `<script setup${language}>import { ref, h } from "vue"; const panel = ref(null); h("div", { ref: panel })</script>`
+
         return {
           description: `resolves same-name setup refs (${language || 'JavaScript'}, setup first: ${setupFirst})`,
           code: `${setupFirst ? setup + ordinary : ordinary + setup}<template><div :ref="panel" /></template>`,
@@ -714,6 +719,7 @@ describe('prefer-ref-pattern configuration', () => {
         rules: { 'vue-perfectionist/prefer-ref-pattern': 'error' },
       }
       const result = linter.verifyAndFix(code, config, filename)
+
       expect(result.messages).toHaveLength(1)
       expect(result.messages[0]?.messageId).toBe('unexpectedRefPattern')
       expect(result.output).toBe(code)

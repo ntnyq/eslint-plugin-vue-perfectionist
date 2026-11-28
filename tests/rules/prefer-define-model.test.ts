@@ -20,6 +20,7 @@ await run<PreferDefineModelOptions[], PreferDefineModelMessageId>({
   onResult(testcase, result) {
     expect(result.fixed).toBe(false)
     expect(result.output).toBe(testcase.code)
+
     for (const message of result.messages) {
       expect(message.fix).toBeUndefined()
       expect(message.suggestions).toBeUndefined()
@@ -92,6 +93,7 @@ await run<PreferDefineModelOptions[], PreferDefineModelMessageId>({
       output: null,
       after(result: Linter.FixReport) {
         const { descriptor } = parse(result.output)
+
         expect(() =>
           compileScript(descriptor, { id: 'method-signature-model' }),
         ).not.toThrow()
@@ -198,6 +200,7 @@ const tester = createRuleTester<unknown>({
   name: 'prefer-define-model',
   rule: preferDefineModel,
 })
+
 it.each([{ fix: true }, { vueuse: 'true' }, { vueuse: null }, 'always', true])(
   'rejects options: %j',
   async options => {

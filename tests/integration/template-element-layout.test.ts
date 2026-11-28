@@ -26,6 +26,7 @@ describe('template layout fix semantics', () => {
   it('repairs a closing tag while leaving unsafe content layout reported', () => {
     const original = '<template>\n<p>\nHello</p\n>\n</template>'
     const fixed = linter.verifyAndFix(original, safe, 'Test.vue')
+
     expect(fixed.fixed).toBe(true)
     expect(fixed.output).toBe('<template>\n<p>\nHello</p>\n</template>')
     expect(fixed.messages.map(message => message.messageId)).toEqual([
@@ -37,6 +38,7 @@ describe('template layout fix semantics', () => {
       fixed: false,
     })
   })
+
   for (const [version, compile] of [
     ['minimum', compileMinimum],
     ['current', compileTemplate],
@@ -54,6 +56,7 @@ describe('template layout fix semantics', () => {
       ])(`preserves ${version} ${whitespace} compilation: %s`, source => {
         const original = `<template>${source}</template>`
         const fixed = linter.verifyAndFix(original, safe, 'Test.vue')
+
         expect(fixed.fixed).toBe(true)
         expect(fixed.messages.every(message => !message.fix)).toBe(true)
         const fixedSource = fixed.output.slice(
@@ -72,10 +75,12 @@ describe('template layout fix semantics', () => {
           id: 'test',
           compilerOptions: { whitespace },
         })
+
         expect(before.errors).toEqual([])
         expect(after.errors).toEqual([])
         expect(after.code).toBe(before.code)
         const second = linter.verifyAndFix(fixed.output, safe, 'Test.vue')
+
         expect(second.fixed).toBe(false)
         expect(second.output).toBe(fixed.output)
       })
@@ -86,6 +91,7 @@ describe('template layout fix semantics', () => {
         ]) {
           const original = `<template>${source}</template>`
           const fixed = linter.verifyAndFix(original, safe, 'Test.vue')
+
           expect(fixed.fixed).toBe(false)
           expect(fixed.output).toBe(original)
           expect(fixed.messages).toHaveLength(1)
@@ -106,6 +112,7 @@ describe('template layout fix semantics', () => {
           })
           const preservesCompilation =
             !source.startsWith('<p>') && whitespace === 'preserve'
+
           expect(after.code === before.code).toBe(preservesCompilation)
         }
       })
@@ -121,7 +128,9 @@ const formatters = [
         printWidth: 40,
         htmlWhitespaceSensitivity: sensitivity,
       })
+
       expect(result.errors).toEqual([])
+
       return result.code
     },
   },
@@ -157,6 +166,7 @@ for (const formatter of formatters) {
             sensitivity,
           )
           const result = linter.verifyAndFix(formatted, config, 'Test.vue')
+
           expect(result.messages).toEqual([])
           expect(result.fixed).toBe(false)
           expect(await formatter.format(result.output, sensitivity)).toBe(
@@ -165,6 +175,7 @@ for (const formatter of formatters) {
         },
       )
     }
+
     it('keeps strict formatter escapes for inline and unknown components', async () => {
       const content =
         '<template><AppCard><span>Read <a href="/guide/very-long-path-to-the-guide-page">the guide</a> carefully.</span></AppCard></template>'
@@ -174,6 +185,7 @@ for (const formatter of formatters) {
         configuration({ fix: 'safe' }),
         'Test.vue',
       )
+
       expect(result.messages).toEqual([])
       expect(result.fixed).toBe(false)
       expect(await formatter.format(result.output, 'strict')).toBe(formatted)
@@ -190,6 +202,7 @@ for (const formatter of formatters) {
         }),
         'Test.vue',
       )
+
       expect(result.messages).toEqual([])
       expect(result.fixed).toBe(false)
     })
@@ -205,6 +218,7 @@ for (const formatter of formatters) {
         }),
         'Test.vue',
       )
+
       expect(result.messages).toEqual([])
       expect(result.fixed).toBe(false)
       expect(await formatter.format(result.output, 'css')).toBe(formatted)
@@ -216,6 +230,7 @@ for (const formatter of formatters) {
         configuration({ fix: 'safe' }),
         'Test.vue',
       )
+
       expect(fixed.fixed).toBe(true)
       expect(fixed.messages).toEqual([])
       expect(await formatter.format(fixed.output, 'css')).toBe(fixed.output)

@@ -64,6 +64,7 @@ const userId = ref(1)
 
 watch(userId, async id => {
   const controller = new AbortController()
+
   onWatcherCleanup(() => controller.abort())
   await fetch(`/api/users/${id}`, { signal: controller.signal })
 })
@@ -82,6 +83,7 @@ const userId = ref(1)
 
 watch(userId, async id => {
   const controller = new AbortController()
+
   await fetch(`/api/users/${id}`, { signal: controller.signal })
   onWatcherCleanup(() => controller.abort())
 })

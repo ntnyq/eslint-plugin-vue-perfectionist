@@ -14,6 +14,7 @@ const blockGroups = [
 
 function createLongWhitespaceCase() {
   let startedAt = 0
+
   return {
     description:
       'checks long internal whitespace without quadratic backtracking',
@@ -40,9 +41,11 @@ await run<
       for (const message of result.messages) {
         expect(message.suggestions).toBeUndefined()
       }
+
       if (testcase.output === null) {
         expect(result.fixed).toBe(false)
         expect(result.output).toBe(testcase.code)
+
         for (const message of result.messages) {
           expect(message.fix).toBeUndefined()
         }

@@ -24,18 +24,22 @@ export async function runComposablePolicyTests(
       for (const message of result.messages) {
         expect(message.suggestions).toBeUndefined()
       }
+
       if (testcase.type === 'invalid' && testcase.output === null) {
         expect(result.fixed).toBe(false)
         expect(result.output).toBe(testcase.code)
+
         for (const message of result.messages) {
           expect(message.fix).toBeUndefined()
         }
       }
+
       if (result.fixed) {
         const tokens = (code: string) =>
           tsParser.parse(code, { tokens: true, comment: true })
         const before = tokens(testcase.code)
         const after = tokens(result.output)
+
         expect(after.tokens?.map(token => token.value)).toEqual(
           before.tokens?.map(token => token.value),
         )
@@ -403,6 +407,7 @@ export async function runComposablePolicyTests(
     languageOptions: { parser: tsParser },
     defaultFilenames: { js: 'test.ts' },
   })
+
   it.each([
     { extra: true },
     { type: 'line-length' },

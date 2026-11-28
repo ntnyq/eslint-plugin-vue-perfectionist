@@ -90,6 +90,7 @@ describe('plugin contract', () => {
       configuration,
       'Test.vue',
     )
+
     expect(result.output).toBe(
       '<script setup lang="ts">\nconst a = 2\nconst z = 1\n</script>',
     )

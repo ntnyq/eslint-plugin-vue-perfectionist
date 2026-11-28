@@ -96,6 +96,7 @@ export function compileConstraint(
 
   if (constraint.enum) {
     const values = constraint.enum
+
     checks.push({
       expected: `one of ${values
         .map(
@@ -205,6 +206,7 @@ export function compileConstraint(
   if (pattern !== undefined) {
     // Compile once per configured contract, never once per template usage.
     const expression = new RegExp(pattern, 'u')
+
     checks.push({
       expected: `a string matching /${pattern}/u`,
       /**

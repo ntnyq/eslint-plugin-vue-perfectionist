@@ -111,8 +111,10 @@ function classifyType(
   }
 
   const cycleCount = state.cycleCount
+
   state.visiting.add(node)
   const kind = resolveType(node, sourceCode, state)
+
   state.visiting.delete(node)
 
   // A cycle's result depends on the active path; only reuse independent shapes.

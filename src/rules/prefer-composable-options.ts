@@ -90,6 +90,7 @@ export const preferComposableOptions = createRule<
           messageId: 'unexpectedRestParameter',
           data: { name },
         })
+
         return
       }
 

@@ -107,6 +107,7 @@ await run<NoComplexVForSourceOptions, NoComplexVForSourceMessageId>({
     if (testcase.type === 'invalid') {
       expect(result.fixed).toBe(false)
       expect(result.output).toBe(testcase.code)
+
       for (const message of result.messages) {
         expect(message.fix).toBeUndefined()
         expect(message.suggestions).toBeUndefined()

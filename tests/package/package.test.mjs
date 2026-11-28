@@ -26,6 +26,7 @@ test('resolves the built runtime through the public export map', () => {
     },
     'Consumer.vue',
   )
+
   assert.deepEqual(result, {
     fixed: true,
     messages: [],
@@ -55,6 +56,7 @@ for (const resolution of ['NodeNext', 'Bundler']) {
       },
     )
     const diagnostics = ts.getPreEmitDiagnostics(program)
+
     assert.equal(
       diagnostics.length,
       0,
@@ -92,6 +94,7 @@ test('runs composable body sorting through the built public plugin', () => {
     'function useCounter() {\n  function reset() {}\n  const step = 1\n}',
     config,
   )
+
   assert.deepEqual(result, {
     fixed: true,
     messages: [],

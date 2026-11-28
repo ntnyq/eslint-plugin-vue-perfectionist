@@ -39,27 +39,34 @@ async function renderSfc(source: string, inlineTemplate = true) {
     default?: Vue.Component
     render?: Vue.ComponentOptions['render']
   } = {}
+
   runInNewContext(outputText, {
     exports,
     require(name: string) {
       if (name !== 'vue') {
         throw new Error(`Unexpected regression fixture import: ${name}`)
       }
+
       return Vue
     },
   })
+
   if (!exports.default) {
     throw new Error('Expected the compiled SFC to export a component.')
   }
+
   if (!inlineTemplate) {
     Reflect.set(exports.default, 'render', exports.render)
   }
+
   const warnings: string[] = []
   const app = Vue.createSSRApp(exports.default, {
     title: 'hello',
     items: ['a', 'b'],
   })
+
   app.config.warnHandler = message => warnings.push(message)
+
   return {
     html: await renderToString(app),
     warnings,
@@ -73,6 +80,7 @@ await run<RequirePropsPrefixOptions, RequirePropsPrefixMessageId>({
   invalid: [
     ...['Math', 'undefined', 'console', 'Symbol'].map(name => {
       const code = `<script setup lang="ts">const ${name} = defineProps<{ title: string; items: string[] }>()</script><template>{{ title }}</template>`
+
       return {
         description: `keeps global-name prefixes report-only with separate compilation: ${name}`,
         code,
@@ -113,6 +121,7 @@ await run<RequirePropsPrefixOptions, RequirePropsPrefixMessageId>({
       const script =
         '<script setup lang="ts">const props = withDefaults(defineProps<{ title: string; items: string[] }>(), { title: "default" })</script>'
       const code = `${script}<template>${template}</template>`
+
       return {
         description: `preserves rendered output: ${template}`,
         code,
@@ -125,11 +134,13 @@ await run<RequirePropsPrefixOptions, RequirePropsPrefixMessageId>({
         async after(result: Linter.FixReport) {
           for (const inlineTemplate of [false, true]) {
             const original = await renderSfc(code, inlineTemplate)
+
             expect(original.warnings).toEqual([])
             expect(await renderSfc(result.output, inlineTemplate)).toEqual(
               original,
             )
           }
+
           expect(result.fixed).toBe(true)
         },
       }
@@ -159,18 +170,22 @@ function getEventValues(source: string): unknown[] {
     },
   })
   const exports: { default?: EventFixture } = {}
+
   runInNewContext(outputText, {
     exports,
     require(name: string) {
       if (name !== 'vue') {
         throw new Error(`Unexpected regression fixture import: ${name}`)
       }
+
       return Vue
     },
   })
+
   if (!exports.default) {
     throw new Error('Expected the compiled SFC to export a component.')
   }
+
   let values: unknown[] = []
   const render = exports.default.setup(
     { title: 'hello' },
@@ -181,10 +196,13 @@ function getEventValues(source: string): unknown[] {
     },
   )
   const handler: unknown = Reflect.get(render({}, []).props ?? {}, 'onClick')
+
   if (typeof handler !== 'function') {
     throw new TypeError('Expected a click handler in the compiled template.')
   }
+
   handler()
+
   return values
 }
 
@@ -196,6 +214,7 @@ await run<RequirePropsPrefixOptions, RequirePropsPrefixMessageId>({
     ...['enum props { title = 1 }', 'const enum props { title = 1 }'].map(
       declaration => {
         const code = `<script setup lang="ts">const props = defineProps(['title']); const values: unknown[] = []; function use(value: unknown) { values.push(value) }; defineExpose({ values })</script><template><button @click="${declaration}; use(title)" /></template>`
+
         return {
           description: `preserves prop reads beside a runtime declaration: ${declaration}`,
           code,

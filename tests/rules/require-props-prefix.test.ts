@@ -21,10 +21,12 @@ await run<RequirePropsPrefixOptions, RequirePropsPrefixMessageId>({
     if (!testcase.options?.autofix || testcase.output === null) {
       expect(result.fixed).toBe(false)
       expect(result.output).toBe(testcase.code)
+
       for (const message of result.messages) {
         expect(message.fix).toBeUndefined()
       }
     }
+
     for (const message of result.messages) {
       expect(message.suggestions).toBeUndefined()
     }

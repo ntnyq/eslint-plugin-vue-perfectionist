@@ -18,6 +18,7 @@ export function createDemoModeLoader(mode: SortMode) {
     watch: DEMO_WATCH_FILES,
     async load() {
       const examples = await buildDemo([mode])
+
       return examples.map(({ id, variants }) => ({
         id,
         variants,

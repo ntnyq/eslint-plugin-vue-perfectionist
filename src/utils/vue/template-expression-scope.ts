@@ -48,6 +48,7 @@ export function getTemplateExpressionScope(
         implements: Reflect.get(node, 'implements') ?? [],
         attributes: Reflect.get(node, 'attributes') ?? [],
       }
+
       copies.set(node, copy)
       originals.set(copy, node)
     },

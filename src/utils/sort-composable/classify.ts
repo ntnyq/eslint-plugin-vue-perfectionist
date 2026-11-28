@@ -265,6 +265,7 @@ export function createMemberClassifier(
     } else if (node.type === 'ConditionalExpression') {
       const left = expressionKind(node.consequent, visiting)
       const right = expressionKind(node.alternate, visiting)
+
       kind = left === right ? left : 'unknown'
     }
 
@@ -322,6 +323,7 @@ export function createMemberClassifier(
     }
 
     const resolved = fn && isFunctionNode(fn) && !fn.generator ? fn : null
+
     localFunctions.set(call, resolved)
 
     return resolved

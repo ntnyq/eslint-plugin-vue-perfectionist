@@ -22,6 +22,7 @@ tryOnMounted(handler)`
         },
       }
       const result = linter.verifyAndFix(source, configuration)
+
       expect(
         result.messages.map(message => [message.ruleId, message.messageId]),
       ).toEqual([
@@ -57,6 +58,7 @@ function usePolling() {
       },
     }
     const result = linter.verifyAndFix(source, configuration, 'Test.vue')
+
     expect(
       result.messages.map(message => [message.ruleId, message.messageId]),
     ).toEqual([
@@ -66,10 +68,12 @@ function usePolling() {
     ])
     expect(result.fixed).toBe(false)
     expect(result.output).toBe(source)
+
     for (const message of result.messages) {
       expect(message.fix).toBeUndefined()
       expect(message.suggestions).toBeUndefined()
     }
+
     expect(
       linter.verifyAndFix(result.output, configuration, 'Test.vue'),
     ).toEqual(result)
@@ -91,6 +95,7 @@ function usePolling() {
 })
 watch(source, handleChange)`
     const result = linter.verifyAndFix(source, configuration)
+
     expect(
       result.messages.map(message => [message.ruleId, message.messageId]),
     ).toEqual([
@@ -102,10 +107,12 @@ watch(source, handleChange)`
     )
     expect(result.fixed).toBe(false)
     expect(result.output).toBe(source)
+
     for (const message of result.messages) {
       expect(message.fix).toBeUndefined()
       expect(message.suggestions).toBeUndefined()
     }
+
     expect(
       linter.verify(
         `function handleChange(value, oldValue, onCleanup) {

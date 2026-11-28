@@ -20,14 +20,17 @@ describe('lazy sorting results', () => {
     const alphabeticalFactory = vi.fn(() => ({
       data: alphabeticalData,
     }))
+
     vi.doMock('./modes/natural.data', naturalFactory)
     vi.doMock('./modes/alphabetical.data', alphabeticalFactory)
 
     const { loadDemoVariants } = await import('./load-variants')
+
     expect(naturalFactory).not.toHaveBeenCalled()
     expect(alphabeticalFactory).not.toHaveBeenCalled()
 
     const first = loadDemoVariants('natural')
+
     expect(loadDemoVariants('natural')).toBe(first)
     await expect(first).resolves.toBe(naturalData)
     await expect(loadDemoVariants('natural')).resolves.toBe(naturalData)
@@ -45,9 +48,11 @@ describe('lazy sorting results', () => {
       throw new Error('Preview unavailable')
     })
     const { loadDemoVariants } = await import('./load-variants')
+
     await expect(loadDemoVariants('natural')).rejects.toThrow()
 
     const recovered: DemoModeData = []
+
     vi.doMock('./modes/natural.data', () => ({
       data: recovered,
     }))

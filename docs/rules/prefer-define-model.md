@@ -213,6 +213,7 @@ This global write keeps the declaration report even with both opt-ins enabled:
 <script setup>
 const props = defineProps({ modelValue: String })
 const emit = defineEmits(['update:modelValue'])
+
 globalThis.useVModel = customModel
 const inputValue = useVModel(props, 'modelValue', emit, { passive: true })
 </script>

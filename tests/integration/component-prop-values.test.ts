@@ -47,6 +47,7 @@ describe('component value contracts through the public plugin', () => {
       <AppCounter count="20" />
     </template>`
     const result = linter.verifyAndFix(code, config, 'Test.vue')
+
     expect(result.messages.map(message => message.messageId)).toEqual([
       'missingProp',
       'invalidPropValue',

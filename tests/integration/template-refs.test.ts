@@ -58,13 +58,16 @@ describe('template ref recognition with Vue compilation and runtime', () => {
           {
             default(props: { ref?: unknown }) {
               suppliedRefs.push(props.ref)
+
               return h('span')
             },
           },
         )
       },
     })
+
     app.mount({})
+
     try {
       expect(child.value).toBeDefined()
       expect(Object.keys(child.value?.$refs ?? {})).toEqual(
@@ -86,6 +89,7 @@ describe('template ref recognition with Vue compilation and runtime', () => {
       },
       'Test.vue',
     )
+
     expect(result.messages.map(message => message.messageId)).toEqual(
       hasRef ? ['unexpectedRefPattern'] : [],
     )
@@ -115,16 +119,19 @@ const videoRef = useTemplateRef<HTMLVideoElement>('videoRef')
         },
       }
       const result = linter.verifyAndFix(source, configuration, 'Test.vue')
+
       expect(result.messages.map(message => message.messageId)).toEqual(
         autoImport ? ['unexpectedTypeArguments'] : [],
       )
       expect(result.fixed).toBe(false)
       expect(result.output).toBe(source)
+
       for (const message of result.messages) {
         expect(message.ruleId).toBe('vp/prefer-use-template-ref-inference')
         expect(message.fix).toBeUndefined()
         expect(message.suggestions).toBeUndefined()
       }
+
       expect(
         linter.verifyAndFix(result.output, configuration, 'Test.vue'),
       ).toEqual(result)
@@ -163,6 +170,7 @@ const videoRef = useTemplateRef<HTMLVideoElement>('videoRef')
     }
     const source = `<script setup>import { useTemplateRef } from 'vue'; ${code}</script>`
     const result = linter.verifyAndFix(source, configuration, 'Test.vue')
+
     expect(result.messages.map(message => message.messageId)).toEqual(
       messageIds,
     )

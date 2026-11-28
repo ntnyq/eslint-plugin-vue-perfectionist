@@ -75,6 +75,7 @@ export const callbackStyle = createRule<
           messageId: 'expectedInlineCallback',
           data: { name },
         })
+
         return
       }
 

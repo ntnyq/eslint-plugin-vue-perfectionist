@@ -68,7 +68,9 @@ export default defineConfig([
 ```vue
 <script setup>
 function save() {}
+
 async function load() {}
+
 function* iterate() {}
 </script>
 ```
@@ -103,6 +105,7 @@ const search = debounce(handler, 300)
 const bound = handler.bind(context)
 const selected = enabled ? primarySave : fallbackSave
 const doubled = computed(() => count.value * 2)
+
 watch(source, () => {})
 emit('save')
 </script>

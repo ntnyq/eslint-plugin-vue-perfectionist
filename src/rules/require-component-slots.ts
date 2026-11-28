@@ -229,7 +229,10 @@ export const requireComponentSlots = createRule<
             messageId: hasUnknownSlot
               ? 'unverifiableRequiredSlot'
               : 'missingSlot',
-            data: { component: node.rawName, slot },
+            data: {
+              component: node.rawName,
+              slot,
+            },
           })
         }
       },

@@ -12,6 +12,7 @@ const body = (source: string) =>
     .split('\n')
     .map(line => (line ? `  ${line}` : ''))
     .join('\n')}\n}`
+
 await run<SortComposableBodyOptions, SortComposableBodyMessageId>({
   name: 'sort-composable-body safety',
   rule: sortComposableBody,
@@ -204,6 +205,7 @@ await run<SortComposableBodyOptions, SortComposableBodyMessageId>({
   onResult(testcase, result) {
     if (testcase.type === 'invalid' && testcase.output === null) {
       expect(result.fixed).toBe(false)
+
       for (const message of result.messages) {
         expect(message.fix).toBeUndefined()
         expect(message.suggestions).toBeUndefined()

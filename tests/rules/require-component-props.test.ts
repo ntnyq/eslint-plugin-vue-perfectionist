@@ -19,8 +19,10 @@ await run<RequireComponentPropsOptions, RequireComponentPropsMessageId>({
     if (testcase.type !== 'invalid') {
       return
     }
+
     expect(result.fixed).toBe(false)
     expect(result.output).toBe(testcase.code)
+
     for (const message of result.messages) {
       expect(message.fix).toBeUndefined()
       expect(message.suggestions).toBeUndefined()
@@ -258,6 +260,7 @@ const tester = createRuleTester<unknown>({
   languageOptions: vueLanguageOptions,
   defaultFilenames: { js: 'Test.vue' },
 })
+
 describe('require-component-props configuration', () => {
   it.each([
     { unknownBindings: 'allow' },

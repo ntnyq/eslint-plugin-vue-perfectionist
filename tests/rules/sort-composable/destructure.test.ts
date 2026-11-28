@@ -9,6 +9,7 @@ import type {
 
 const declaration =
   'function usePage() { return { z: 1, a: [], submit() {}, reset: () => {} } }\n'
+
 await runComposablePolicyTests(
   sortComposableDestructure,
   'sort-composable-destructure',
@@ -28,6 +29,7 @@ await run<SortComposableDestructureOptions, SortComposableDestructureMessageId>(
     onResult(testcase, result) {
       if (testcase.type === 'invalid' && testcase.output === null) {
         expect(result.fixed).toBe(false)
+
         for (const message of result.messages) {
           expect(message.fix).toBeUndefined()
           expect(message.suggestions).toBeUndefined()
@@ -128,6 +130,7 @@ state } = usePage()
           'const { submit: directSubmit, state: directState } = usePage()'
         const awaited =
           'const { submit: awaitedSubmit, state: awaitedState } = await usePage()'
+
         return {
           description:
             'cached local returns preserve separate direct and awaited thenable policies',

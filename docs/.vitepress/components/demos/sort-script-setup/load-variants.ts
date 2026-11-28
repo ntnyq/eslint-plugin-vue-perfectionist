@@ -15,6 +15,7 @@ const variantLoadCache = new Map<SortMode, Promise<DemoModeData>>()
  */
 export function loadDemoVariants(mode: SortMode): Promise<DemoModeData> {
   const cached = variantLoadCache.get(mode)
+
   if (cached) {
     return cached
   }
@@ -23,8 +24,11 @@ export function loadDemoVariants(mode: SortMode): Promise<DemoModeData> {
     .then(module => module.data)
     .catch(error => {
       variantLoadCache.delete(mode)
+
       throw error
     })
+
   variantLoadCache.set(mode, promise)
+
   return promise
 }

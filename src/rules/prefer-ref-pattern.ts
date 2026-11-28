@@ -204,6 +204,7 @@ export const preferRefPattern = createRule<
 
       if (name !== undefined) {
         checkName(name, expression)
+
         return
       }
 

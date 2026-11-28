@@ -63,6 +63,7 @@ const selectors: [SortComposableBodySelector, string, string, boolean][] = [
     false,
   ],
 ]
+
 await run<SortComposableBodyOptions, SortComposableBodyMessageId>({
   name: 'sort-composable-body classification',
   rule: sortComposableBody,
@@ -126,6 +127,7 @@ await run<SortComposableBodyOptions, SortComposableBodyMessageId>({
     ...selectors.map(([selector, statement, imports, safe]) => {
       const anchor =
         selector === 'constant' ? 'function anchor() {}' : 'const anchor = 0'
+
       return {
         description: `classifies ${selector}`,
         code: `${imports}\n${body(`${anchor}\n${statement}`)}`,
@@ -228,6 +230,7 @@ await run<SortComposableBodyOptions, SortComposableBodyMessageId>({
   onResult(testcase, result) {
     if (testcase.type === 'invalid' && testcase.output === null) {
       expect(result.fixed).toBe(false)
+
       for (const message of result.messages) {
         expect(message.fix).toBeUndefined()
         expect(message.suggestions).toBeUndefined()

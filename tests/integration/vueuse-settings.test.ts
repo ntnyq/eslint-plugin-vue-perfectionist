@@ -85,6 +85,7 @@ describe('VueUse settings across public rules', () => {
     'validates shared vueuse for $name despite its override: $vueuse',
     ({ name, vueuse }) => {
       const configuration = createConfig(false, false)
+
       expect(() =>
         new Linter().verify(
           createSource(false),
@@ -122,11 +123,13 @@ describe('VueUse settings across public rules', () => {
         ),
         'Test.vue',
       )
+
       expect(result.messages.map(message => message.ruleId).toSorted()).toEqual(
         expectedRules(enabled && (imported || autoImport)).toSorted(),
       )
       expect(result.fixed).toBe(false)
       expect(result.output).toBe(source)
+
       for (const message of result.messages) {
         expect(message.fix).toBeUndefined()
         expect(message.suggestions).toBeUndefined()
@@ -148,11 +151,13 @@ describe('VueUse settings across public rules', () => {
       'Test.vue',
     )
     const baseline = new Set(expectedRules(shared))
+
     if (baseline.has(`vp/${name}`)) {
       baseline.delete(`vp/${name}`)
     } else {
       baseline.add(`vp/${name}`)
     }
+
     expect(result.map(message => message.ruleId).toSorted()).toEqual(
       [...baseline].toSorted(),
     )
@@ -223,6 +228,7 @@ const [isOpen] = useToggle()
         },
         'Test.vue',
       )
+
       expect(
         result.messages.map(message => [message.ruleId, message.messageId]),
       ).toEqual([

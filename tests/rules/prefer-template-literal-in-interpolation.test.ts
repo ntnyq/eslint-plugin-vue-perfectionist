@@ -77,6 +77,7 @@ await run<
     if (testcase.type === 'invalid' && testcase.output === null) {
       expect(result.fixed).toBe(false)
       expect(result.output).toBe(testcase.code)
+
       for (const message of result.messages) {
         expect(message.fix).toBeUndefined()
         expect(message.suggestions).toBeUndefined()
@@ -341,6 +342,7 @@ await run<
     if (testcase.type !== 'invalid') {
       return
     }
+
     for (const whitespace of ['condense', 'preserve'] as const) {
       async function render(source: string) {
         const calls: string[] = []
@@ -352,11 +354,13 @@ await run<
               return {
                 next(label: string) {
                   calls.push(label)
+
                   return label
                 },
                 value: {
                   toString() {
                     calls.push('coerce')
+
                     return 'value'
                   },
                 },
@@ -364,13 +368,17 @@ await run<
             },
           }),
         )
+
         return {
           html,
           calls,
         }
       }
+
       const before = await render(testcase.code)
+
       expect(await render(result.output)).toEqual(before)
+
       if (testcase.code.includes('next(')) {
         expect(before.calls).toEqual(['first', 'second', 'coerce', 'last'])
       }

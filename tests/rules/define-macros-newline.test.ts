@@ -46,11 +46,13 @@ await run<DefineMacrosNewlineOptions, DefineMacrosNewlineMessageId>({
     const fixed = vueParser.parseForESLint(result.output, {
       parser: tsParser,
     }).ast
+
     expect(original.tokens?.length).toBeGreaterThan(0)
     const tokens = (ast: typeof original) =>
       ast.tokens?.map(token => [token.type, token.value])
     const comments = (ast: typeof original) =>
       ast.comments?.map(comment => [comment.type, comment.value])
+
     expect(tokens(fixed)).toEqual(tokens(original))
     expect(comments(fixed)).toEqual(comments(original))
   },
@@ -159,6 +161,7 @@ ${script}
           semi: false,
           singleQuote: true,
         })
+
         expect(formatted.errors).toEqual([])
         await tester.valid({ code: formatted.code })
       },

@@ -45,6 +45,7 @@ await run<RequireMacroTypeNameOptions, RequireMacroTypeNameMessageId>({
   onResult(testcase, result) {
     expect(result.fixed).toBe(false)
     expect(result.output).toBe(testcase.code)
+
     for (const message of result.messages) {
       expect(message.fix).toBeUndefined()
       expect(message.suggestions).toBeUndefined()
@@ -130,6 +131,7 @@ ${script}
           </script>
         `,
       })
+
       return {
         code: reverse ? setup + script : script + setup,
       }
@@ -330,6 +332,7 @@ const tester = createRuleTester<unknown>({
   languageOptions: vueLanguageOptions,
   defaultFilenames: { js: 'Test.vue' },
 })
+
 it.each([
   { unknown: 'Props' },
   { macros: { unknown: 'Props' } },
@@ -403,8 +406,10 @@ it.each(customNames)('accepts a compiler-valid type alias name: %s', name => {
   )
   const options = { noLib: true }
   const host = ts.createCompilerHost(options)
+
   host.getSourceFile = file => (file === filename ? source : undefined)
   const program = ts.createProgram([filename], options, host)
+
   expect(program.getSyntacticDiagnostics()).toEqual([])
   expect(program.getSemanticDiagnostics()).toEqual([])
 })

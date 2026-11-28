@@ -27,6 +27,7 @@ await run<RequireInjectionKeyOptions, RequireInjectionKeyMessageId>({
   languageOptions: { parserOptions },
   onResult(_, result) {
     expect(result.fixed).toBe(false)
+
     for (const message of result.messages) {
       expect(message.fix).toBeUndefined()
       expect(message.suggestions).toBeUndefined()
@@ -299,6 +300,7 @@ const tester = createRuleTester<unknown>({
   rule: requireInjectionKey,
   languageOptions: { parser: tsParser },
 })
+
 it('requires complete parser services when strict mode is enabled', async () => {
   await expect(
     tester.valid({ code: '', options: { strict: true } }),

@@ -21,6 +21,7 @@ await run<SortComposableReturnOptions, SortComposableReturnMessageId>({
   onResult(testcase, result) {
     if (testcase.type === 'invalid' && testcase.output === null) {
       expect(result.fixed).toBe(false)
+
       for (const message of result.messages) {
         expect(message.fix).toBeUndefined()
         expect(message.suggestions).toBeUndefined()
@@ -36,6 +37,7 @@ await run<SortComposableReturnOptions, SortComposableReturnMessageId>({
       '[-1n], "-1"',
     ].map(keys => {
       const [first, second] = keys.split(', ')
+
       return {
         description:
           'skips repeated keys after primitive property-key coercion',

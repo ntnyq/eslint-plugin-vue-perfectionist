@@ -19,6 +19,7 @@ await run<PreferOnScopeDisposeOptions, PreferOnScopeDisposeMessageId>({
   rule: preferOnScopeDispose,
   onResult(_, result) {
     expect(result.fixed).toBe(false)
+
     for (const message of result.messages) {
       expect(message.fix).toBeUndefined()
       expect(message.suggestions).toBeUndefined()
@@ -332,6 +333,7 @@ const tester = createRuleTester<unknown>({
   rule: preferOnScopeDispose,
   languageOptions: vueLanguageOptions,
 })
+
 it.each([
   { unknown: true },
   { functionPattern: '[' },

@@ -51,8 +51,10 @@ function getNameTypeDiagnostics(source: string) {
   )
   const options = { noLib: true, strict: true }
   const host = createCompilerHost(options)
+
   host.getSourceFile = file => (file === filename ? script : undefined)
   const program = createProgram([filename], options, host)
+
   return [
     ...program.getSyntacticDiagnostics(script),
     ...program.getSemanticDiagnostics(script),
@@ -77,18 +79,22 @@ function loadModelComponent<TComponent>(
     },
   })
   const exports: { default?: TComponent } = {}
+
   runInNewContext(outputText, {
     exports,
     require(name: string) {
       if (name !== 'vue') {
         throw new Error(`Unexpected regression fixture import: ${name}`)
       }
+
       return runtime
     },
   })
+
   if (!exports.default) {
     throw new Error('Expected the compiled SFC to export a component.')
   }
+
   return exports.default
 }
 
@@ -141,24 +147,30 @@ describe.each([
         inlineTemplate: true,
       })
       const warnings: string[] = []
+
       if (runtime === 'minimum') {
         const component = loadModelComponent<MinimumVue.Component>(
           compiled.content,
           MinimumVue,
         )
         const app = MinimumVue.createSSRApp(component, props)
+
         app.config.warnHandler = message => warnings.push(message)
+
         return {
           html: await renderMinimumToString(app),
           warnings,
         }
       }
+
       const component = loadModelComponent<CurrentVue.Component>(
         compiled.content,
         CurrentVue,
       )
       const app = CurrentVue.createSSRApp(component, props)
+
       app.config.warnHandler = message => warnings.push(message)
+
       return {
         html: await renderToString(app),
         warnings,
@@ -172,10 +184,12 @@ describe.each([
         if (testcase.type === 'invalid' && testcase.output === null) {
           expect(result.fixed).toBe(false)
           expect(result.output).toBe(testcase.code)
+
           for (const message of result.messages) {
             expect(message.fix).toBeUndefined()
           }
         }
+
         for (const message of result.messages) {
           expect(message.suggestions).toBeUndefined()
         }
@@ -191,12 +205,15 @@ describe.each([
             declarations[0],
             "const [model, modifiers] = defineModel('FooBar')",
           ]
+
           if (reverse) {
             declarations.reverse()
             expectedDeclarations.reverse()
           }
+
           const template =
             '<template>{{ model }} / {{ modifiers.trim }}</template>'
+
           return {
             description: `does not camelize a literal hyphenated modifier lookup, reverse: ${reverse}`,
             code: `${sfc(`${declarations.join('; ')}; model.value = '  changed  '`)}${template}`,
@@ -210,6 +227,7 @@ describe.each([
             output: `${sfc(`${expectedDeclarations.join('; ')}; model.value = '  changed  '`)}${template}`,
             async after(result: Linter.FixReport) {
               const updates: unknown[] = []
+
               expect(
                 await renderModelSfc(result.output, {
                   fooBar: 'first',
@@ -228,9 +246,11 @@ describe.each([
               `const other = defineModel('${other}' satisfies '${other}')`,
               "const [model, modifiers] = defineModel('FOO')",
             ]
+
             if (reverse) {
               declarations.reverse()
             }
+
             return {
               description: `blocks a target's modifier fallback collision with ${other}, reverse: ${reverse}`,
               code: `${sfc(`${declarations.join('; ')}; model.value = '  changed  '`)}<template>{{ model }} / {{ modifiers.trim }}</template>`,
@@ -248,6 +268,7 @@ describe.each([
                   FOO: 'second',
                   'onUpdate:FOO': (value: unknown) => updates.push(value),
                 }
+
                 expect(await renderModelSfc(result.output, props)).toEqual({
                   html: 'second / ',
                   warnings: [],
@@ -262,9 +283,11 @@ describe.each([
             "const [model, modifiers] = defineModel('Foo' satisfies 'Foo')",
             "const other = defineModel('FOO_MODIFIERS')",
           ]
+
           if (reverse) {
             declarations.reverse()
           }
+
           return {
             description: `blocks a target value from populating another model's modifier fallback, reverse: ${reverse}`,
             code: `${sfc(`${declarations.join('; ')}; model.value = '  changed  '`)}<template>{{ model }} / {{ modifiers.trim }}</template>`,
@@ -279,6 +302,7 @@ describe.each([
             output: null,
             async after(result: Linter.FixReport) {
               const updates: unknown[] = []
+
               expect(
                 await renderModelSfc(result.output, {
                   Foo: 'first',
@@ -303,6 +327,7 @@ describe.each([
                 trim: true,
               },
             }
+
             expect(await renderModelSfc(result.output, props)).toEqual({
               html: 'hello / true',
               warnings: [],
@@ -329,6 +354,7 @@ describe.each([
               [`onUpdate:${expected}`]: (value: unknown) => updates.push(value),
               [`${expected}Modifiers`]: { trim: true },
             }
+
             expect(await renderModelSfc(result.output, props)).toEqual({
               html: 'hello / true',
               warnings: [],
@@ -372,10 +398,13 @@ describe.each([
                 `const a = ${call}`,
                 `const b = defineModel('${name}')`,
               ]
+
               if (reverse) {
                 declarations.reverse()
               }
+
               const script = declarations.join('; ')
+
               return {
                 description: `fixes independent model names for ${call} beside ${name}, JavaScript: ${javascript}, reverse: ${reverse}`,
                 code: javascript
@@ -402,6 +431,7 @@ describe.each([
                   const compiled = compile(result.output, {
                     id: 'template-name-independent-model',
                   }).content
+
                   expect(compiled).toContain('"other":')
                   expect(compiled).toContain('"otherModifiers":')
                   expect(compiled).toContain(
@@ -483,9 +513,11 @@ describe.each([
               `const b = defineModel('${other}')`,
             ]
             const reportedNames = reverse ? [other, name] : [name, other]
+
             if (reverse) {
               declarations.reverse()
             }
+
             return {
               description: `preserves satisfies-protected ${name} and blocks conflicting ${other}, reverse: ${reverse}`,
               code: `${sfc(declarations.join('; '))}<template>{{ a }} / {{ b }}</template>`,
@@ -556,6 +588,7 @@ describe.each([
       const template = '<template>{{ model }} / {{ modifiers.trim }}</template>'
       const original = `${sfc("const [model, modifiers] = defineModel('modelValue')")}${template}`
       const renamed = `${sfc("const [model, modifiers] = defineModel('model-value')")}${template}`
+
       expect(
         await renderModelSfc(original, {
           modelValue: 'hello',
@@ -573,6 +606,7 @@ describe.each([
     it('detects the satisfies type error that transpilation would erase', () => {
       const original = sfc("defineModel('file-list' satisfies 'file-list')")
       const renamed = sfc("defineModel('fileList' satisfies 'file-list')")
+
       expect(getNameTypeDiagnostics(original)).toEqual([])
       expect(
         getNameTypeDiagnostics(renamed).map(diagnostic => diagnostic.code),
@@ -586,6 +620,7 @@ describe.each([
         }).content
       const original = compileName('file-list')
       const renamed = compileName('fileList')
+
       expect(original).toContain('"file-list":')
       expect(original).toContain('"file-listModifiers":')
       expect(original).toContain('"update:file-list"')

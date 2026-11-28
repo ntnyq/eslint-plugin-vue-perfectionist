@@ -14,9 +14,11 @@ beforeAll(async () => {
 
 function getExample(id: string) {
   const example = data.find(item => item.id === id)
+
   if (!example) {
     throw new Error(`Missing demo example: ${id}`)
   }
+
   return example
 }
 
@@ -36,11 +38,13 @@ describe('sort-script-setup demo', () => {
     let timestamp = Date.now()
     const clock = vi.spyOn(Date, 'now').mockImplementation(() => {
       timestamp += 1000
+
       return timestamp
     })
 
     try {
       const slow = await buildDemo([])
+
       for (const [index, example] of slow.entries()) {
         expect(example.initial.tokens).toEqual(data[index]?.initial.tokens)
       }
@@ -60,6 +64,7 @@ describe('sort-script-setup demo', () => {
           variants: example.variants.filter(variant => variant.type === type),
         })),
       )
+
       for (const example of mode) {
         expect(example.variants.map(variant => variant.order)).toEqual([
           'asc',
@@ -74,6 +79,7 @@ describe('sort-script-setup demo', () => {
 
     try {
       const linter = new Linter()
+
       linter.verify(
         getExample('all-groups').code,
         createDemoConfig({}),
@@ -113,9 +119,11 @@ describe('sort-script-setup demo', () => {
     const natural = example.variants.find(
       variant => variant.type === 'natural' && variant.order === 'asc',
     )
+
     if (!natural) {
       throw new Error('Missing ascending natural sorting variant')
     }
+
     expect(natural.code.indexOf('const item2 =')).toBeLessThan(
       natural.code.indexOf('const item10 ='),
     )
@@ -196,6 +204,7 @@ describe('sort-script-setup demo', () => {
             .trimEnd(),
         ).toBe(result.code.trimEnd())
       }
+
       for (const variant of example.variants) {
         const fixed = linter.verifyAndFix(
           variant.code,

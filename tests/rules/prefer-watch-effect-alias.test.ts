@@ -35,10 +35,12 @@ await run<PreferWatchEffectAliasOptions, PreferWatchEffectAliasMessageId>({
       expect(result.fixed).toBe(false)
       expect(result.output).toBe(testcase.code)
     }
+
     for (const message of result.messages) {
       if (testcase.output === null) {
         expect(message.fix).toBeUndefined()
       }
+
       expect(message.suggestions).toBeUndefined()
     }
   },
@@ -160,6 +162,7 @@ await run<PreferWatchEffectAliasOptions, PreferWatchEffectAliasMessageId>({
       after({ output }: { output: string }) {
         const { descriptor } = parse(output)
         const compiled = compileScript(descriptor, { id: 'review' })
+
         expect(compiled.content).toContain('(_ctx.watchPostEffect)')
       },
     })),
@@ -188,6 +191,7 @@ await run<PreferWatchEffectAliasOptions, PreferWatchEffectAliasMessageId>({
     },
     ...(['post', 'sync'] as const).flatMap(flush => {
       const alias = flush === 'post' ? 'watchPostEffect' : 'watchSyncEffect'
+
       return ['watchEffect', alias].flatMap(name =>
         [
           'globalThis.API = custom;',
@@ -578,10 +582,12 @@ await run<PreferWatchEffectAliasOptions, PreferWatchEffectAliasMessageId>({
               log,
               createDebug() {
                 log.push('createDebug')
+
                 return () => log.push('debug')
               },
             },
           )
+
           state.value = 1
           log.push('beforeTick')
           await Vue.nextTick()
@@ -590,8 +596,10 @@ await run<PreferWatchEffectAliasOptions, PreferWatchEffectAliasMessageId>({
           stop()
           state.value = 3
           await Vue.nextTick()
+
           return log
         }
+
         expect(await evaluate(output)).toEqual(await evaluate(input))
       },
     })),
@@ -613,6 +621,7 @@ await run<PreferWatchEffectAliasOptions, PreferWatchEffectAliasMessageId>({
         ],
         [`watchEffect!(update, { flush: '${flush}' })`, `${alias}!(update)`],
       ]
+
       return cases.map(([code, output]) => ({
         code: withVue(code),
         errors: [diagnostic(flush)],

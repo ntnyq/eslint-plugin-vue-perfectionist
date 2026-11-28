@@ -15,6 +15,7 @@ describe('model rule composition', () => {
       rules: { 'vp/define-model-name-casing': ['error', { fix: true }] },
     }
     const result = linter.verifyAndFix(source, configuration, 'Test.vue')
+
     expect(result).toEqual({
       fixed: true,
       messages: [],
@@ -42,6 +43,7 @@ const files = defineModel('file-list')
       },
     }
     const result = linter.verifyAndFix(source, configuration, 'Test.vue')
+
     expect(
       result.messages.map(message => [message.ruleId, message.messageId]),
     ).toEqual([
@@ -50,10 +52,12 @@ const files = defineModel('file-list')
     ])
     expect(result.fixed).toBe(false)
     expect(result.output).toBe(source)
+
     for (const message of result.messages) {
       expect(message.fix).toBeUndefined()
       expect(message.suggestions).toBeUndefined()
     }
+
     expect(
       linter.verifyAndFix(result.output, configuration, 'Test.vue'),
     ).toEqual(result)

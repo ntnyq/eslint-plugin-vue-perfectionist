@@ -48,6 +48,7 @@ export function getReturnedObjects(
 
   function add(node: TSESTree.Node | null) {
     const expression = node && unwrapExpression(node)
+
     returns.push(
       expression?.type === 'ObjectExpression' ? expression : undefined,
     )
@@ -60,6 +61,7 @@ export function getReturnedObjects(
 
     if (node.type === 'ReturnStatement') {
       add(node.argument)
+
       return
     }
 

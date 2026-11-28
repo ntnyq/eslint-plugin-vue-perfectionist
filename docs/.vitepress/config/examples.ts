@@ -146,6 +146,7 @@ function normalizeExample(code: string): string {
 
 function getExampleProgram(code: string): ts.Program {
   const cached = programs.get(code)
+
   if (cached) {
     return cached
   }
@@ -159,12 +160,15 @@ function getExampleProgram(code: string): ts.Program {
   }
   const host = ts.createCompilerHost(options)
   const readFile = host.readFile
+
   host.readFile = filename =>
     filename.replaceAll('\\', '/') === typedFilename.replaceAll('\\', '/')
       ? code
       : readFile(filename)
   const program = ts.createProgram([typedFilename], options, host)
+
   programs.set(code, program)
+
   return program
 }
 
@@ -174,15 +178,18 @@ function getExampleConfig(
   code: string,
 ): Linter.Config[] {
   const profile = profileName ? EXAMPLE_PROFILES[profileName] : undefined
+
   if (!Object.hasOwn(EXAMPLE_RULES, ruleName)) {
     throw new Error(`Unknown documentation rule: ${ruleName}`)
   }
+
   if (
     profileName &&
     profile?.rule !== ruleName.replace('vue-perfectionist/', '')
   ) {
     throw new Error(`Unknown example profile for ${ruleName}: ${profileName}`)
   }
+
   return [
     {
       files: ['**/*.{vue,js,ts}'],
@@ -226,8 +233,10 @@ export function createExampleTransformers(): ReturnType<
       profileName,
     })),
   ]
+
   return entries.map(({ ruleName, profileName }) => {
     const key = profileName ? `${ruleName}/${profileName}` : ruleName
+
     return transformerTwoslash({
       errorRendering: 'hover',
       explicitTrigger: new RegExp(`\\beslint-check=${key}(?=\\s|$)`),
@@ -276,21 +285,26 @@ export function configureExamples(md: MarkdownRenderer) {
 
   md.core.ruler.push('check-rule-examples', state => {
     const ruleName: unknown = state.env.frontmatter?.title
+
     if (
       typeof ruleName !== 'string' ||
       !ruleName.startsWith('vue-perfectionist/')
     ) {
       return
     }
+
     const containers: { kind: string; profile: string; count: number }[] = []
+
     for (const token of state.tokens) {
       if (/^container_(?:correct|incorrect)_open$/u.test(token.type)) {
         const [kind = '', profile = '', ...extra] = token.info
           .trim()
           .split(/\s+/u)
+
         if (extra.length) {
           throw new Error(`Unexpected example metadata: ${token.info}`)
         }
+
         containers.push({ kind, profile, count: 0 })
       } else if (/^container_(?:correct|incorrect)_close$/u.test(token.type)) {
         if (!containers.pop()?.count) {
@@ -298,13 +312,17 @@ export function configureExamples(md: MarkdownRenderer) {
         }
       } else if (token.type === 'fence' && containers.length) {
         const container = containers.at(-1)
+
         if (!container || typeof ruleName !== 'string') {
           throw new Error('Rule example needs a page title')
         }
+
         const language = token.info.split(/\s+/u)[0]
+
         if (!language || !['vue', 'js', 'ts'].includes(language)) {
           throw new Error(`Unsupported rule example language: ${language}`)
         }
+
         const code = normalizeExample(token.content)
         const config = getExampleConfig(ruleName, container.profile, code)
         const filename = EXAMPLE_PROFILES[container.profile]?.typed
@@ -315,18 +333,22 @@ export function configureExamples(md: MarkdownRenderer) {
           container.kind === 'correct'
             ? messages.length === 0
             : messages.length > 0
+
         if (
           !isValid ||
           messages.some(message => message.fatal || message.ruleId !== ruleName)
         ) {
           const location = `${state.env.relativePath ?? ruleName}:${(token.map?.[0] ?? 0) + 1}`
+
           throw new Error(
             `${location}: ${container.kind} example has unexpected diagnostics: ${messages.map(message => message.message).join('; ') || 'none'}`,
           )
         }
+
         const key = container.profile
           ? `${ruleName}/${container.profile}`
           : ruleName
+
         token.info = `${token.info.replace(/\s+eslint-check=\S+/gu, '')} eslint-check=${key}`
         container.count++
       }

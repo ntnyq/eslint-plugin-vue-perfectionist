@@ -19,6 +19,7 @@ export async function runSortScriptSetup(
     onResult(testcase, result) {
       if (testcase.type === 'invalid' && testcase.output === null) {
         expect(result.fixed).toBe(false)
+
         for (const message of result.messages) {
           expect(message.fix).toBeUndefined()
           expect(message.suggestions).toBeUndefined()

@@ -38,6 +38,7 @@ function resolveRuntimeProps(
     },
     setup(props) {
       received = { ...props }
+
       return () => null
     },
   })
@@ -58,8 +59,10 @@ function resolveRuntimeProps(
     setup: () => state,
     render: compile(template),
   })
+
   app.mount({})
   app.unmount()
+
   return received
 }
 
@@ -87,8 +90,10 @@ describe('component prop contracts with Vue compilation and runtime', () => {
           /::: (correct|incorrect)\s+(?:<!-- eslint-skip -->\s+)?```vue(?: [^\r\n]*)?\r?\n([\s\S]*?)\r?\n```\s+:::/gu,
         ),
       ]
+
       expect(examples.length).toBeGreaterThan(0)
       const linter = new Linter()
+
       for (const example of examples) {
         const messages = linter.verify(
           example[2] ?? '',
@@ -131,6 +136,7 @@ describe('component prop contracts with Vue compilation and runtime', () => {
           },
           'Test.vue',
         )
+
         expect(messages.some(message => message.fatal)).toBe(false)
         expect(messages.length === 0).toBe(example[1] === 'correct')
       }
@@ -207,6 +213,7 @@ describe('component prop contracts with Vue compilation and runtime', () => {
         },
         'Test.vue',
       )
+
       expect(result.messages.map(message => message.messageId)).toEqual(
         isUnknown
           ? ['unverifiablePropType', 'unverifiablePropValue']
@@ -305,6 +312,7 @@ describe('component prop contracts with Vue compilation and runtime', () => {
     'keeps getter side effects conservative for $attributes',
     ({ attributes, expected, uncertainPresence, uncertainValue }) => {
       const template = `<AppCounter ${attributes} />`
+
       expect(resolveRuntimeProps(template).count).toBe(expected)
       const code = `<template>${template}</template>`
       const config: Linter.Config = {
@@ -349,6 +357,7 @@ describe('component prop contracts with Vue compilation and runtime', () => {
       }
       const linter = new Linter()
       const result = linter.verifyAndFix(code, config, 'Test.vue')
+
       expect(result.messages.map(message => message.messageId).sort()).toEqual(
         uncertainPresence
           ? ['missingVueGeneric', 'unverifiableRequiredProp']
@@ -385,8 +394,10 @@ describe('component prop contracts with Vue compilation and runtime', () => {
         `${rawName}="old" :[key]="'wrong'" v-on="{}" :${rawName}="2"`,
         `:[firstKey]="1" :[key]="'wrong'" :${rawName}="2"`,
       ]
+
       for (const bindings of attributes) {
         const template = `<AppCounter ${bindings} />`
+
         expect(
           resolveRuntimeProps(template, {
             extra: { [rawName]: 1, [prop]: 'wrong' },
@@ -442,6 +453,7 @@ describe('component prop contracts with Vue compilation and runtime', () => {
           },
           'Test.vue',
         )
+
         expect(
           result.messages.map(message => message.messageId).sort(),
         ).toEqual([
@@ -551,6 +563,7 @@ describe('component prop contracts with Vue compilation and runtime', () => {
         },
         'Test.vue',
       )
+
       expect(result.messages.map(message => message.messageId).sort()).toEqual(
         expected === 'index'
           ? []
@@ -605,6 +618,7 @@ describe('component prop contracts with Vue compilation and runtime', () => {
         },
         'Test.vue',
       )
+
       expect(result.messages.map(message => message.messageId)).toEqual(
         typeof expected === 'boolean' ? [] : ['invalidPropType'],
       )
@@ -643,6 +657,7 @@ describe('component prop contracts with Vue compilation and runtime', () => {
     }
     const code = '<template><AppCounter count="20" /></template>'
     const result = linter.verifyAndFix(code, config, 'Test.vue')
+
     expect(
       result.messages.map(message => [message.ruleId, message.messageId]),
     ).toEqual([

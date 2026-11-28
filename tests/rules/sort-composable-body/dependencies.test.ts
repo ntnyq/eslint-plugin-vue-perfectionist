@@ -13,6 +13,7 @@ const options: SortComposableBodyOptions = {
 }
 const body = (source: string, parameters = '') =>
   `function useCounter(${parameters}) {\n  ${source.replaceAll('\n', '\n  ')}\n}`
+
 await run<SortComposableBodyOptions, SortComposableBodyMessageId>({
   name: 'sort-composable-body dependencies',
   rule: sortComposableBody,
@@ -156,6 +157,7 @@ await run<SortComposableBodyOptions, SortComposableBodyMessageId>({
   onResult(testcase, result) {
     if (testcase.type === 'invalid' && testcase.output === null) {
       expect(result.fixed).toBe(false)
+
       for (const message of result.messages) {
         expect(message.fix).toBeUndefined()
         expect(message.suggestions).toBeUndefined()

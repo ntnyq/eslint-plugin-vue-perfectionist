@@ -31,10 +31,12 @@ await run<DefineModelNameCasingOptions, DefineModelNameCasingMessageId>({
     if (testcase.type === 'invalid' && testcase.output === null) {
       expect(result.fixed).toBe(false)
       expect(result.output).toBe(testcase.code)
+
       for (const message of result.messages) {
         expect(message.fix).toBeUndefined()
       }
     }
+
     for (const message of result.messages) {
       expect(message.suggestions).toBeUndefined()
     }
@@ -114,9 +116,11 @@ await run<DefineModelNameCasingOptions, DefineModelNameCasingMessageId>({
         "const other = defineModel('foo', {}, undefined)",
         "const model = defineModel('FOO')",
       ]
+
       if (reverse) {
         declarations.reverse()
       }
+
       return {
         description: `reserves modifier fallback props of a skipped JavaScript model, reverse: ${reverse}`,
         code: `<script setup>${declarations.join('; ')}</script>`,

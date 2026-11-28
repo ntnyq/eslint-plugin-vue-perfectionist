@@ -23,13 +23,17 @@ function getCompiledPropNames(content: string): string[] {
   const declaration = program.body.find(
     node => node.type === 'ExportDefaultDeclaration',
   )?.declaration
+
   if (declaration?.type !== 'CallExpression') {
     throw new Error('Expected a compiled defineComponent call.')
   }
+
   const component = declaration.arguments[0]
+
   if (component?.type !== 'ObjectExpression') {
     throw new Error('Expected static compiled component options.')
   }
+
   const props = component.properties.find(
     property =>
       property.type === 'ObjectProperty' &&
@@ -37,22 +41,27 @@ function getCompiledPropNames(content: string): string[] {
       property.key.type === 'Identifier' &&
       property.key.name === 'props',
   )
+
   if (
     props?.type !== 'ObjectProperty' ||
     props.value.type !== 'ObjectExpression'
   ) {
     throw new Error('Expected a static compiled props object.')
   }
+
   return props.value.properties.map(property => {
     if (property.type !== 'ObjectProperty' || property.computed) {
       throw new Error('Expected a static compiled prop declaration.')
     }
+
     if (property.key.type === 'StringLiteral') {
       return property.key.value
     }
+
     if (property.key.type === 'Identifier') {
       return property.key.name
     }
+
     throw new Error('Expected a string or identifier compiled prop key.')
   })
 }
@@ -99,9 +108,11 @@ describe('compiled model props', () => {
               id: 'duplicate-model-props',
             })
       const props = getCompiledPropNames(compiled.content)
+
       expect(props).toEqual(expectedProps)
       expect(new Set(props).size).toBe(rawCount)
       const normalizedSize = new Set(props.map(camelize)).size
+
       expect(normalizedSize).toBe(normalizedCount)
       expect(normalizedSize).toBeLessThan(props.length)
     },
@@ -120,6 +131,7 @@ describe('compiled model props', () => {
     },
   ])('preserves $description', ({ content, expectedProps }) => {
     const props = getCompiledPropNames(content)
+
     expect(props).toEqual(expectedProps)
     expect(new Set(props).size).toBe(1)
     expect(new Set(props.map(camelize)).size).toBe(1)
@@ -353,6 +365,7 @@ describe('model fix compilation compatibility', () => {
               [0, 1],
               [1, 0],
             ]
+
       return orders.map(order => ({
         ...testcase,
         order,
@@ -381,9 +394,11 @@ describe('model fix compilation compatibility', () => {
       const source = `<script setup lang="ts">\n${order.map(index => declarations[index]).join('\n')}\n</script>`
       const output = `<script setup lang="ts">\n${order.map(index => expectedDeclarations[index]).join('\n')}\n</script>`
       const messages = linter.verify(source, configuration, 'Test.vue')
+
       expect(messages.map(message => message.message)).toEqual(
         order.flatMap(index => {
           const name = reportedNames[index]
+
           return name === undefined
             ? []
             : [`Expected model name "${name}" to use ${casing}.`]
@@ -392,13 +407,16 @@ describe('model fix compilation compatibility', () => {
       const fixCount = declarations.filter(
         (declaration, index) => declaration !== expectedDeclarations[index],
       ).length
+
       expect(messages.filter(message => message.fix)).toHaveLength(fixCount)
       const result = linter.verifyAndFix(source, configuration, 'Test.vue')
+
       expect(result.fixed).toBe(fixCount > 0)
       expect(result.output).toBe(output)
       const expectedDiagnostics = remainingDiagnostics
         .map(({ name, line }) => {
           const reorderedLine = order.indexOf(line - 2) + 2
+
           return {
             ruleId: 'vp/define-model-name-casing',
             messageId: 'unexpectedNameCasing',
@@ -410,15 +428,18 @@ describe('model fix compilation compatibility', () => {
           }
         })
         .toSorted((first, second) => first.line - second.line)
+
       expect(result.messages).toEqual(
         expectedDiagnostics.map(diagnostic =>
           expect.objectContaining(diagnostic),
         ),
       )
+
       for (const message of result.messages) {
         expect(message.fix).toBeUndefined()
         expect(message.suggestions).toBeUndefined()
       }
+
       expect(
         linter.verifyAndFix(result.output, configuration, 'Test.vue'),
       ).toEqual({ ...result, fixed: false })
@@ -431,8 +452,10 @@ describe('model fix compilation compatibility', () => {
       const current = compileScript(parse(result.output).descriptor, {
         id: 'current-partial-model-fix',
       }).content
+
       for (const content of [minimum, current]) {
         const props = getCompiledPropNames(content)
+
         expect(props.toSorted()).toEqual(expectedProps.toSorted())
         expect(new Set(props.map(camelize)).size).toBe(props.length)
       }

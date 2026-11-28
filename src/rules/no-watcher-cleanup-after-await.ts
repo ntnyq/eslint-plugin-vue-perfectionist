@@ -129,8 +129,10 @@ function splitCurrentPoints(watcher: WatcherCodePath): FlowBoundary[] {
       next: new Set(),
       finalizer: watcher.activeFinalizer,
     }
+
     before.next.add(after)
     flow.current = after
+
     return {
       segment,
       before,
@@ -503,6 +505,7 @@ export const noWatcherCleanupAfterAwait = createRule<
           finalizer: activeWatcher.activeFinalizer,
         }
         const flow = { entry, current: entry }
+
         activeWatcher.segments.set(segment, flow)
         activeWatcher.activeSegments.set(segment, flow)
       }
@@ -556,6 +559,7 @@ export const noWatcherCleanupAfterAwait = createRule<
       }
 
       const boundaries = splitCurrentPoints(watcher)
+
       catchEntries.set(clause, boundaries)
 
       if (!mayThrowOnEvaluation(clause.parent.block)) {
@@ -616,9 +620,11 @@ export const noWatcherCleanupAfterAwait = createRule<
       }
 
       const finalizer = getFinalizer(node)
+
       finalizer.parent = watcher.activeFinalizer
       watcher.activeFinalizer = finalizer
       const entries = splitCurrentPoints(watcher)
+
       finalizer.entries = entries.map(boundary => boundary.after)
     }
 
@@ -636,7 +642,9 @@ export const noWatcherCleanupAfterAwait = createRule<
 
     function cutUnmodeledExit(watcher: WatcherCodePath, flow: SegmentFlow) {
       const source = flow.current
+
       flow.current = { next: new Set(), finalizer: watcher.activeFinalizer }
+
       return source
     }
 
@@ -741,6 +749,7 @@ export const noWatcherCleanupAfterAwait = createRule<
 
       const reachable = getReachableWatcherPoints(initial, false)
       const results = staticInitializations.get(body) ?? []
+
       results.push({
         root,
         cleanupCalls: [...watcher.cleanupCalls]
@@ -749,6 +758,7 @@ export const noWatcherCleanupAfterAwait = createRule<
         canThrow: reachable.has(initialization.exceptionExit),
         canComplete: codePath.returnedSegments.some(segment => {
           const flow = watcher.segments.get(segment)
+
           return flow && reachable.has(flow.current)
         }),
       })
@@ -846,6 +856,7 @@ export const noWatcherCleanupAfterAwait = createRule<
     return {
       onCodePathStart(codePath: CodePath, node?: TSESTree.Node) {
         const parent = activeWatcher
+
         activeWatcher = undefined
 
         if (node && parent && isStaticInitialization(codePath, node)) {
@@ -869,6 +880,7 @@ export const noWatcherCleanupAfterAwait = createRule<
 
       onCodePathEnd(codePath: TSESLint.CodePath) {
         const watcher = activeWatcher
+
         watchers.delete(codePath)
         activeWatcher = codePath.upper
           ? watchers.get(codePath.upper)
@@ -897,6 +909,7 @@ export const noWatcherCleanupAfterAwait = createRule<
 
         if (watcher.staticInitialization) {
           finishStaticInitialization(watcher, codePath, initial)
+
           return
         }
 
@@ -979,6 +992,7 @@ export const noWatcherCleanupAfterAwait = createRule<
               next: new Set(),
               finalizer: activeWatcher.activeFinalizer,
             }
+
             flow.current.afterAwait = resumed
             flow.current = resumed
           }
@@ -989,6 +1003,7 @@ export const noWatcherCleanupAfterAwait = createRule<
 
       'CallExpression:exit': function (node) {
         const watcher = activeWatcher
+
         recordException(node)
 
         if (

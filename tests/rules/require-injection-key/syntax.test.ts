@@ -16,6 +16,7 @@ await run<RequireInjectionKeyOptions, RequireInjectionKeyMessageId>({
   rule: requireInjectionKey,
   onResult(_, result) {
     expect(result.fixed).toBe(false)
+
     for (const message of result.messages) {
       expect(message.fix).toBeUndefined()
       expect(message.suggestions).toBeUndefined()
@@ -161,6 +162,7 @@ const tester = createRuleTester<unknown>({
   rule: requireInjectionKey,
   languageOptions: vueLanguageOptions,
 })
+
 it.each([
   { unknown: true },
   { allowStrings: true },

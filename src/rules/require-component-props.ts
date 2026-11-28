@@ -108,7 +108,10 @@ export const requireComponentProps = createRule<
               binding.presence === 'absent'
                 ? 'missingProp'
                 : 'unverifiableRequiredProp',
-            data: { component: node.rawName, prop: props.get(name) ?? name },
+            data: {
+              component: node.rawName,
+              prop: props.get(name) ?? name,
+            },
           })
         }
       },

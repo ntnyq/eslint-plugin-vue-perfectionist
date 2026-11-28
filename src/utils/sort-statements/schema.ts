@@ -83,6 +83,7 @@ const overrides: Record<string, JSONSchema.JSONSchema4> = {
     type: 'string',
   },
 }
+
 function createCondition(
   selectors: readonly string[],
 ): Record<string, JSONSchema.JSONSchema4> {
@@ -105,6 +106,7 @@ function createCondition(
     },
   }
 }
+
 const groupName: JSONSchema.JSONSchema4 = {
   minLength: 1,
   type: 'string',

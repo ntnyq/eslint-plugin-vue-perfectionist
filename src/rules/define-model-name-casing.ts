@@ -45,6 +45,7 @@ function getModelPropNames(name: string): string[] {
       `${modelName}Modifiers`,
       `${hyphenateName(modelName)}Modifiers`,
     ]
+
     // Lookup keys stay literal; only camelized keys can exist in props.
     props.push(
       ...lookups.filter(property => normalizePropName(property) === property),

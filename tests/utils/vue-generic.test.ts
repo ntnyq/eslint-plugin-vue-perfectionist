@@ -5,9 +5,11 @@ import { createVueGenericCommentMatcher } from '../../src/utils/vue-generic.ts'
 function parseDocument(source: string): AST.VDocumentFragment {
   const parsed = parseForESLint(source, { range: true, loc: true })
   const fragment = parsed.services?.getDocumentFragment()
+
   if (!fragment) {
     throw new Error('Expected a Vue document fragment.')
   }
+
   return fragment
 }
 
@@ -21,6 +23,7 @@ it('keeps nested associations independent of lookup order and other files', () =
 <MyList />
 </template>`)
   const elements: AST.VElement[] = []
+
   AST.traverseNodes(fragment, {
     enterNode(node) {
       if (node.type === 'VElement' && node.rawName === 'MyList') {
@@ -31,10 +34,12 @@ it('keeps nested associations independent of lookup order and other files', () =
   })
   const hasComment = createVueGenericCommentMatcher(fragment)
   const expected = [true, true, false, true, false]
+
   expect(elements.toReversed().map(hasComment)).toEqual(expected.toReversed())
 
   const otherDocument = parseDocument('<template><MyList /></template>')
   const hasOtherComment = createVueGenericCommentMatcher(otherDocument)
+
   expect(elements.map(hasOtherComment)).toEqual(elements.map(() => false))
   expect(elements.map(hasComment)).toEqual(expected)
 })
@@ -51,30 +56,37 @@ it.each([64, 256, 1024])(
     const elements: AST.VElement[] = []
     let nodeRangeReads = 0
     let commentReads = 0
+
     AST.traverseNodes(fragment, {
       enterNode(node) {
         if (node.type === 'VElement' && node.rawName === 'MyList') {
           elements.push(node)
         }
+
         const range = node.range
+
         Object.defineProperty(node, 'range', {
           configurable: true,
           get() {
             nodeRangeReads++
+
             return range
           },
         })
       },
       leaveNode() {},
     })
+
     for (const comment of fragment.comments) {
       const range = comment.range
       const value = comment.value
+
       Object.defineProperties(comment, {
         range: {
           configurable: true,
           get() {
             commentReads++
+
             return range
           },
         },
@@ -82,14 +94,17 @@ it.each([64, 256, 1024])(
           configurable: true,
           get() {
             commentReads++
+
             return value
           },
         },
       })
     }
+
     // Measure indexing and lookups together, independent of CI scheduling.
     nodeRangeReads = 0
     const hasComment = createVueGenericCommentMatcher(fragment)
+
     expect(elements.map(hasComment)).toEqual(
       Array.from({ length: size * 2 }, (_, index) => index % 2 === 0),
     )

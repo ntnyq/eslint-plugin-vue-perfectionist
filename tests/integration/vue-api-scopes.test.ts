@@ -73,6 +73,7 @@ it.each(['watchEffect', 'watchSyncEffect'])(
     )
     const log: string[] = []
     const scope = effectScope()
+
     try {
       scope.run(() =>
         runInNewContext(result.output, { watchEffect, watchSyncEffect, log }),
@@ -81,6 +82,7 @@ it.each(['watchEffect', 'watchSyncEffect'])(
     } finally {
       scope.stop()
     }
+
     expect(result.fixed).toBe(false)
     expect(result.output).toBe(source)
     expect(result.messages.map(message => message.messageId)).toEqual([
@@ -260,6 +262,7 @@ it.each(
       },
       filename,
     )
+
     expect(result).toEqual({ fixed: false, messages: [], output: source })
   },
 )
@@ -292,6 +295,7 @@ const Vue = { defineComponent: value => value, onMounted: fn => fn(), ref: value
     }
     const linter = new Linter()
     const result = linter.verifyAndFix(source, composedConfig, 'Test.vue')
+
     expect(
       result.messages.map(message => [message.ruleId, message.messageId]),
     ).toEqual([
@@ -302,10 +306,12 @@ const Vue = { defineComponent: value => value, onMounted: fn => fn(), ref: value
     ])
     expect(result.fixed).toBe(false)
     expect(result.output).toBe(source)
+
     for (const message of result.messages) {
       expect(message.fix).toBeUndefined()
       expect(message.suggestions).toBeUndefined()
     }
+
     expect(
       linter.verifyAndFix(result.output, composedConfig, 'Test.vue'),
     ).toEqual(result)
@@ -425,6 +431,7 @@ it.each([false, true])(
       },
       'Test.vue',
     )
+
     expect(messages.map(message => message.messageId)).toEqual([
       'unexpectedFunctionResultPattern',
       'expectedInlineCallback',
@@ -474,6 +481,7 @@ const result = useSubscription(handler)
       },
     }
     const result = linter.verifyAndFix(source, composedConfig, 'Test.vue')
+
     expect(
       result.messages.map(message => [message.ruleId, message.messageId]),
     ).toEqual([
@@ -483,10 +491,12 @@ const result = useSubscription(handler)
     ])
     expect(result.fixed).toBe(false)
     expect(result.output).toBe(source)
+
     for (const message of result.messages) {
       expect(message.fix).toBeUndefined()
       expect(message.suggestions).toBeUndefined()
     }
+
     expect(
       linter.verifyAndFix(result.output, composedConfig, 'Test.vue'),
     ).toEqual(result)
@@ -529,6 +539,7 @@ function local(ref: Function) { const state = ref(false) }
         },
         'Test.vue',
       )
+
       expect(result.messages.map(message => message.messageId)).toEqual(
         autoImport
           ? Array.from(
@@ -565,6 +576,7 @@ onMounted(handler)
         },
       }
       const result = linter.verifyAndFix(source, configuration, 'Test.vue')
+
       expect(result.messages.map(message => message.messageId)).toEqual([
         'inconsistentTemplateRefName',
         'unexpectedRefPattern',
