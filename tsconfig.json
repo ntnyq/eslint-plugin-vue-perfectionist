@@ -17,6 +17,7 @@
     "./docs/vite.config.ts",
     "./docs/**/*.d.ts",
     "./docs/.vitepress/**/*.ts",
+    "./docs/.vitepress/**/*.vue",
     "./*.config.ts"
   ],
   "exclude": ["**/node_modules", "**/dist"]

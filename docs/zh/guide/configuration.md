@@ -43,8 +43,8 @@ description: 配置解析器、文件范围、自动导入识别和公共 TypeSc
 
 ```js [eslint.config.mjs]
 import tsParser from '@typescript-eslint/parser'
-import { defineConfig } from 'eslint/config'
 import vuePerfectionist from 'eslint-plugin-vue-perfectionist'
+import { defineConfig } from 'eslint/config'
 
 export default defineConfig([
   {

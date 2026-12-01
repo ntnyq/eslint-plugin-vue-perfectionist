@@ -62,8 +62,8 @@ Register the plugin and enable the rules you want in `eslint.config.mjs`:
 
 ```js
 import tsParser from '@typescript-eslint/parser'
-import { defineConfig } from 'eslint/config'
 import vuePerfectionist from 'eslint-plugin-vue-perfectionist'
+import { defineConfig } from 'eslint/config'
 import vueParser from 'vue-eslint-parser'
 
 export default defineConfig([

@@ -1,15 +1,5 @@
 # Dependency compatibility and security
 
-## minimatch preprocessing
-
-The workspace override moves affected minimatch versions to 11.0.7 for
-[GHSA-g3hv-75wg-m249](https://github.com/isaacs/minimatch/security/advisories/GHSA-g3hv-75wg-m249).
-Current ESLint and typescript-eslint releases still request vulnerable 10.x
-versions. Remove the override once those consumers require patched releases.
-Workspace overrides protect this repository's installed tooling; they do not
-propagate to consumers of the published plugin. Consumers should audit their
-own ESLint dependency graph and apply a patched resolution as needed.
-
 ## KaTeX renderer options
 
 The Markdown linting toolchain reaches KaTeX through `micromark-extension-math`.

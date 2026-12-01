@@ -52,7 +52,8 @@ Vue's `onWatcherCleanup()` needs the active watcher to register cleanup. Once
 the callback suspends at an `await`, Vue has restored the previous active
 watcher. Register cleanup before suspension so Vue can cancel stale work when
 the watcher reruns. The callback parameter `onCleanup` is bound to the watcher
-and can be called after an `await`. See [Vue's watcher cleanup guide](https://vuejs.org/guide/essentials/watchers.html#side-effect-cleanup).
+and can be called after an `await`. Vue only runs cleanup functions that are
+already registered when the watcher reruns or stops. See [Vue's watcher cleanup guide](https://vuejs.org/guide/essentials/watchers.html#side-effect-cleanup).
 
 ::: correct
 
@@ -113,26 +114,31 @@ watchEffect(async () => {
 
 :::
 
-A branch that skips the `await` makes the following call outside the rule's
-reporting threshold. If cleanup must be registered after asynchronous work,
-use the bound parameter.
+When opening a resource asynchronously, register cleanup before the `await`.
+If the watcher reruns or stops before the resource is ready, release it as soon
+as it becomes available.
 
 ::: correct
 
 ```js
-import { onWatcherCleanup, watchEffect } from 'vue'
-
-watchEffect(async () => {
-  if (useCache()) {
-    await readCache()
-  }
-
-  onWatcherCleanup(dispose)
-})
+import { watchEffect } from 'vue'
 
 watchEffect(async onCleanup => {
-  const dispose = await openResource()
-  onCleanup(dispose)
+  let invalidated = false
+  let dispose
+
+  onCleanup(() => {
+    invalidated = true
+    dispose?.()
+  })
+
+  const release = await openResource()
+  if (invalidated) {
+    release()
+    return
+  }
+
+  dispose = release
 })
 ```
 
@@ -172,6 +178,24 @@ outer `catch`. A synchronous exception while evaluating an `await` operand can
 reach `catch` or `finally` before suspension. A rejected awaited promise reaches
 its handler after suspension. A call after `finally` is checked along the paths
 that continue to it.
+
+### Conditional awaits
+
+The rule does not report the call below because the condition can skip the
+`await`. If `useCache()` returns `true`, the call runs after suspension and Vue
+cannot register cleanup for that run.
+
+```js
+import { onWatcherCleanup, watchEffect } from 'vue'
+
+watchEffect(async () => {
+  if (useCache()) {
+    await readCache()
+  }
+
+  onWatcherCleanup(dispose)
+})
+```
 
 ## :mag: Implementation
 

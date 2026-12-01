@@ -5,6 +5,7 @@
   "editor.formatOnSave": true,
   "editor.defaultFormatter": "oxc.oxc-vscode",
   "editor.codeActionsOnSave": {
+    "source.format.oxc": "explicit",
     "source.fixAll.eslint": "explicit",
     "source.organizeImports": "never",
     "source.sortImports": "never"
@@ -40,6 +41,7 @@
     "Rects",
     "shiki",
     "shikijs",
+    "Taze",
     "tsdown",
     "TSES",
     "tsgo",

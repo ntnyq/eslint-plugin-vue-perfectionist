@@ -433,6 +433,7 @@ setup 在实例创建时执行；宏涉及编译处理及提升，顶层 await �
 
 ```ts
 const count = ref(0)
+
 watchEffect(() => console.log(count.value))
 count.value = 1
 ```
@@ -441,6 +442,7 @@ count.value = 1
 
 ```ts
 const data = await loadData()
+
 defineExpose({ data })
 ```
 

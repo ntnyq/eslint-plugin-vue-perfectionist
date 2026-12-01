@@ -19,6 +19,7 @@ description: 潜在 Vue 专用规则的上游覆盖情况及边界。
 ```ts
 watch(source, async () => {
   const resource = await openResource()
+
   onWatcherCleanup(() => resource.close())
 })
 ```
@@ -64,6 +65,7 @@ Vue 的示例在副作用内调用 `toValue()`，以便追踪 ref 或 getter 输
 ```ts
 function useRequest(source: MaybeRefOrGetter<string>) {
   const url = toValue(source)
+
   watchEffect(() => fetch(url))
 }
 ```

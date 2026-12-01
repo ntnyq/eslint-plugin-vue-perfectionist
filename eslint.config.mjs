@@ -4,7 +4,6 @@ import { defineESLintConfig } from '@ntnyq/eslint-config'
 
 export default defineESLintConfig(
   {
-    ignores: ['tests/fixtures/**'],
     oxfmt: true,
     prettier: false,
     svgo: true,
@@ -14,6 +13,11 @@ export default defineESLintConfig(
         'eslint-plugin/require-meta-languages': 'off',
       },
     },
+    ignores: [
+      'tests/fixtures/**',
+      // VitePress validates rule examples with their own rule and option profiles.
+      'docs/{rules,zh/rules}/**/*.md/**',
+    ],
     test: {
       vitest: {
         overrides: {

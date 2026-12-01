@@ -594,6 +594,7 @@ and hoisting, and top-level await introduces asynchronous boundaries.
 
 ```ts
 const count = ref(0)
+
 watchEffect(() => console.log(count.value))
 count.value = 1
 ```
@@ -603,6 +604,7 @@ assigned to a `const` stop handle.
 
 ```ts
 const data = await loadData()
+
 defineExpose({ data })
 ```
 

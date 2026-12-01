@@ -30,6 +30,7 @@ available and when they are disposed.
 ```ts
 watch(source, async () => {
   const resource = await openResource()
+
   onWatcherCleanup(() => resource.close())
 })
 ```
@@ -113,6 +114,7 @@ and [the `toValue()` API](https://vuejs.org/api/reactivity-utilities.html#tovalu
 ```ts
 function useRequest(source: MaybeRefOrGetter<string>) {
   const url = toValue(source)
+
   watchEffect(() => fetch(url))
 }
 ```

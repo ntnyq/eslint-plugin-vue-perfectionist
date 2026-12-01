@@ -57,8 +57,8 @@ yarn add -D @typescript-eslint/parser typescript@6
 
 ```js [eslint.config.mjs]
 import tsParser from '@typescript-eslint/parser'
-import { defineConfig } from 'eslint/config'
 import vuePerfectionist from 'eslint-plugin-vue-perfectionist'
+import { defineConfig } from 'eslint/config'
 import vueParser from 'vue-eslint-parser'
 
 export default defineConfig([

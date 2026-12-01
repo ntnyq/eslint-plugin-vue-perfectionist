@@ -47,7 +47,7 @@ export default defineConfig([
 
 ## :book: 规则详情 {#rule-details}
 
-Vue 的 `onWatcherCleanup()` 依赖当前活跃的侦听器来注册清理函数。回调在 `await` 处挂起后，Vue 已恢复先前活跃的侦听器。请在挂起前注册清理函数，让 Vue 在侦听器重新运行时能取消过时的操作。回调参数 `onCleanup` 已绑定到该侦听器，可以在 `await` 后调用。详见 [Vue 侦听器清理指南](https://cn.vuejs.org/guide/essentials/watchers.html#side-effect-cleanup)。
+Vue 的 `onWatcherCleanup()` 依赖当前活跃的侦听器来注册清理函数。回调在 `await` 处挂起后，Vue 已恢复先前活跃的侦听器。请在挂起前注册清理函数，让 Vue 在侦听器重新运行时能取消过时的操作。回调参数 `onCleanup` 已绑定到该侦听器，可以在 `await` 后调用。侦听器重新运行或停止时，Vue 只会执行当时已注册的清理函数。详见 [Vue 侦听器清理指南](https://cn.vuejs.org/guide/essentials/watchers.html#side-effect-cleanup)。
 
 ::: correct
 
@@ -107,24 +107,29 @@ watchEffect(async () => {
 
 :::
 
-如果存在跳过 `await` 的分支，后续调用不会触发报告。如果需要在异步操作完成后注册清理函数，可以使用已绑定的回调参数。
+异步打开资源时，请在 `await` 前注册清理函数。如果侦听器在资源就绪前重新运行或停止，就在拿到资源时立即释放。
 
 ::: correct
 
 ```js
-import { onWatcherCleanup, watchEffect } from 'vue'
-
-watchEffect(async () => {
-  if (useCache()) {
-    await readCache()
-  }
-
-  onWatcherCleanup(dispose)
-})
+import { watchEffect } from 'vue'
 
 watchEffect(async onCleanup => {
-  const dispose = await openResource()
-  onCleanup(dispose)
+  let invalidated = false
+  let dispose
+
+  onCleanup(() => {
+    invalidated = true
+    dispose?.()
+  })
+
+  const release = await openResource()
+  if (invalidated) {
+    release()
+    return
+  }
+
+  dispose = release
 })
 ```
 
@@ -144,6 +149,22 @@ watchEffect(async onCleanup => {
 规则根据 ESLint 控制流分析显式的 `await` 表达式，并根据语法近似判断分支可达性和异常。对于解构声明和赋值，先分析右侧值，再分析解构模式。规则跳过解构模式内部的 `await` 以及 `for await...of` 的隐式挂起。
 
 规则会考虑 `break` 和 `continue` 跳转前经过的 `finally` 块。规则从可能抛错的操作处跟踪异常，异常经过中间的 `finally` 块后才进入外层 `catch`。如果对 `await` 操作数求值时发生同步异常，控制流可在挂起前进入 `catch` 或 `finally`。如果被等待的 Promise 拒绝，则在挂起后进入相应的处理逻辑。对于 `finally` 之后的调用，规则检查实际能够继续到达该调用的路径。
+
+### 条件 await {#conditional-awaits}
+
+下面的条件分支可以跳过 `await`，因此规则不会报告这次调用。如果 `useCache()` 返回 `true`，调用会在挂起后执行，Vue 无法为本次运行注册清理函数。
+
+```js
+import { onWatcherCleanup, watchEffect } from 'vue'
+
+watchEffect(async () => {
+  if (useCache()) {
+    await readCache()
+  }
+
+  onWatcherCleanup(dispose)
+})
+```
 
 ## :mag: 实现 {#implementation}
 
