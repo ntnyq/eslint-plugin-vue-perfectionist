@@ -213,23 +213,23 @@ wrappers are supported; computed and optional calls do not gain Vue identity.
 
 For example, configure a router group with:
 
-```js
-export default {
-  rules: {
-    'vue-perfectionist/sort-composable-body': [
-      'error',
+```json
+{
+  "rules": {
+    "vue-perfectionist/sort-composable-body": [
+      "error",
       {
-        groups: ['constant', 'router', 'composable', 'ref', 'function'],
-        customGroups: [
+        "groups": ["constant", "router", "composable", "ref", "function"],
+        "customGroups": [
           {
-            groupName: 'router',
-            callNamePattern: '^useRouter$',
-            importSourcePattern: '^vue-router$',
-          },
-        ],
-      },
-    ],
-  },
+            "groupName": "router",
+            "callNamePattern": "^useRouter$",
+            "importSourcePattern": "^vue-router$"
+          }
+        ]
+      }
+    ]
+  }
 }
 ```
 

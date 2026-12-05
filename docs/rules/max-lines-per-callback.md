@@ -223,19 +223,23 @@ Enable `settings['vue-perfectionist'].vueuse: true` to check the VueUse APIs
 listed below. The rule-level `vueuse` boolean overrides the shared value:
 `options.vueuse ?? settings['vue-perfectionist'].vueuse ?? false`.
 
-```js
-import { defineConfig } from 'eslint/config'
-
-export default defineConfig([
-  {
-    settings: {
-      'vue-perfectionist': { vueuse: true, autoImport: true },
-    },
-    rules: {
-      'vue-perfectionist/max-lines-per-callback': ['error', { max: 3 }],
-    },
+```json
+{
+  "settings": {
+    "vue-perfectionist": {
+      "vueuse": true,
+      "autoImport": true
+    }
   },
-])
+  "rules": {
+    "vue-perfectionist/max-lines-per-callback": [
+      "error",
+      {
+        "max": 3
+      }
+    ]
+  }
+}
 ```
 
 | Group       | VueUse APIs                                                                                                                                                                      | Callback index |

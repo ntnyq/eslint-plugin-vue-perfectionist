@@ -40,6 +40,14 @@ const EXAMPLE_PROFILES: Record<string, ExampleProfile> = {
     rule: 'require-composable-return-bindings',
     options: { allowParameters: true },
   },
+  'return-bindings-wrappers': {
+    rule: 'require-composable-return-bindings',
+    options: {
+      allowWrappers: [
+        { source: 'vue', names: ['readonly', 'shallowReadonly'] },
+      ],
+    },
+  },
   'return-bindings-custom-names': {
     rule: 'require-composable-return-bindings',
     options: { functionPattern: '^create[A-Z]', ignoreNames: ['createLegacy'] },

@@ -10,6 +10,8 @@ import {
 } from '../utils/ast/object-members.ts'
 import { findScopeReference } from '../utils/ast/scope.ts'
 import { createRule } from '../utils/create-rule.ts'
+import { getCallIdentity } from '../utils/vue/call-identity.ts'
+import { resolveVueGlobals } from '../utils/vue/globals.ts'
 import type { TSESTree } from '@typescript-eslint/utils'
 import type {
   RequireComposableReturnBindingsMessageId,
@@ -55,6 +57,30 @@ export const requireComposableReturnBindings = createRule<
               'Allow current function parameter bindings; defaults to false.',
             type: 'boolean',
           },
+          allowWrappers: {
+            description:
+              'Imported functions allowed to wrap a single binding; defaults to [].',
+            type: 'array',
+            items: {
+              type: 'object',
+              properties: {
+                source: {
+                  description: 'Exact import module specifier.',
+                  type: 'string',
+                  minLength: 1,
+                },
+                names: {
+                  description: 'Original export names, or default.',
+                  type: 'array',
+                  items: { type: 'string', minLength: 1 },
+                  minItems: 1,
+                  uniqueItems: true,
+                },
+              },
+              required: ['source', 'names'],
+              additionalProperties: false,
+            },
+          },
         },
       },
     ],
@@ -67,7 +93,7 @@ export const requireComposableReturnBindings = createRule<
       unexpectedAlias:
         'Return key "{{key}}" must match binding "{{name}}" when allowAliases is false.',
       unexpectedParameter:
-        'Parameter "{{name}}" cannot be exposed directly unless allowParameters is true.',
+        'Parameter "{{name}}" cannot be exposed unless allowParameters is true.',
       unexpectedSpread:
         'Expose individual local bindings instead of spreading into the return object.',
       dynamicKey: 'Use a static public key in the composable return object.',
@@ -77,8 +103,57 @@ export const requireComposableReturnBindings = createRule<
   },
   defaultOptions: [{}],
   create(context, [options]) {
+    const sourceCode = context.sourceCode
     const pattern = new RegExp(options.functionPattern ?? '^use[A-Z]')
     const ignored = new Set(options.ignoreNames)
+    const wrappers = options.allowWrappers ?? []
+    const vueWrapperNames = wrappers
+      .filter(wrapper => wrapper.source === 'vue')
+      .flatMap(wrapper => wrapper.names)
+    const vueGlobals = vueWrapperNames.length
+      ? resolveVueGlobals(context.settings, vueWrapperNames)
+      : []
+
+    function getExposedBinding(value: TSESTree.Node) {
+      const expression = unwrapExpression(value)
+
+      if (expression.type === 'Identifier') {
+        return expression
+      }
+
+      if (!wrappers.length || expression.type !== 'CallExpression') {
+        return undefined
+      }
+
+      const [argument] = expression.arguments
+
+      if (!argument || expression.arguments.length !== 1) {
+        return undefined
+      }
+
+      const binding = unwrapExpression(argument)
+
+      if (binding.type !== 'Identifier') {
+        return undefined
+      }
+
+      const identity = getCallIdentity(expression, sourceCode)
+
+      if (!identity) {
+        return undefined
+      }
+
+      const { exportedName, isUnbound, localName, source } = identity
+      const allowed =
+        (isUnbound && vueGlobals.includes(localName)) ||
+        (exportedName !== undefined &&
+          wrappers.some(
+            wrapper =>
+              wrapper.source === source && wrapper.names.includes(exportedName),
+          ))
+
+      return allowed ? binding : undefined
+    }
 
     function check(fn: FunctionNode | undefined, value: TSESTree.Node | null) {
       if (!fn || !value || fn.generator) {
@@ -115,13 +190,9 @@ export const requireComposableReturnBindings = createRule<
           continue
         }
 
-        const binding = unwrapExpression(member.value)
+        const binding = getExposedBinding(member.value)
 
-        if (
-          member.method ||
-          member.kind !== 'init' ||
-          binding.type !== 'Identifier'
-        ) {
+        if (member.method || member.kind !== 'init' || !binding) {
           context.report({
             node: member,
             messageId: 'expectedBinding',
@@ -131,7 +202,7 @@ export const requireComposableReturnBindings = createRule<
         }
 
         const definitions =
-          findScopeReference(binding, context.sourceCode)?.resolved?.defs ?? []
+          findScopeReference(binding, sourceCode)?.resolved?.defs ?? []
         const parameter = definitions.some(
           def => def.type === 'Parameter' && def.node === fn,
         )

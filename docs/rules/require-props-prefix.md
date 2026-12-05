@@ -136,17 +136,28 @@ the rule does not assume destructuring always loses reactivity.
 With `eslint-plugin-vue` registered as `vue` and both plugins and the Vue parser
 already configured, combine these rules:
 
-```js
-rules: {
-  'vue/define-props-destructuring': ['error', {
-    destructure: 'never',
-  }],
-  'vue/require-macro-variable-name': ['error', {
-    defineProps: 'props',
-  }],
-  'vue-perfectionist/require-props-prefix': ['error', {
-    autofix: false,
-  }],
+```json
+{
+  "rules": {
+    "vue/define-props-destructuring": [
+      "error",
+      {
+        "destructure": "never"
+      }
+    ],
+    "vue/require-macro-variable-name": [
+      "error",
+      {
+        "defineProps": "props"
+      }
+    ],
+    "vue-perfectionist/require-props-prefix": [
+      "error",
+      {
+        "autofix": false
+      }
+    ]
+  }
 }
 ```
 

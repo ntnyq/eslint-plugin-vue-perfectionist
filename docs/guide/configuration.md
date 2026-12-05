@@ -125,6 +125,9 @@ but declaring globals alone does not enable API recognition.
 Local declarations, parameters, imports from other modules, and type-only
 imports still take precedence and are not treated as auto-imports.
 
+`require-composable-return-bindings` recognizes unbound names listed under the
+`vue` source in its `allowWrappers` option.
+
 For `sort-script-setup`, `callback-style`, `max-lines-per-callback`,
 `prefer-watch-effect-alias`, `require-injection-key`, and `prefer-on-scope-dispose`, an explicit `vueGlobals` option
 replaces the shared selection of built-in Vue APIs, including `vueGlobals: []`

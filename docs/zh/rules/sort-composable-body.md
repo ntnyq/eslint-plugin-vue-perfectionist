@@ -203,23 +203,23 @@ function useCounter() {
 
 例如，配置路由分组：
 
-```js
-export default {
-  rules: {
-    'vue-perfectionist/sort-composable-body': [
-      'error',
+```json
+{
+  "rules": {
+    "vue-perfectionist/sort-composable-body": [
+      "error",
       {
-        groups: ['constant', 'router', 'composable', 'ref', 'function'],
-        customGroups: [
+        "groups": ["constant", "router", "composable", "ref", "function"],
+        "customGroups": [
           {
-            groupName: 'router',
-            callNamePattern: '^useRouter$',
-            importSourcePattern: '^vue-router$',
-          },
-        ],
-      },
-    ],
-  },
+            "groupName": "router",
+            "callNamePattern": "^useRouter$",
+            "importSourcePattern": "^vue-router$"
+          }
+        ]
+      }
+    ]
+  }
 }
 ```
 

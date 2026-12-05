@@ -117,19 +117,18 @@ const open = Vue.shallowRef(false)
 
 规则级 `vueuse` 选项优先于共享设置：`options.vueuse ?? settings['vue-perfectionist'].vueuse ?? false`。它仅控制内置 `useToggle` 目标。Vue 内置目标和显式 `targets` 均不受此开关影响。
 
-```js
-import { defineConfig } from 'eslint/config'
-
-export default defineConfig([
-  {
-    settings: {
-      'vue-perfectionist': { vueuse: true, autoImport: true },
-    },
-    rules: {
-      'vue-perfectionist/prefer-function-result-pattern': 'error',
-    },
+```json
+{
+  "settings": {
+    "vue-perfectionist": {
+      "vueuse": true,
+      "autoImport": true
+    }
   },
-])
+  "rules": {
+    "vue-perfectionist/prefer-function-result-pattern": "error"
+  }
+}
 ```
 
 这会启用以下来自 `@vueuse/core` 的内置目标：
@@ -373,21 +372,17 @@ const visible = computed({
 
 对于 `unplugin-auto-import`，启用共享设置：
 
-```js
-import { defineConfig } from 'eslint/config'
-
-export default defineConfig([
-  {
-    settings: {
-      'vue-perfectionist': {
-        autoImport: true,
-      },
-    },
-    rules: {
-      'vue-perfectionist/prefer-function-result-pattern': 'error',
-    },
+```json
+{
+  "settings": {
+    "vue-perfectionist": {
+      "autoImport": true
+    }
   },
-])
+  "rules": {
+    "vue-perfectionist/prefer-function-result-pattern": "error"
+  }
+}
 ```
 
 这会启用**所有已配置目标**中的未绑定名称，包括自定义方法及 ESLint `languageOptions.globals` 声明的名称。每个目标可独立覆盖：

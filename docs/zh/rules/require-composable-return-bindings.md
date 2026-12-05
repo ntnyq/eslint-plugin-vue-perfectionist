@@ -81,7 +81,7 @@ function useResize() {
 
 :::
 
-直接写在返回对象中的字面量、调用、属性访问、计算、函数、方法、getter、setter、数组和嵌套对象都会报告。嵌套对象作为内联值只报告一次，不递归检查内部字段。
+默认会报告直接写在返回对象中的字面量、调用、属性访问、计算、函数、方法、getter、setter、数组和嵌套对象。嵌套对象作为内联值只报告一次，不递归检查内部字段。
 
 ::: incorrect
 
@@ -172,26 +172,28 @@ function useResize() {
 
 ## :wrench: 选项 {#options}
 
-```js
+```json
 {
-  'vue-perfectionist/require-composable-return-bindings': [
-    'error',
+  "vue-perfectionist/require-composable-return-bindings": [
+    "error",
     {
-      functionPattern: '^use[A-Z]',
-      ignoreNames: [],
-      allowAliases: true,
-      allowParameters: false,
-    },
-  ],
+      "functionPattern": "^use[A-Z]",
+      "ignoreNames": [],
+      "allowAliases": true,
+      "allowParameters": false,
+      "allowWrappers": []
+    }
+  ]
 }
 ```
 
-| 选项              | 类型       | 默认值        | 含义                                                                     |
-| ----------------- | ---------- | ------------- | ------------------------------------------------------------------------ |
-| `functionPattern` | `string`   | `'^use[A-Z]'` | 匹配函数绑定名的正则表达式。空字符串匹配所有具名定义；无效正则会被拒绝。 |
-| `ignoreNames`     | `string[]` | `[]`          | 精确排除的绑定名，优先于正则。替换整个列表；空数组不排除任何函数。       |
-| `allowAliases`    | `boolean`  | `true`        | 是否允许静态公开字段名与绑定名不同。                                     |
-| `allowParameters` | `boolean`  | `false`       | 是否允许当前函数的参数绑定，包括解构、默认值和剩余参数。                 |
+| 选项              | 类型                                    | 默认值        | 含义                                                                     |
+| ----------------- | --------------------------------------- | ------------- | ------------------------------------------------------------------------ |
+| `functionPattern` | `string`                                | `'^use[A-Z]'` | 匹配函数绑定名的正则表达式。空字符串匹配所有具名定义；无效正则会被拒绝。 |
+| `ignoreNames`     | `string[]`                              | `[]`          | 精确排除的绑定名，优先于正则。替换整个列表；空数组不排除任何函数。       |
+| `allowAliases`    | `boolean`                               | `true`        | 是否允许静态公开字段名与绑定名不同。                                     |
+| `allowParameters` | `boolean`                               | `false`       | 是否允许当前函数的参数绑定，包括解构、默认值和剩余参数。                 |
+| `allowWrappers`   | `{ source: string, names: string[] }[]` | `[]`          | 允许指定函数包装返回字段中的单个绑定。                                   |
 
 ### `allowAliases`
 
@@ -233,12 +235,67 @@ function useResize(target, { disabled }) {
 
 :::
 
+### `allowWrappers`
+
+用以下选项可以在返回字段中直接用 Vue 的 `readonly` 和 `shallowReadonly` 包装绑定。
+
+```json
+{
+  "allowWrappers": [
+    {
+      "source": "vue",
+      "names": ["readonly", "shallowReadonly"]
+    }
+  ]
+}
+```
+
+每项配置按导入来源和原始导出名匹配，支持命名导入别名和非计算的命名空间成员调用。默认导入使用 `default`。开启共享设置 `settings['vue-perfectionist'].autoImport` 后，`vue` 来源下配置的未绑定名称也允许作为自动导入使用。
+
+::: correct return-bindings-wrappers
+
+```ts
+import { reactive, readonly, shallowReadonly, shallowRef } from 'vue'
+
+function useCounter() {
+  const count = shallowRef(0)
+  const limits = reactive({ max: 10 })
+
+  function increment() {
+    if (count.value < limits.max) count.value++
+  }
+
+  return { count: readonly(count), limits: shallowReadonly(limits), increment }
+}
+```
+
+:::
+
+每次调用只能传入一个绑定引用。绑定来源、`allowParameters` 和 `allowAliases` 的检查继续应用于这个绑定。传入内联值、属性访问、嵌套调用或展开参数，以及使用可选调用，都会产生诊断。
+
+::: incorrect return-bindings-wrappers
+
+```ts
+import { readonly, shallowReadonly } from 'vue'
+
+const shared = { count: 0 }
+
+function useCounter() {
+  return { state: readonly(shared), limits: shallowReadonly({ max: 10 }) }
+}
+```
+
+:::
+
 ### 函数选择 {#function-selection}
 
 例如，检查 `createXxx` 定义，并排除 `createLegacy`：
 
-```js
-{ functionPattern: '^create[A-Z]', ignoreNames: ['createLegacy'] }
+```json
+{
+  "functionPattern": "^create[A-Z]",
+  "ignoreNames": ["createLegacy"]
+}
 ```
 
 ::: correct return-bindings-custom-names

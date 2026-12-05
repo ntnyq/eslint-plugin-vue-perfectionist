@@ -15,6 +15,14 @@ const nestedComposableCode = `(() => {
   return usePage()
 })()`
 
+const vueWrapperOptions = {
+  allowWrappers: [{ source: 'vue', names: ['readonly', 'shallowReadonly'] }],
+} satisfies RequireComposableReturnBindingsOptions
+const vueWrapperImport = "import { readonly, shallowReadonly } from 'vue'\n"
+const readonlyFieldCode =
+  'function usePage() { const state = {}; return { state: readonly(state) } }'
+const autoImport = { 'vue-perfectionist': { autoImport: true } }
+
 await run<
   RequireComposableReturnBindingsOptions,
   RequireComposableReturnBindingsMessageId
@@ -86,6 +94,46 @@ await run<
       options: { allowAliases: false },
     },
     {
+      code: vueWrapperImport + readonlyFieldCode,
+      options: vueWrapperOptions,
+    },
+    {
+      code: "import { readonly as expose } from 'vue'; function usePage() { const state = {}; return { publicState: (expose(state as object))! } }",
+      options: vueWrapperOptions,
+    },
+    {
+      code: "import * as Vue from 'vue'; function usePage() { const state = {}; return { state: Vue.shallowReadonly(state) } }",
+      options: { ...vueWrapperOptions, allowAliases: false },
+    },
+    {
+      code: "import wrap from './wrappers'; import { protect } from './wrappers'; function usePage() { const state = {}; return { wrapped: wrap(state), protected: protect(state) } }",
+      options: {
+        allowWrappers: [
+          { source: './wrappers', names: ['default', 'protect'] },
+        ],
+      },
+    },
+    {
+      code: `${
+        vueWrapperImport
+      }const usePage = state => ({ state: readonly(state) })`,
+      options: {
+        ...vueWrapperOptions,
+        allowParameters: true,
+        allowAliases: false,
+      },
+    },
+    {
+      code: readonlyFieldCode,
+      options: vueWrapperOptions,
+      settings: autoImport,
+    },
+    {
+      filename: 'Test.vue',
+      code: `<script setup lang="ts">${vueWrapperImport}${readonlyFieldCode}</script>`,
+      options: vueWrapperOptions,
+    },
+    {
       code: 'function usePage() { return { count: 0 } }',
       options: { ignoreNames: ['usePage'] },
     },
@@ -141,6 +189,64 @@ await run<
       ],
       output: null,
     })),
+    {
+      description: 'requires explicit opt-in for wrappers',
+      code: vueWrapperImport + readonlyFieldCode,
+      errors: [{ messageId: 'expectedBinding', data: { key: 'state' } }],
+      output: null,
+    },
+    ...[
+      'readonly()',
+      'readonly({})',
+      'readonly(state.value)',
+      'readonly(...state)',
+      'readonly(state, state)',
+      'readonly(shallowReadonly(state))',
+      'readonly?.(state)',
+      'computed(state)',
+    ].map(expression => ({
+      code: `${vueWrapperImport}import { computed } from 'vue'; function usePage() { const state = {}; return { state: ${expression} } }`,
+      options: vueWrapperOptions,
+      errors: ['expectedBinding' as const],
+      output: null,
+    })),
+    ...[
+      `import { readonly } from './other'; ${readonlyFieldCode}`,
+      `import { type readonly } from 'vue'; ${readonlyFieldCode}`,
+      `${vueWrapperImport}function usePage(readonly) { const state = {}; return { state: readonly(state) } }`,
+    ].map(code => ({
+      code,
+      options: vueWrapperOptions,
+      settings: autoImport,
+      errors: ['expectedBinding' as const],
+      output: null,
+    })),
+    {
+      code: readonlyFieldCode,
+      options: vueWrapperOptions,
+      errors: ['expectedBinding'],
+      output: null,
+    },
+    {
+      description:
+        'checks the wrapped binding for locality, parameters, and aliases',
+      code: `${
+        vueWrapperImport
+      }const external = {}; function usePage(target) { const state = {}; return { external: readonly(external), target: readonly(target), renamed: readonly(state) } }`,
+      options: { ...vueWrapperOptions, allowAliases: false },
+      errors: [
+        {
+          messageId: 'nonLocalBinding',
+          data: { name: 'external', functionName: 'usePage' },
+        },
+        { messageId: 'unexpectedParameter', data: { name: 'target' } },
+        {
+          messageId: 'unexpectedAlias',
+          data: { key: 'renamed', name: 'state' },
+        },
+      ],
+      output: null,
+    },
     ...[
       'reset() {}',
       'get count() { return 0 }',
@@ -348,6 +454,15 @@ describe('require-composable-return-bindings configuration', () => {
     { allowAliases: null },
     { allowParameters: 1 },
     { allowParameters: null },
+    { allowWrappers: true },
+    { allowWrappers: ['readonly'] },
+    { allowWrappers: [{ names: ['readonly'] }] },
+    { allowWrappers: [{ source: 'vue' }] },
+    { allowWrappers: [{ source: '', names: ['readonly'] }] },
+    { allowWrappers: [{ source: 'vue', names: [] }] },
+    { allowWrappers: [{ source: 'vue', names: [''] }] },
+    { allowWrappers: [{ source: 'vue', names: ['readonly', 'readonly'] }] },
+    { allowWrappers: [{ source: 'vue', names: ['readonly'], extra: true }] },
     { unknown: true },
   ])('rejects invalid options: %j', async options => {
     await expect(tester.valid({ code: '', options })).rejects.toThrow()

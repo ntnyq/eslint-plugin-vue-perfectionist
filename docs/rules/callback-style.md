@@ -196,19 +196,18 @@ Enable `settings['vue-perfectionist'].vueuse: true` to check the VueUse APIs
 listed below. The rule-level `vueuse` boolean overrides the shared value:
 `options.vueuse ?? settings['vue-perfectionist'].vueuse ?? false`.
 
-```js
-import { defineConfig } from 'eslint/config'
-
-export default defineConfig([
-  {
-    settings: {
-      'vue-perfectionist': { vueuse: true, autoImport: true },
-    },
-    rules: {
-      'vue-perfectionist/callback-style': 'error',
-    },
+```json
+{
+  "settings": {
+    "vue-perfectionist": {
+      "vueuse": true,
+      "autoImport": true
+    }
   },
-])
+  "rules": {
+    "vue-perfectionist/callback-style": "error"
+  }
+}
 ```
 
 | Group       | VueUse APIs                                                                                                                                                                      | Callback index |
@@ -305,43 +304,39 @@ continue to match regardless of this option.
 For example, explicitly configure VueUse callbacks with built-in integration
 disabled. Their auto-import recognition still inherits the shared setting:
 
-```js
-import { defineConfig } from 'eslint/config'
-
-export default defineConfig([
-  {
-    settings: {
-      'vue-perfectionist': {
-        autoImport: true,
-      },
-    },
-    rules: {
-      'vue-perfectionist/callback-style': [
-        'error',
-        {
-          vueuse: false,
-          customCallbacks: [
-            {
-              source: '@vueuse/core',
-              name: 'useResizeObserver',
-              callbackIndices: [1],
-            },
-            {
-              source: '@vueuse/core',
-              name: 'tryOnMounted',
-              callbackIndices: [0],
-            },
-            {
-              source: '@vueuse/core',
-              name: 'tryOnUnmounted',
-              callbackIndices: [0],
-            },
-          ],
-        },
-      ],
-    },
+```json
+{
+  "settings": {
+    "vue-perfectionist": {
+      "autoImport": true
+    }
   },
-])
+  "rules": {
+    "vue-perfectionist/callback-style": [
+      "error",
+      {
+        "vueuse": false,
+        "customCallbacks": [
+          {
+            "source": "@vueuse/core",
+            "name": "useResizeObserver",
+            "callbackIndices": [1]
+          },
+          {
+            "source": "@vueuse/core",
+            "name": "tryOnMounted",
+            "callbackIndices": [0]
+          },
+          {
+            "source": "@vueuse/core",
+            "name": "tryOnUnmounted",
+            "callbackIndices": [0]
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 With this configuration:

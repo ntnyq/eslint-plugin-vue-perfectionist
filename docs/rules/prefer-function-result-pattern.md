@@ -129,19 +129,18 @@ The rule-level `vueuse` option overrides the shared setting:
 It controls only the built-in `useToggle` target. Vue's built-in targets and
 explicit `targets` are independent of this switch.
 
-```js
-import { defineConfig } from 'eslint/config'
-
-export default defineConfig([
-  {
-    settings: {
-      'vue-perfectionist': { vueuse: true, autoImport: true },
-    },
-    rules: {
-      'vue-perfectionist/prefer-function-result-pattern': 'error',
-    },
+```json
+{
+  "settings": {
+    "vue-perfectionist": {
+      "vueuse": true,
+      "autoImport": true
+    }
   },
-])
+  "rules": {
+    "vue-perfectionist/prefer-function-result-pattern": "error"
+  }
+}
 ```
 
 This enables the following built-in target from `@vueuse/core`:
@@ -430,21 +429,17 @@ another source keeps the generic filter rather than inspecting its getter.
 
 For `unplugin-auto-import`, enable the shared setting:
 
-```js
-import { defineConfig } from 'eslint/config'
-
-export default defineConfig([
-  {
-    settings: {
-      'vue-perfectionist': {
-        autoImport: true,
-      },
-    },
-    rules: {
-      'vue-perfectionist/prefer-function-result-pattern': 'error',
-    },
+```json
+{
+  "settings": {
+    "vue-perfectionist": {
+      "autoImport": true
+    }
   },
-])
+  "rules": {
+    "vue-perfectionist/prefer-function-result-pattern": "error"
+  }
+}
 ```
 
 This enables unbound names from **all configured targets**, including custom

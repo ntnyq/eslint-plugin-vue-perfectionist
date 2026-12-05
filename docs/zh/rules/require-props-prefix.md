@@ -122,17 +122,28 @@ const label = computed(() => props.title.toUpperCase())
 
 已将 `eslint-plugin-vue` 注册为 `vue`，并配置好两个插件和 Vue 解析器后，可以组合以下规则：
 
-```js
-rules: {
-  'vue/define-props-destructuring': ['error', {
-    destructure: 'never',
-  }],
-  'vue/require-macro-variable-name': ['error', {
-    defineProps: 'props',
-  }],
-  'vue-perfectionist/require-props-prefix': ['error', {
-    autofix: false,
-  }],
+```json
+{
+  "rules": {
+    "vue/define-props-destructuring": [
+      "error",
+      {
+        "destructure": "never"
+      }
+    ],
+    "vue/require-macro-variable-name": [
+      "error",
+      {
+        "defineProps": "props"
+      }
+    ],
+    "vue-perfectionist/require-props-prefix": [
+      "error",
+      {
+        "autofix": false
+      }
+    ]
+  }
 }
 ```
 

@@ -35,22 +35,18 @@ description: 强制 Vue 模板引用使用指定的命名模式。
 
 在现有 Vue 解析器和插件配置中添加规则：
 
-```js
-import { defineConfig } from 'eslint/config'
-
-export default defineConfig([
-  {
-    rules: {
-      'vue-perfectionist/prefer-ref-pattern': [
-        'error',
-        {
-          pattern: '.+Ref$',
-          targets: ['template', 'useTemplateRef', 'render'],
-        },
-      ],
-    },
-  },
-])
+```json
+{
+  "rules": {
+    "vue-perfectionist/prefer-ref-pattern": [
+      "error",
+      {
+        "pattern": ".+Ref$",
+        "targets": ["template", "useTemplateRef", "render"]
+      }
+    ]
+  }
+}
 ```
 
 完整扁平化配置见[指南](../guide/index.md#basic-usage)。模板需要 `vue-eslint-parser`。为相应文件启用规则后，脚本检查也支持使用常规解析器的 JS/TS 文件；TypeScript 需要相应解析器。

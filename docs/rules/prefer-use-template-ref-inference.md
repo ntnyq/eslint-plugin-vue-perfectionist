@@ -65,18 +65,14 @@ The rule recognizes direct, same-name runtime imports from `vue`. For
 auto-imported `useTemplateRef`, enable the shared setting, which defaults to
 `false`:
 
-```js
-import { defineConfig } from 'eslint/config'
-
-export default defineConfig([
-  {
-    settings: {
-      'vue-perfectionist': {
-        autoImport: true,
-      },
-    },
-  },
-])
+```json
+{
+  "settings": {
+    "vue-perfectionist": {
+      "autoImport": true
+    }
+  }
+}
 ```
 
 The setting also recognizes names declared in ESLint's `languageOptions.globals`.

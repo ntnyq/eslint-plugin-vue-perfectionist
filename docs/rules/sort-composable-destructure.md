@@ -188,29 +188,35 @@ matches every member of that category. The first matching custom group wins,
 before the base group. Custom groups cannot infer unknown kinds. `groupName`
 must be unique and cannot reuse the built-in `state` / `method` names.
 
-```js
-const composableSortOptions = {
-  type: 'unsorted',
-  newlinesBetween: 0,
-  groups: [
-    'form-state',
-    'state',
-    { newlinesBetween: 1 },
-    'request',
-    { group: 'method', type: 'name-length', order: 'asc' },
-  ],
-  customGroups: [
+```json
+{
+  "type": "unsorted",
+  "newlinesBetween": 0,
+  "groups": [
+    "form-state",
+    "state",
     {
-      groupName: 'form-state',
-      selector: 'state',
-      elementNamePattern: '^form(Rules|Values)$',
+      "newlinesBetween": 1
+    },
+    "request",
+    {
+      "group": "method",
+      "type": "name-length",
+      "order": "asc"
+    }
+  ],
+  "customGroups": [
+    {
+      "groupName": "form-state",
+      "selector": "state",
+      "elementNamePattern": "^form(Rules|Values)$"
     },
     {
-      groupName: 'request',
-      selector: 'method',
-      elementNamePattern: '^(fetch|refresh|reload)[A-Z]',
-    },
-  ],
+      "groupName": "request",
+      "selector": "method",
+      "elementNamePattern": "^(fetch|refresh|reload)[A-Z]"
+    }
+  ]
 }
 ```
 
@@ -228,19 +234,21 @@ positive spacing requirement wins, then `'ignore'`, then `0`.
 
 ### Supplementing unknown kinds
 
-```js
-const memberKinds = [
-  {
-    functionPattern: '^useLegacyForm$',
-    elementNamePattern: '^(formValues|isSubmitting)$',
-    kind: 'state',
-  },
-  {
-    functionPattern: '^useLegacyForm$',
-    elementNamePattern: '^(submit|reset)$',
-    kind: 'method',
-  },
-]
+```json
+{
+  "memberKinds": [
+    {
+      "functionPattern": "^useLegacyForm$",
+      "elementNamePattern": "^(formValues|isSubmitting)$",
+      "kind": "state"
+    },
+    {
+      "functionPattern": "^useLegacyForm$",
+      "elementNamePattern": "^(submit|reset)$",
+      "kind": "method"
+    }
+  ]
+}
 ```
 
 Both patterns must match; the first matching entry supplies an unknown kind

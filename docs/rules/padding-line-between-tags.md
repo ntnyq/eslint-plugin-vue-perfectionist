@@ -152,15 +152,19 @@ By default, an HTML comment interrupts a tag pair. Set `ignoreComments: true`
 to check matching sibling tags across one or more HTML comments, including
 `@vue-generic` directives:
 
-```js
+```json
 {
-  'vue-perfectionist/padding-line-between-tags': [
-    'error',
+  "vue-perfectionist/padding-line-between-tags": [
+    "error",
     {
-      ignoreComments: true,
-      targets: [{ tag: 'ElTableColumn' }],
-    },
-  ],
+      "ignoreComments": true,
+      "targets": [
+        {
+          "tag": "ElTableColumn"
+        }
+      ]
+    }
+  ]
 }
 ```
 

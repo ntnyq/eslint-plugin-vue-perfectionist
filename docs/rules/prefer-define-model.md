@@ -170,17 +170,22 @@ that setting, which defaults to `false`. An explicit rule value always wins:
 | Any               | `true`        | Yes     |
 | Any               | `false`       | No      |
 
-```js
+```json
 {
-  settings: {
-    'vue-perfectionist': {
-      vueuse: true,
-      autoImport: true,
-    },
+  "settings": {
+    "vue-perfectionist": {
+      "vueuse": true,
+      "autoImport": true
+    }
   },
-  rules: {
-    'vue-perfectionist/prefer-define-model': ['error', { vueuse: true }],
-  },
+  "rules": {
+    "vue-perfectionist/prefer-define-model": [
+      "error",
+      {
+        "vueuse": true
+      }
+    ]
+  }
 }
 ```
 

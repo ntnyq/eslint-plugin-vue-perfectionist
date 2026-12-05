@@ -182,19 +182,18 @@ Vue.onMounted(handler)
 
 启用 `settings['vue-perfectionist'].vueuse: true` 后，会检查下表中的 VueUse API。规则级布尔选项 `vueuse` 优先于共享值：`options.vueuse ?? settings['vue-perfectionist'].vueuse ?? false`。
 
-```js
-import { defineConfig } from 'eslint/config'
-
-export default defineConfig([
-  {
-    settings: {
-      'vue-perfectionist': { vueuse: true, autoImport: true },
-    },
-    rules: {
-      'vue-perfectionist/callback-style': 'error',
-    },
+```json
+{
+  "settings": {
+    "vue-perfectionist": {
+      "vueuse": true,
+      "autoImport": true
+    }
   },
-])
+  "rules": {
+    "vue-perfectionist/callback-style": "error"
+  }
+}
 ```
 
 | 分组        | VueUse API                                                                                                                                                                       | 回调索引 |
@@ -271,43 +270,39 @@ tryOnMounted(() => {
 
 例如，关闭内置集成后，仍可显式配置以下 VueUse 回调；它们的自动导入识别继续继承共享设置：
 
-```js
-import { defineConfig } from 'eslint/config'
-
-export default defineConfig([
-  {
-    settings: {
-      'vue-perfectionist': {
-        autoImport: true,
-      },
-    },
-    rules: {
-      'vue-perfectionist/callback-style': [
-        'error',
-        {
-          vueuse: false,
-          customCallbacks: [
-            {
-              source: '@vueuse/core',
-              name: 'useResizeObserver',
-              callbackIndices: [1],
-            },
-            {
-              source: '@vueuse/core',
-              name: 'tryOnMounted',
-              callbackIndices: [0],
-            },
-            {
-              source: '@vueuse/core',
-              name: 'tryOnUnmounted',
-              callbackIndices: [0],
-            },
-          ],
-        },
-      ],
-    },
+```json
+{
+  "settings": {
+    "vue-perfectionist": {
+      "autoImport": true
+    }
   },
-])
+  "rules": {
+    "vue-perfectionist/callback-style": [
+      "error",
+      {
+        "vueuse": false,
+        "customCallbacks": [
+          {
+            "source": "@vueuse/core",
+            "name": "useResizeObserver",
+            "callbackIndices": [1]
+          },
+          {
+            "source": "@vueuse/core",
+            "name": "tryOnMounted",
+            "callbackIndices": [0]
+          },
+          {
+            "source": "@vueuse/core",
+            "name": "tryOnUnmounted",
+            "callbackIndices": [0]
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 使用此配置时：

@@ -35,11 +35,11 @@ state changes. See [Vue's composable return guidance](https://vuejs.org/guide/re
 With the plugin and parsers configured, enable the rule in your ESLint flat
 config. See [Configuration](/guide/configuration).
 
-```js
+```json
 {
-  rules: {
-    'vue-perfectionist/no-reactive-composable-return': 'error',
-  },
+  "rules": {
+    "vue-perfectionist/no-reactive-composable-return": "error"
+  }
 }
 ```
 

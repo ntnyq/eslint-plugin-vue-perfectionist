@@ -159,17 +159,22 @@ const emit = defineEmits(['save'])
 | 任意           | `true`        | 是       |
 | 任意           | `false`       | 否       |
 
-```js
+```json
 {
-  settings: {
-    'vue-perfectionist': {
-      vueuse: true,
-      autoImport: true,
-    },
+  "settings": {
+    "vue-perfectionist": {
+      "vueuse": true,
+      "autoImport": true
+    }
   },
-  rules: {
-    'vue-perfectionist/prefer-define-model': ['error', { vueuse: true }],
-  },
+  "rules": {
+    "vue-perfectionist/prefer-define-model": [
+      "error",
+      {
+        "vueuse": true
+      }
+    ]
+  }
 }
 ```
 

@@ -85,7 +85,7 @@ function useResize() {
 
 :::
 
-Inline values, calls, property access, calculations, functions, methods,
+By default, inline values, calls, property access, calculations, functions, methods,
 getters, setters, arrays, and nested objects are reported. Nested objects are
 reported once as an inline value; their fields are not recursively checked.
 
@@ -189,26 +189,28 @@ function useResize() {
 
 ## :wrench: Options
 
-```js
+```json
 {
-  'vue-perfectionist/require-composable-return-bindings': [
-    'error',
+  "vue-perfectionist/require-composable-return-bindings": [
+    "error",
     {
-      functionPattern: '^use[A-Z]',
-      ignoreNames: [],
-      allowAliases: true,
-      allowParameters: false,
-    },
-  ],
+      "functionPattern": "^use[A-Z]",
+      "ignoreNames": [],
+      "allowAliases": true,
+      "allowParameters": false,
+      "allowWrappers": []
+    }
+  ]
 }
 ```
 
-| Option            | Type       | Default       | Meaning                                                                                                                              |
-| ----------------- | ---------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `functionPattern` | `string`   | `'^use[A-Z]'` | Regular expression matching the function binding name. An empty string matches every named definition. Invalid regexes are rejected. |
-| `ignoreNames`     | `string[]` | `[]`          | Exact binding names to exclude, taking precedence over the pattern. Replaces the list; empty excludes nothing.                       |
-| `allowAliases`    | `boolean`  | `true`        | Allow static public keys to differ from binding names.                                                                               |
-| `allowParameters` | `boolean`  | `false`       | Allow current function parameter bindings, including destructured, default, and rest parameters.                                     |
+| Option            | Type                                    | Default       | Meaning                                                                                                                              |
+| ----------------- | --------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `functionPattern` | `string`                                | `'^use[A-Z]'` | Regular expression matching the function binding name. An empty string matches every named definition. Invalid regexes are rejected. |
+| `ignoreNames`     | `string[]`                              | `[]`          | Exact binding names to exclude, taking precedence over the pattern. Replaces the list; empty excludes nothing.                       |
+| `allowAliases`    | `boolean`                               | `true`        | Allow static public keys to differ from binding names.                                                                               |
+| `allowParameters` | `boolean`                               | `false`       | Allow current function parameter bindings, including destructured, default, and rest parameters.                                     |
+| `allowWrappers`   | `{ source: string, names: string[] }[]` | `[]`          | Allow selected functions to wrap a single binding in a return field.                                                                 |
 
 ### `allowAliases`
 
@@ -222,7 +224,11 @@ binding name rather than the original parameter property name.
 ```ts
 function useResize() {
   const direction = 'horizontal'
-  return { direction, direction: direction, ['direction']: direction }
+  return {
+    direction,
+    direction: direction,
+    ['direction']: direction,
+  }
 }
 ```
 
@@ -255,12 +261,73 @@ function useResize(target, { disabled }) {
 
 :::
 
+### `allowWrappers`
+
+Allow Vue's `readonly` and `shallowReadonly` to wrap a binding directly in a
+return field with this option:
+
+```json
+{
+  "allowWrappers": [
+    {
+      "source": "vue",
+      "names": ["readonly", "shallowReadonly"]
+    }
+  ]
+}
+```
+
+Each entry uses the exact import source and original export names. Named import
+aliases and non-computed namespace calls are supported. Use `default` for a
+default import. With the shared `settings['vue-perfectionist'].autoImport`
+option enabled, unbound names listed under the `vue` source also qualify.
+
+::: correct return-bindings-wrappers
+
+```ts
+import { reactive, readonly, shallowReadonly, shallowRef } from 'vue'
+
+function useCounter() {
+  const count = shallowRef(0)
+  const limits = reactive({ max: 10 })
+
+  function increment() {
+    if (count.value < limits.max) count.value++
+  }
+
+  return { count: readonly(count), limits: shallowReadonly(limits), increment }
+}
+```
+
+:::
+
+Each call must take exactly one binding reference. The same locality,
+`allowParameters`, and `allowAliases` checks apply to that binding. Inline values,
+property access, nested calls, spread arguments, and optional calls are reported.
+
+::: incorrect return-bindings-wrappers
+
+```ts
+import { readonly, shallowReadonly } from 'vue'
+
+const shared = { count: 0 }
+
+function useCounter() {
+  return { state: readonly(shared), limits: shallowReadonly({ max: 10 }) }
+}
+```
+
+:::
+
 ### Function selection
 
 For example, check `createXxx` definitions except `createLegacy`:
 
-```js
-{ functionPattern: '^create[A-Z]', ignoreNames: ['createLegacy'] }
+```json
+{
+  "functionPattern": "^create[A-Z]",
+  "ignoreNames": ["createLegacy"]
+}
 ```
 
 ::: correct return-bindings-custom-names

@@ -184,29 +184,35 @@ function usePage() {
 多个自定义组命中时按配置顺序取第一个，自定义组优先于基础组，不能为未知成员猜测类型。
 `groupName` 必须唯一，且不能使用内置的 `state` / `method` 名称。
 
-```js
-const composableSortOptions = {
-  type: 'unsorted',
-  newlinesBetween: 0,
-  groups: [
-    'form-state',
-    'state',
-    { newlinesBetween: 1 },
-    'request',
-    { group: 'method', type: 'name-length', order: 'asc' },
-  ],
-  customGroups: [
+```json
+{
+  "type": "unsorted",
+  "newlinesBetween": 0,
+  "groups": [
+    "form-state",
+    "state",
     {
-      groupName: 'form-state',
-      selector: 'state',
-      elementNamePattern: '^form(Rules|Values)$',
+      "newlinesBetween": 1
+    },
+    "request",
+    {
+      "group": "method",
+      "type": "name-length",
+      "order": "asc"
+    }
+  ],
+  "customGroups": [
+    {
+      "groupName": "form-state",
+      "selector": "state",
+      "elementNamePattern": "^form(Rules|Values)$"
     },
     {
-      groupName: 'request',
-      selector: 'method',
-      elementNamePattern: '^(fetch|refresh|reload)[A-Z]',
-    },
-  ],
+      "groupName": "request",
+      "selector": "method",
+      "elementNamePattern": "^(fetch|refresh|reload)[A-Z]"
+    }
+  ]
 }
 ```
 
@@ -220,19 +226,21 @@ const composableSortOptions = {
 
 ### 补充未知分类
 
-```js
-const memberKinds = [
-  {
-    functionPattern: '^useLegacyForm$',
-    elementNamePattern: '^(formValues|isSubmitting)$',
-    kind: 'state',
-  },
-  {
-    functionPattern: '^useLegacyForm$',
-    elementNamePattern: '^(submit|reset)$',
-    kind: 'method',
-  },
-]
+```json
+{
+  "memberKinds": [
+    {
+      "functionPattern": "^useLegacyForm$",
+      "elementNamePattern": "^(formValues|isSubmitting)$",
+      "kind": "state"
+    },
+    {
+      "functionPattern": "^useLegacyForm$",
+      "elementNamePattern": "^(submit|reset)$",
+      "kind": "method"
+    }
+  ]
+}
 ```
 
 每条同时要求函数和公开成员名称匹配，第一条匹配生效，且只补充未知类别。

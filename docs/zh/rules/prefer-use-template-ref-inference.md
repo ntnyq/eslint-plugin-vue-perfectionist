@@ -56,18 +56,14 @@ export default defineConfig([
 
 识别从 `vue` 直接、同名导入的运行时 API。自动导入 `useTemplateRef` 时，启用默认关闭的共享设置：
 
-```js
-import { defineConfig } from 'eslint/config'
-
-export default defineConfig([
-  {
-    settings: {
-      'vue-perfectionist': {
-        autoImport: true,
-      },
-    },
-  },
-])
+```json
+{
+  "settings": {
+    "vue-perfectionist": {
+      "autoImport": true
+    }
+  }
+}
 ```
 
 该设置也识别 ESLint `languageOptions.globals` 声明的名称。局部绑定、其他模块导入及仅类型导入优先。它不会配置自动导入或启用类型推断。

@@ -129,15 +129,19 @@ export default defineConfig([
 
 默认情况下，HTML 注释会中断标签对。设置 `ignoreComments: true` 后，会跨过一条或多条 HTML 注释检查匹配的同级标签，包括 `@vue-generic` 指令注释：
 
-```js
+```json
 {
-  'vue-perfectionist/padding-line-between-tags': [
-    'error',
+  "vue-perfectionist/padding-line-between-tags": [
+    "error",
     {
-      ignoreComments: true,
-      targets: [{ tag: 'ElTableColumn' }],
-    },
-  ],
+      "ignoreComments": true,
+      "targets": [
+        {
+          "tag": "ElTableColumn"
+        }
+      ]
+    }
+  ]
 }
 ```
 

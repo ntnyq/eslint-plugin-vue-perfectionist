@@ -33,11 +33,11 @@ description: 禁止组合式函数直接返回 Vue 响应式代理。
 
 配置插件和解析器后，在 ESLint flat config 中启用此规则。参阅[配置指南](/zh/guide/configuration)。
 
-```js
+```json
 {
-  rules: {
-    'vue-perfectionist/no-reactive-composable-return': 'error',
-  },
+  "rules": {
+    "vue-perfectionist/no-reactive-composable-return": "error"
+  }
 }
 ```
 

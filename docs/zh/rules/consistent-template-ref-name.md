@@ -31,16 +31,12 @@ description: 要求模板 ref 的变量名与键名一致。
 
 在现有解析器和插件配置中添加规则：
 
-```js
-import { defineConfig } from 'eslint/config'
-
-export default defineConfig([
-  {
-    rules: {
-      'vue-perfectionist/consistent-template-ref-name': 'error',
-    },
-  },
-])
+```json
+{
+  "rules": {
+    "vue-perfectionist/consistent-template-ref-name": "error"
+  }
+}
 ```
 
 插件注册及完整扁平化配置见[指南](../guide/index.md#basic-usage)。Vue SFC 需要 `vue-eslint-parser`，TypeScript 脚本还需要 TypeScript 解析器。独立 JS/TS 文件使用常规 ESLint 解析器，并通过配置中的 `files` 模式匹配。

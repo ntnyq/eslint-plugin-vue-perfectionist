@@ -93,6 +93,8 @@ export default defineConfig([
 
 `autoImport` 为布尔值，默认为 `false`。启用后，`sort-script-setup`、`callback-style`、`max-lines-per-callback`、`consistent-template-ref-name`、`prefer-ref-pattern`、`prefer-use-template-ref-inference`、`prefer-watch-effect-alias`、`require-injection-key`、`prefer-on-scope-dispose`、`no-reactive-composable-return` 和 `no-watcher-cleanup-after-await` 会识别它们已支持的、未绑定且名称相同的 Vue API。两条回调规则还会识别 `customCallbacks` 配置的名称。`prefer-function-result-pattern` 会识别所有已配置目标名称，默认包括 `ref`、`shallowRef` 和 `computed`；其内置 VueUse `useToggle` 目标还需要 `vueuse: true`。这也包括 ESLint `languageOptions.globals` 声明的未绑定名称，但仅声明全局变量不会启用 API 识别。局部声明、参数、其他模块的导入及仅类型导入仍优先，不会被视为自动导入。
 
+`require-composable-return-bindings` 会识别其 `allowWrappers` 选项中 `vue` 来源下配置的未绑定名称。
+
 对于 `sort-script-setup`、`callback-style`、`max-lines-per-callback`、`prefer-watch-effect-alias`、`require-injection-key` 和 `prefer-on-scope-dispose`，显式配置 `vueGlobals` 会替换共享设置选中的内置 Vue API；设为 `[]` 可以对单条规则禁用此识别。回调的 `groups` 和 `exclude` 仍决定检查哪些内置 API。两条回调规则中，每个 `customCallbacks` 条目的 `autoImport` 均可独立于 `vueGlobals` 覆盖共享设置。启用 `vueuse` 后，回调规则的 `vueGlobals` 也覆盖受支持的 VueUse 名称。`prefer-function-result-pattern` 中每个目标的 `autoImport` 可以覆盖对应函数组的共享设置。Vue 编译器宏和组件 prop 检查不需要此设置，但 `prefer-define-model` 为可选的 passive 模型例外识别未绑定 VueUse `useVModel` 时，仍需同时启用 `vueuse` 和 `autoImport`。字面量模板 ref 的检查也不依赖 API 导入。
 
 此设置表示未绑定名称来自相应的受支持库；它不会读取 Vite 配置、生成的声明文件或自动导入清单，也不会推断自定义别名和其他库的 API。别名请使用显式导入；其他 API 可以通过回调规则的 `customCallbacks` 或 `prefer-function-result-pattern` 的目标配置启用自动导入识别。排序规则仍遵守原有修复安全边界。即使以其他名称注册插件，设置的命名空间仍为 `vue-perfectionist`。

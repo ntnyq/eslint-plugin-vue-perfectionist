@@ -188,19 +188,23 @@ onMounted(() => {
 
 启用 `settings['vue-perfectionist'].vueuse: true` 后，会检查下表中的 VueUse API。规则级布尔选项 `vueuse` 优先于共享值：`options.vueuse ?? settings['vue-perfectionist'].vueuse ?? false`。
 
-```js
-import { defineConfig } from 'eslint/config'
-
-export default defineConfig([
-  {
-    settings: {
-      'vue-perfectionist': { vueuse: true, autoImport: true },
-    },
-    rules: {
-      'vue-perfectionist/max-lines-per-callback': ['error', { max: 3 }],
-    },
+```json
+{
+  "settings": {
+    "vue-perfectionist": {
+      "vueuse": true,
+      "autoImport": true
+    }
   },
-])
+  "rules": {
+    "vue-perfectionist/max-lines-per-callback": [
+      "error",
+      {
+        "max": 3
+      }
+    ]
+  }
+}
 ```
 
 | 分组        | VueUse API                                                                                                                                                                       | 回调索引 |
