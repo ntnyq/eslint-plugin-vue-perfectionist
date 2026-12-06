@@ -2,7 +2,7 @@
   "name": "eslint-plugin-vue-perfectionist",
   "type": "module",
   "version": "0.19.0",
-  "packageManager": "pnpm@12.25.1",
+  "packageManager": "pnpm@12.26.0",
   "description": "ESLint rules for consistent, readable, and maintainable Vue 3 code.",
   "keywords": [
     "composition-api",
@@ -86,7 +86,7 @@
     "@ntnyq/tsconfig": "^3.1.0",
     "@types/node": "^26.6.11",
     "@typescript-eslint/parser": "^8.74.0",
-    "@vue/compiler-sfc": "^3.5.46",
+    "@vue/compiler-sfc": "^3.5.47",
     "bumpp": "^12.3.0",
     "eslint": "^10.16.0",
     "eslint-plugin-eslint-plugin": "^7.6.2",
@@ -96,14 +96,14 @@
     "nano-staged": "^1.0.2",
     "npm-run-all2": "^9.1.0",
     "oxfmt": "^0.81.0",
-    "prettier": "3.10.1",
-    "tsdown": "^0.23.7",
+    "prettier": "3.10.2",
+    "tsdown": "^0.23.8",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",
-    "vue": "^3.5.46",
-    "vue-eslint-parser": "^10.4.2",
+    "vue": "^3.5.47",
+    "vue-eslint-parser": "^10.5.1",
     "vue-minimum": "workspace:*",
-    "vue-tsc": "^3.3.14"
+    "vue-tsc": "^3.4.0"
   },
   "nano-staged": {
     "*.{js,ts,mjs,tsx,vue,md,yml,yaml,json,toml}": "eslint --fix",

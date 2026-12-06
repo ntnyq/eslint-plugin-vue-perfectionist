@@ -11,7 +11,7 @@
     "@shikijs/magic-move": "4.6.0",
     "@vueuse/core": "^15.1.0",
     "shiki": "^4.6.0",
-    "vue": "^3.5.46"
+    "vue": "^3.5.47"
   },
   "devDependencies": {
     "@iconify-json/ri": "^1.2.10",
@@ -21,9 +21,9 @@
     "markdown-it-container": "^4.0.0",
     "twoslash": "^0.3.9",
     "twoslash-eslint": "^0.3.9",
-    "unocss": "^66.13.0",
+    "unocss": "^66.13.1",
     "unplugin-vue-components": "^32.1.0",
-    "vite": "^8.4.0",
+    "vite": "^8.4.1",
     "vitepress": "^2.0.0-alpha.21",
     "vitepress-plugin-group-icons": "^1.8.2"
   }
