@@ -18,6 +18,25 @@ interface ExampleProfile {
 }
 
 const EXAMPLE_PROFILES: Record<string, ExampleProfile> = {
+  'recursive-page': {
+    rule: 'define-macros-newline',
+    options: { customMacros: { definePage: { recursive: true } } },
+  },
+  'page-type-style': {
+    rule: 'define-macros-type-style',
+    options: {
+      customMacros: {
+        definePage: 'local',
+        definePageMeta: ['local', 'imported'],
+      },
+    },
+  },
+  'page-type-name': {
+    rule: 'require-macro-type-name',
+    options: {
+      customMacros: { definePage: 'Page', definePageMeta: 'PageMeta' },
+    },
+  },
   'element-layout-strict': {
     rule: 'consistent-template-element-layout',
     options: { mode: 'strict' },

@@ -103,7 +103,8 @@ The expanded defaults are:
         "defineProps": "local",
         "defineEmits": "local",
         "defineSlots": "local"
-      }
+      },
+      "customMacros": {}
     }
   ]
 }
@@ -112,7 +113,7 @@ The expanded defaults are:
 Each `macros` value accepts `'inline'`, `'local'`, `'imported'`, a nonempty unique
 array of those styles, or `false` to disable that macro. Arrays replace the
 macro's default. Omitted keys retain their defaults, including with `{}` or
-`{ macros: {} }`. Unknown fields and macro names are rejected.
+`{ macros: {} }`. Unknown fields and unknown names in `macros` are rejected.
 
 To accept both local declarations and imports for props, while skipping the other macros:
 
@@ -148,10 +149,54 @@ but disallowed styles report `unexpectedTypeStyle`; unsupported outer syntax
 reports `unsupportedTypeForm`; unresolved or ambiguous sources report
 `unknownTypeSource`. Each diagnostic covers the complete type argument.
 
+### Custom macros
+
+Use `customMacros` to add checks alongside the built-in `macros` settings.
+Keys must be ASCII identifiers and cannot be Vue compiler macro names.
+Values follow the same rules as `macros`. Unlisted custom macros are skipped.
+
+```json
+{
+  "customMacros": {
+    "definePage": "local",
+    "definePageMeta": ["local", "imported"]
+  }
+}
+```
+
+::: correct page-type-style
+
+<!-- eslint-skip -->
+
+```vue
+<script setup lang="ts">
+interface Page {
+  title: string
+}
+
+definePage<Page>()
+</script>
+```
+
+:::
+
+::: incorrect page-type-style
+
+<!-- eslint-skip -->
+
+```vue
+<script setup lang="ts">
+definePage<{ title: string }>()
+</script>
+```
+
+:::
+
 ## Scope
 
-Only `defineProps`, `defineEmits`, and `defineSlots` with exactly one explicit type
-argument and no runtime arguments are checked in `.vue` setup scripts. Calls must
+The rule checks `defineProps`, `defineEmits`, `defineSlots`, and configured custom
+macros in `.vue` setup scripts. Calls must have exactly one explicit type
+argument and no runtime arguments. Calls must
 be top-level variable initializers (including destructuring) or expression
 statements. Parentheses and transparent TypeScript expression wrappers are accepted.
 An unshadowed `withDefaults` can wrap `defineProps` as its first argument in either
@@ -162,7 +207,7 @@ expressions, nested functions/blocks, ordinary script calls, template expression
 and standalone JS/TS files are skipped. Accessible types from either script block
 can establish a source. Missing parser services, runtime declarations, missing or
 extra type arguments, and calls with runtime arguments are skipped. `defineModel`,
-`defineExpose`, `defineOptions`, and custom macros are outside this rule's scope.
+`defineExpose`, `defineOptions`, and `withDefaults` itself are outside this rule's scope.
 
 This rule needs no TypeScript project or type checker. It enforces a declaration
 convention and does not establish that Vue can compile the type. It neither

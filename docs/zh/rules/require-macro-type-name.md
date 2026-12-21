@@ -149,7 +149,8 @@ const props = defineProps<{ title: string }>()
         "defineProps": "Props",
         "defineEmits": "Emits",
         "defineSlots": "Slots"
-      }
+      },
+      "customMacros": {}
     }
   ]
 }
@@ -167,13 +168,58 @@ const props = defineProps<{ title: string }>()
 }
 ```
 
-拒绝未知字段/宏、`true`、`null`、数组、空名、空白、点分路径、模式及保留类型名。创建规则时即验证标识符，即使没有符合条件调用。不支持正则、文件名替换或导出名检查。
+拒绝未知字段、`macros` 中的未知宏名、`true`、`null`、数组、空名、空白、点分路径、模式及保留类型名。创建规则时即验证标识符，即使没有符合条件调用。不支持正则、文件名替换或导出名检查。
+
+### 自定义宏 {#custom-macros}
+
+用 `customMacros` 添加自定义宏，保留 `macros` 中的内置宏配置。键为 ASCII 标识符，不能使用 Vue 内置宏名。取值与 `macros` 相同，未列出的自定义宏会被跳过。
+
+```json
+{
+  "customMacros": {
+    "definePage": "Page",
+    "definePageMeta": "PageMeta"
+  }
+}
+```
+
+::: correct page-type-name
+
+<!-- eslint-skip -->
+
+```vue
+<script setup lang="ts">
+interface Page {
+  title: string
+}
+
+definePage<Page>()
+</script>
+```
+
+:::
+
+::: incorrect page-type-name
+
+<!-- eslint-skip -->
+
+```vue
+<script setup lang="ts">
+interface Other {
+  title: string
+}
+
+definePage<Other>()
+</script>
+```
+
+:::
 
 ## 适用范围 {#scope}
 
-仅检查 `.vue` setup 脚本中恰有一个显式类型参数、无运行时参数的 `defineProps`、`defineEmits`、`defineSlots`。调用必须是顶层变量初始化器（含解构）或表达式语句。接受括号和透明 TypeScript 包装。两种位置均允许未遮蔽的 `withDefaults` 将 `defineProps` 作为首参数包装，内层类型仅检查一次。
+仅检查 `.vue` setup 脚本中恰有一个显式类型参数、无运行时参数的 `defineProps`、`defineEmits`、`defineSlots` 和已配置的自定义宏。调用必须是顶层变量初始化器（含解构）或表达式语句。接受括号和透明 TypeScript 包装。两种位置均允许未遮蔽的 `withDefaults` 将 `defineProps` 作为首参数包装，内层类型仅检查一次。
 
-跳过导入或遮蔽宏、别名、成员/可选调用、任意外层表达式、嵌套函数/块、普通脚本调用、模板表达式及独立 JS/TS。双脚本仅检查 setup 调用。缺少解析器服务、运行时声明、缺少或多余类型参数及带运行时参数调用均跳过。`defineModel`、`defineExpose`、`defineOptions` 和自定义宏不在范围内。
+跳过导入或遮蔽宏、别名、成员/可选调用、任意外层表达式、嵌套函数/块、普通脚本调用、模板表达式及独立 JS/TS。双脚本仅检查 setup 调用。缺少解析器服务、运行时声明、缺少或多余类型参数及带运行时参数调用均跳过。`defineModel`、`defineExpose`、`defineOptions` 和 `withDefaults` 本身不在范围内。
 
 不要求宏或缺失的类型参数必须存在，不证明 Vue 可编译类型，也不检查接收变量名。无需 TypeScript 项目或类型检查器。
 

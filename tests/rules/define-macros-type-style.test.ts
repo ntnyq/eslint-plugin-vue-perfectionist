@@ -4,6 +4,7 @@ import { expect, it } from 'vitest'
 import { defineMacrosTypeStyle } from '../../src/rules/define-macros-type-style.ts'
 import {
   checkedMacroTypes,
+  skippedCustomMacroTypes,
   skippedMacroTypes,
 } from '../fixtures/macro-types.ts'
 import { createVueSFC } from '../helpers/create-vue-sfc.ts'
@@ -58,6 +59,34 @@ await run<DefineMacrosTypeStyleOptions, DefineMacrosTypeStyleMessageId>({
     }
   },
   valid: [
+    ...skippedCustomMacroTypes.map(script => ({
+      code: createVueSFC({
+        script: `<script setup lang="ts">
+${script}
+</script>`,
+      }),
+      options: { customMacros: { definePage: 'local' as const } },
+    })),
+    {
+      code: createVueSFC({
+        script: `
+        <script setup lang="ts">
+        import type { PageMeta } from './types'
+        interface Page { title: string }
+        definePage<Page>()
+        const meta = definePageMeta<PageMeta>()
+        disabled<{}>()
+        </script>
+      `,
+      }),
+      options: {
+        customMacros: {
+          definePage: 'local',
+          definePageMeta: ['local', 'imported'],
+          disabled: false,
+        },
+      },
+    },
     ...macros.flatMap(macro =>
       localDeclarations.map(declaration => ({
         code: createVueSFC({
@@ -200,6 +229,25 @@ ${script}
     { code: 'defineProps<{}>()', languageOptions: { parser: tsParser } },
   ],
   invalid: [
+    {
+      code: createVueSFC({
+        script: `
+        <script setup lang="ts">
+        defineProps<{}>()
+        const page = definePage<{ title: string }>()
+        </script>
+      `,
+      }),
+      options: { customMacros: { definePage: 'local' } },
+      errors: [
+        'unexpectedTypeStyle',
+        {
+          messageId: 'unexpectedTypeStyle',
+          data: { macro: 'definePage', expected: 'local', actual: 'inline' },
+        },
+      ],
+      output: null,
+    },
     ...macros.flatMap(macro =>
       [undefined, {}, { macros: {} }].map(options => ({
         code: createVueSFC({
@@ -362,6 +410,10 @@ const tester = createRuleTester<unknown>({
 })
 
 it.each([
+  { customMacros: { defineProps: 'local' } },
+  { customMacros: { defineModel: 'local' } },
+  { customMacros: { 'pages.definePage': 'local' } },
+  { customMacros: { definePage: ['local', 'local'] } },
   { unknown: true },
   { macros: { unknown: 'local' } },
   { macros: null },

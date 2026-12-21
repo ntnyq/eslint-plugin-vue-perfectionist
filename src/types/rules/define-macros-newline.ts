@@ -8,12 +8,18 @@ export type DefineMacrosNewlineMacro =
   | 'defineProps'
   | 'defineSlots'
 
+type MacroNewlineOption =
+  | boolean
+  | {
+      /** Check nested object literals in property values. Defaults to false. */
+      recursive?: boolean
+    }
+
 export interface DefineMacrosNewlineOptions {
-  /**
-   * Replaces the default props, emits, slots, and expose macro list.
-   * An empty array disables all checks.
-   */
-  macros?: DefineMacrosNewlineMacro[]
+  /** Additional object argument checks keyed by custom macro name. */
+  customMacros?: Record<string, MacroNewlineOption>
+  /** Override individual built-in checks. Omitted keys retain their defaults. */
+  macros?: Partial<Record<DefineMacrosNewlineMacro, MacroNewlineOption>>
 }
 
 export type DefineMacrosNewlineMessageId = 'expectedNewlines'

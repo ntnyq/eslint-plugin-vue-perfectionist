@@ -157,7 +157,8 @@ The expanded defaults are:
         "defineProps": "Props",
         "defineEmits": "Emits",
         "defineSlots": "Slots"
-      }
+      },
+      "customMacros": {}
     }
   ]
 }
@@ -177,15 +178,63 @@ For component-specific props naming while keeping the default emits and slots ch
 }
 ```
 
-Unknown fields/macros, `true`, `null`, arrays, empty names, whitespace, dotted
+Unknown fields, unknown keys in `macros`, `true`, `null`, arrays, empty names, whitespace, dotted
 paths, patterns, and reserved type names are rejected. Identifier validation
 runs when the rule is created, even if the file contains no eligible macro call.
 There are no regex patterns, filename substitutions, or exported-name checks.
 
+### Custom macros
+
+Use `customMacros` to add checks alongside the built-in `macros` settings.
+Keys must be ASCII identifiers and cannot be Vue compiler macro names.
+Values follow the same rules as `macros`. Unlisted custom macros are skipped.
+
+```json
+{
+  "customMacros": {
+    "definePage": "Page",
+    "definePageMeta": "PageMeta"
+  }
+}
+```
+
+::: correct page-type-name
+
+<!-- eslint-skip -->
+
+```vue
+<script setup lang="ts">
+interface Page {
+  title: string
+}
+
+definePage<Page>()
+</script>
+```
+
+:::
+
+::: incorrect page-type-name
+
+<!-- eslint-skip -->
+
+```vue
+<script setup lang="ts">
+interface Other {
+  title: string
+}
+
+definePage<Other>()
+</script>
+```
+
+:::
+
 ## Scope
 
-Only `defineProps`, `defineEmits`, and `defineSlots` with exactly one explicit type
-argument and no runtime arguments are checked in `.vue` setup scripts. Calls must
+The rule checks `defineProps`, `defineEmits`, `defineSlots`, and configured custom
+macros in `.vue` setup scripts. Calls must have exactly one explicit type
+argument and no runtime arguments. Calls must
 be top-level variable initializers (including destructuring) or expression
 statements. Parentheses and transparent TypeScript expression wrappers are accepted.
 An unshadowed `withDefaults` may wrap `defineProps` as its first argument in either
@@ -196,7 +245,7 @@ expressions, nested functions/blocks, ordinary script calls, template expression
 and standalone JS/TS files are skipped. In dual-script SFCs, only setup calls are
 checked. Missing parser services, runtime declarations, missing or extra type
 arguments, and calls with runtime arguments are skipped. `defineModel`,
-`defineExpose`, `defineOptions`, and custom macros are outside this rule's scope.
+`defineExpose`, `defineOptions`, and `withDefaults` itself are outside this rule's scope.
 
 This rule does not require a macro or a missing type argument, establish that
 Vue can compile the type, or check the receiving variable's name. No TypeScript

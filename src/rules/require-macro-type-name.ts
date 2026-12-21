@@ -1,5 +1,8 @@
 import { createRule } from '../utils/create-rule.ts'
-import { createMacroTypeVisitor } from '../utils/vue/macro-types.ts'
+import {
+  createMacroTypeVisitor,
+  macroTypeProperties,
+} from '../utils/vue/macro-types.ts'
 import type { JSONSchema4 } from '@typescript-eslint/utils/json-schema'
 import type {
   RequireMacroTypeNameMessageId,
@@ -88,19 +91,10 @@ export const requireMacroTypeName = createRule<
     schema: [
       {
         type: 'object',
-        properties: {
-          macros: {
-            type: 'object',
-            description:
-              'Exact type names per macro. False disables that macro.',
-            properties: {
-              defineProps: nameSchema,
-              defineEmits: nameSchema,
-              defineSlots: nameSchema,
-            },
-            additionalProperties: false,
-          },
-        },
+        properties: macroTypeProperties(
+          nameSchema,
+          'Exact type names per macro. False disables that macro.',
+        ),
         additionalProperties: false,
       },
     ],
@@ -119,6 +113,7 @@ export const requireMacroTypeName = createRule<
       defineEmits: 'Emits',
       defineSlots: 'Slots',
       ...options.macros,
+      ...options.customMacros,
     }
 
     for (const [macro, name] of Object.entries(names)) {
@@ -136,13 +131,8 @@ export const requireMacroTypeName = createRule<
     return createMacroTypeVisitor(
       context.sourceCode,
       context.filename,
-      (macro, node) => {
-        const expected = names[macro]
-
-        if (expected === false) {
-          return
-        }
-
+      names,
+      (macro, node, expected) => {
         if (
           node.type !== 'TSTypeReference' ||
           node.typeName.type !== 'Identifier'

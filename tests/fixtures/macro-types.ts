@@ -48,3 +48,16 @@ export const checkedMacroTypes = [
   'withDefaults((defineProps<{}>() as unknown), {})',
   'const props = (withDefaults(defineProps<{}>(), {}))!',
 ]
+
+export const skippedCustomMacroTypes = [
+  'definePage<{}, {}>()',
+  'definePage<{}>({})',
+  'obj.definePage<{}>()',
+  'definePage?.<{}>()',
+  'const definePage = fn; definePage<{}>()',
+  'import { definePage } from "pages"; definePage<{}>()',
+  'function nested() { definePage<{}>() }',
+  'withDefaults(definePage<{}>(), {})',
+  'unconfigured<{}>()',
+  'toString<{}>()',
+]

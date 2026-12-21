@@ -4,6 +4,8 @@ export type RequireMacroTypeNameMacro =
   | 'defineSlots'
 
 export interface RequireMacroTypeNameOptions {
+  /** Exact call-site type names for explicitly configured custom macros. */
+  customMacros?: Record<string, false | string>
   /**
    * Exact call-site type names. Omitted keys default to Props, Emits, and Slots.
    * Set a macro to false to disable its naming requirement.

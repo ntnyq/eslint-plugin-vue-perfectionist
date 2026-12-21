@@ -131,13 +131,20 @@ defineProps<{
   "vue-perfectionist/define-macros-newline": [
     "error",
     {
-      "macros": ["defineProps", "defineEmits", "defineSlots", "defineExpose"]
+      "macros": {
+        "defineProps": true,
+        "defineEmits": true,
+        "defineSlots": true,
+        "defineExpose": true,
+        "defineOptions": false
+      },
+      "customMacros": {}
     }
   ]
 }
 ```
 
-`macros` replaces the default list. An empty array disables the rule. Only the five macro names below are accepted; duplicates are rejected.
+Use `macros` to override individual built-ins. Omitted keys retain their defaults. Only custom macros listed in `customMacros` are checked. Both options accept `true` or `{}` for a shallow check, `{ recursive: true }` to check nested objects, and `false` to disable a macro.
 
 | Macro           | Checked declaration                                | Enabled by default |
 | --------------- | -------------------------------------------------- | ------------------ |
@@ -147,13 +154,59 @@ defineProps<{
 | `defineExpose`  | First object argument                              | Yes                |
 | `defineOptions` | First object argument                              | No                 |
 
-For example, check only exposed APIs and component options:
+This configuration enables `defineOptions` and disables `defineExpose`. Other built-ins retain their defaults.
 
 ```json
 {
-  "macros": ["defineExpose", "defineOptions"]
+  "macros": {
+    "defineExpose": false,
+    "defineOptions": true
+  }
 }
 ```
+
+### Custom macros and recursive line breaks {#custom-macros}
+
+Keys in `customMacros` must be ASCII identifiers and cannot be Vue compiler macro names. Custom macros check only a direct object literal passed as the first argument. With `recursive: true`, the rule follows object literals used directly as property values at every depth. It skips arrays, spreads, function bodies, and nested types. The default is `false`.
+
+This configuration keeps the default built-in checks and checks `definePage` recursively.
+
+```json
+{
+  "customMacros": {
+    "definePage": { "recursive": true }
+  }
+}
+```
+
+::: correct recursive-page
+
+<!-- eslint-skip -->
+
+```vue
+<script setup lang="ts">
+definePage({
+  style: {
+    navigationBarTitleText: '消息',
+  },
+})
+</script>
+```
+
+:::
+
+::: incorrect recursive-page
+
+<!-- eslint-skip -->
+
+<!-- prettier-ignore -->
+```vue
+<script setup lang="ts">
+definePage({ style: { navigationBarTitleText: '消息' } })
+</script>
+```
+
+:::
 
 ## Scope
 
@@ -207,7 +260,7 @@ defineExpose({ open } satisfies Exposed)
 
 :::
 
-The rule does not follow variable or type declarations, recursively expand nested members, or validate macro signatures. `defineModel` is not supported because its type and option arguments have different roles.
+The rule does not follow variable or type declarations or validate macro signatures.
 
 ## Automatic fixes and formatting
 

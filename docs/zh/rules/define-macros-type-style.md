@@ -100,13 +100,14 @@ const props = defineProps<Props>()
         "defineProps": "local",
         "defineEmits": "local",
         "defineSlots": "local"
-      }
+      },
+      "customMacros": {}
     }
   ]
 }
 ```
 
-`macros` 的每个值可以是 `'inline'`、`'local'`、`'imported'`、由这些风格组成的非空且不重复数组，或用于禁用该宏的 `false`。数组替换该宏默认值。省略的键保留默认值，`{}` 和 `{ macros: {} }` 也一样。未知字段和宏名会被拒绝。
+`macros` 的每个值可以是 `'inline'`、`'local'`、`'imported'`、由这些风格组成的非空且不重复数组，或用于禁用该宏的 `false`。数组替换该宏默认值。省略的键保留默认值，`{}` 和 `{ macros: {} }` 也一样。未知字段和 `macros` 中的未知宏名会被拒绝。
 
 例如，允许 props 使用本地声明或导入类型，并跳过其他宏：
 
@@ -134,11 +135,52 @@ const props = defineProps<Props>()
 
 即使允许全部三种风格，未知来源仍会报告。支持但不允许的风格报告 `unexpectedTypeStyle`；不支持的外层语法报告 `unsupportedTypeForm`；未解析或有歧义的来源报告 `unknownTypeSource`。诊断范围覆盖完整类型参数。
 
+### 自定义宏 {#custom-macros}
+
+用 `customMacros` 添加自定义宏，保留 `macros` 中的内置宏配置。键为 ASCII 标识符，不能使用 Vue 内置宏名。取值与 `macros` 相同，未列出的自定义宏会被跳过。
+
+```json
+{
+  "customMacros": {
+    "definePage": "local",
+    "definePageMeta": ["local", "imported"]
+  }
+}
+```
+
+::: correct page-type-style
+
+<!-- eslint-skip -->
+
+```vue
+<script setup lang="ts">
+interface Page {
+  title: string
+}
+
+definePage<Page>()
+</script>
+```
+
+:::
+
+::: incorrect page-type-style
+
+<!-- eslint-skip -->
+
+```vue
+<script setup lang="ts">
+definePage<{ title: string }>()
+</script>
+```
+
+:::
+
 ## 适用范围 {#scope}
 
-仅检查 `.vue` setup 脚本中恰有一个显式类型参数、没有运行时参数的 `defineProps`、`defineEmits` 和 `defineSlots`。调用必须是顶层变量初始化器（含解构）或表达式语句。支持括号及透明的 TypeScript 表达式包装。两种位置均支持未被遮蔽的 `withDefaults` 以首个参数包装 `defineProps`，内层类型只检查一次。
+仅检查 `.vue` setup 脚本中恰有一个显式类型参数、没有运行时参数的 `defineProps`、`defineEmits`、`defineSlots` 和已配置的自定义宏。调用必须是顶层变量初始化器（含解构）或表达式语句。支持括号及透明的 TypeScript 表达式包装。两种位置均支持未被遮蔽的 `withDefaults` 以首个参数包装 `defineProps`，内层类型只检查一次。
 
-跳过导入或被遮蔽的宏、别名、成员或可选调用、任意外层表达式、嵌套函数或块、普通脚本调用、模板表达式和独立 JS/TS 文件。两个脚本块中可访问的类型都可用于确定来源。缺少解析器服务、运行时声明、缺少或多余类型参数、带运行时参数的调用均跳过。`defineModel`、`defineExpose`、`defineOptions` 及自定义宏不在检查范围内。
+跳过导入或被遮蔽的宏、别名、成员或可选调用、任意外层表达式、嵌套函数或块、普通脚本调用、模板表达式和独立 JS/TS 文件。两个脚本块中可访问的类型都可用于确定来源。缺少解析器服务、运行时声明、缺少或多余类型参数、带运行时参数的调用均跳过。`defineModel`、`defineExpose`、`defineOptions` 和 `withDefaults` 本身不在检查范围内。
 
 无需 TypeScript 项目或类型检查器。本规则约束声明风格，不保证 Vue 能编译该类型，也不要求宏必须存在或补充缺失的泛型参数。
 

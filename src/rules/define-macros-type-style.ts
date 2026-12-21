@@ -1,6 +1,9 @@
 import { createRule } from '../utils/create-rule.ts'
 import { getMacroTypeStyle } from '../utils/vue/macro-type-style.ts'
-import { createMacroTypeVisitor } from '../utils/vue/macro-types.ts'
+import {
+  createMacroTypeVisitor,
+  macroTypeProperties,
+} from '../utils/vue/macro-types.ts'
 import type { JSONSchema4 } from '@typescript-eslint/utils/json-schema'
 import type {
   DefineMacrosTypeStyleMessageId,
@@ -35,19 +38,10 @@ export const defineMacrosTypeStyle = createRule<
     schema: [
       {
         type: 'object',
-        properties: {
-          macros: {
-            description:
-              'Allowed styles per macro. Omitted keys default to local.',
-            type: 'object',
-            properties: {
-              defineProps: styleSchema,
-              defineEmits: styleSchema,
-              defineSlots: styleSchema,
-            },
-            additionalProperties: false,
-          },
-        },
+        properties: macroTypeProperties(
+          styleSchema,
+          'Allowed styles per macro. Omitted keys default to local.',
+        ),
         additionalProperties: false,
       },
     ],
@@ -66,13 +60,14 @@ export const defineMacrosTypeStyle = createRule<
     return createMacroTypeVisitor(
       context.sourceCode,
       context.filename,
-      (macro, node) => {
-        const allowed = options.macros?.[macro] ?? 'local'
-
-        if (allowed === false) {
-          return
-        }
-
+      {
+        defineProps: 'local',
+        defineEmits: 'local',
+        defineSlots: 'local',
+        ...options.macros,
+        ...options.customMacros,
+      },
+      (macro, node, allowed) => {
         const actual = getMacroTypeStyle(node, context.sourceCode)
         const expected = styles
           .filter(style => allowed.includes(style))

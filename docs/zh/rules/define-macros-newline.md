@@ -131,13 +131,20 @@ defineProps<{
   "vue-perfectionist/define-macros-newline": [
     "error",
     {
-      "macros": ["defineProps", "defineEmits", "defineSlots", "defineExpose"]
+      "macros": {
+        "defineProps": true,
+        "defineEmits": true,
+        "defineSlots": true,
+        "defineExpose": true,
+        "defineOptions": false
+      },
+      "customMacros": {}
     }
   ]
 }
 ```
 
-`macros` 替换默认列表，空数组禁用规则。仅接受以下五个宏名称，不允许重复。
+`macros` 按名称配置内置宏，省略的键保留默认值。`customMacros` 仅检查显式配置的自定义宏。两项配置都接受 `true` 或 `{}`（检查外层）、`{ recursive: true }`（递归检查对象）和 `false`（禁用）。
 
 | 宏              | 检查的声明                       | 默认启用 |
 | --------------- | -------------------------------- | -------- |
@@ -147,13 +154,59 @@ defineProps<{
 | `defineExpose`  | 首个对象参数                     | 是       |
 | `defineOptions` | 首个对象参数                     | 否       |
 
-例如，仅检查公开 API 和组件选项：
+以下配置启用 `defineOptions`，关闭 `defineExpose`，其余内置宏保留默认设置。
 
 ```json
 {
-  "macros": ["defineExpose", "defineOptions"]
+  "macros": {
+    "defineExpose": false,
+    "defineOptions": true
+  }
 }
 ```
+
+### 自定义宏与递归换行 {#custom-macros}
+
+`customMacros` 的键必须是 ASCII 标识符，不能使用 Vue 内置宏名。自定义宏只检查第一个实参中的直接对象字面量。`recursive` 默认为 `false`。设为 `true` 时，规则逐层检查直接作为属性值的对象字面量，跳过数组、展开表达式、函数体和嵌套类型。
+
+以下配置保留内置宏的默认检查，并递归检查 `definePage`。
+
+```json
+{
+  "customMacros": {
+    "definePage": { "recursive": true }
+  }
+}
+```
+
+::: correct recursive-page
+
+<!-- eslint-skip -->
+
+```vue
+<script setup lang="ts">
+definePage({
+  style: {
+    navigationBarTitleText: '消息',
+  },
+})
+</script>
+```
+
+:::
+
+::: incorrect recursive-page
+
+<!-- eslint-skip -->
+
+<!-- prettier-ignore -->
+```vue
+<script setup lang="ts">
+definePage({ style: { navigationBarTitleText: '消息' } })
+</script>
+```
+
+:::
 
 ## 适用范围 {#scope}
 
@@ -207,7 +260,7 @@ defineExpose({ open } satisfies Exposed)
 
 :::
 
-不追踪变量或类型声明，不递归展开嵌套成员，也不验证宏签名。`defineModel` 的类型与选项参数职责不同，因此不支持。
+规则不追踪变量或类型声明，也不验证宏签名。
 
 ## 自动修复与格式化 {#automatic-fixes-and-formatting}
 

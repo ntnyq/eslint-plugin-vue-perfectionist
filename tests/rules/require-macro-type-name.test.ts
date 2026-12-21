@@ -5,6 +5,7 @@ import { expect, it } from 'vitest'
 import { requireMacroTypeName } from '../../src/rules/require-macro-type-name.ts'
 import {
   checkedMacroTypes,
+  skippedCustomMacroTypes,
   skippedMacroTypes,
 } from '../fixtures/macro-types.ts'
 import { createVueSFC } from '../helpers/create-vue-sfc.ts'
@@ -52,6 +53,34 @@ await run<RequireMacroTypeNameOptions, RequireMacroTypeNameMessageId>({
     }
   },
   valid: [
+    ...skippedCustomMacroTypes.map(script => ({
+      code: createVueSFC({
+        script: `<script setup lang="ts">
+${script}
+</script>`,
+      }),
+      options: { customMacros: { definePage: 'Page' as const } },
+    })),
+    {
+      code: createVueSFC({
+        script: `
+        <script setup lang="ts">
+        import type { PageMeta } from './types'
+        interface Page { title: string }
+        definePage<Page>()
+        const meta = definePageMeta<PageMeta>()
+        disabled<{}>()
+        </script>
+      `,
+      }),
+      options: {
+        customMacros: {
+          definePage: 'Page',
+          definePageMeta: 'PageMeta',
+          disabled: false,
+        },
+      },
+    },
     ...macros.flatMap(([macro, name]) =>
       [
         `${macro}<${name}>()`,
@@ -150,6 +179,25 @@ ${script}
     { code: 'defineProps<Wrong>()', languageOptions: { parser: tsParser } },
   ],
   invalid: [
+    {
+      code: createVueSFC({
+        script: `
+        <script setup lang="ts">
+        defineProps<{}>()
+        const page = definePage<Other>()
+        </script>
+      `,
+      }),
+      options: { customMacros: { definePage: 'Page' } },
+      errors: [
+        'expectedNamedType',
+        {
+          messageId: 'unexpectedTypeName',
+          data: { macro: 'definePage', expected: 'Page', actual: 'Other' },
+        },
+      ],
+      output: null,
+    },
     ...macros.flatMap(([macro, expected]) =>
       [undefined, {}, { macros: {} }].map(options => ({
         code: createVueSFC({
@@ -334,6 +382,10 @@ const tester = createRuleTester<unknown>({
 })
 
 it.each([
+  { customMacros: { defineProps: 'Page' } },
+  { customMacros: { defineModel: 'Page' } },
+  { customMacros: { 'pages.definePage': 'Page' } },
+  { customMacros: { definePage: 'class' } },
   { unknown: 'Props' },
   { macros: { unknown: 'Props' } },
   { macros: null },

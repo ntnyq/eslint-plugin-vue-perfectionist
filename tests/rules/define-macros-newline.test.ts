@@ -12,6 +12,10 @@ import type {
   DefineMacrosNewlineOptions,
 } from '../../src/types/index.ts'
 
+const pageOptions = {
+  customMacros: { definePage: { recursive: true } },
+}
+
 const declarations = [
   'defineProps<{ name: string }>()',
   'defineProps<{ name: string; age?: number }>()',
@@ -57,6 +61,27 @@ await run<DefineMacrosNewlineOptions, DefineMacrosNewlineMessageId>({
     expect(comments(fixed)).toEqual(comments(original))
   },
   valid: [
+    {
+      description: 'custom macros are opt-in',
+      code: '<script setup>definePage({ style: { title } })</script>',
+    },
+    {
+      description: 'custom macros default to shallow checks',
+      code: '<script setup>definePage({\nstyle: { title }\n})</script>',
+      options: { customMacros: { definePage: true } },
+    },
+    ...[
+      'defineOptions({ title: String })',
+      'definePage({\nempty: {},\nitems: [{ title }],\nget: () => ({ title }),\n...{ title }\n})',
+      'definePage<{ title: string }>(page, { title })',
+      'definePage?.({ title }); api.definePage({ title })',
+      'import { definePage } from "other"; definePage({ title })',
+      'function local(definePage) { definePage({ title }) }',
+    ].map(script => ({
+      description: `skips unrelated objects and bindings: ${script}`,
+      code: `<script setup lang="ts">${script}</script>`,
+      options: pageOptions,
+    })),
     ...[
       'defineProps<{\n  name: string\n}>()',
       'defineProps<{\n  nested: { name: string; age: number }\n}>()',
@@ -116,7 +141,8 @@ ${script}
       code,
     })),
     {
-      description: 'an empty macro list disables all checks',
+      description:
+        'skips disabled macros and leaves defineOptions off by default',
       code: createVueSFC({
         script: `
           <script setup lang="ts">
@@ -124,7 +150,7 @@ ${script}
           </script>
         `,
       }),
-      options: { macros: [] },
+      options: { macros: { defineProps: false, defineExpose: false } },
     },
     {
       description:
@@ -141,6 +167,72 @@ ${script}
     },
   ],
   invalid: [
+    {
+      description:
+        'overrides individual built-ins and custom macros independently',
+      code: '<script setup>defineProps({ a }); defineOptions({ a: { b } }); definePage({ c }); defineMeta({ d: { e } })</script>',
+      options: {
+        macros: { defineProps: false, defineOptions: { recursive: true } },
+        customMacros: { definePage: false, defineMeta: true },
+      },
+      errors: ['expectedNewlines', 'expectedNewlines'],
+      output:
+        '<script setup>defineProps({ a }); defineOptions({\na: {\nb\n}\n}); definePage({ c }); defineMeta({\nd: { e }\n})</script>',
+    },
+    {
+      description: 'disabling a built-in preserves custom checks',
+      code: '<script setup>defineProps({ a }); definePage({ b })</script>',
+      options: {
+        macros: { defineProps: false },
+        customMacros: { definePage: {} },
+      },
+      errors: ['expectedNewlines'],
+      output: '<script setup>defineProps({ a }); definePage({\nb\n})</script>',
+    },
+    {
+      description:
+        'fixes the page and style objects together and preserves layout after Oxfmt',
+      code: `<script setup lang="ts">
+definePage({ style: { navigationBarTitleText: '消息' } })
+</script>`,
+      options: pageOptions,
+      errors: [{ messageId: 'expectedNewlines', data: { name: 'definePage' } }],
+      output: `<script setup lang="ts">
+definePage({
+style: {
+navigationBarTitleText: '消息'
+}
+})
+</script>`,
+      async after(result: Linter.FixReport) {
+        const formatted = await format('Test.vue', result.output, {
+          objectWrap: 'preserve',
+          singleQuote: true,
+          semi: false,
+        })
+
+        expect(formatted.errors).toEqual([])
+        await tester.valid({ code: formatted.code, options: pageOptions })
+      },
+    },
+    {
+      description:
+        'checks nested properties inside an already multiline object',
+      code: '<script setup>definePage({\nstyle: { /* keep */ a, b: { c } },\nmeta: { d }\n})</script>',
+      languageOptions: { parserOptions: { parser: null } },
+      options: pageOptions,
+      errors: ['expectedNewlines'],
+      output:
+        '<script setup>definePage({\nstyle: {\n/* keep */ a,\nb: {\nc\n}\n},\nmeta: {\nd\n}\n})</script>',
+    },
+    {
+      description: 'applies recursion only to the configured macro',
+      code: '<script setup>defineExpose({ api: { open } }); definePage({ style: { title } })</script>',
+      options: pageOptions,
+      errors: ['expectedNewlines', 'expectedNewlines'],
+      output:
+        '<script setup>defineExpose({\napi: { open }\n}); definePage({\nstyle: {\ntitle\n}\n})</script>',
+    },
     ...declarations.map(script => ({
       description: `reports an inline declaration and remains valid after Oxfmt: ${script}`,
       code: createVueSFC({
@@ -203,7 +295,8 @@ ${script}
       }),
     },
     {
-      description: 'reports only the selected macros and replaces the defaults',
+      description:
+        'enables defineOptions and disables defineProps and defineExpose',
       code: createVueSFC({
         script: `
           <script setup lang="ts">
@@ -211,7 +304,13 @@ ${script}
           </script>
         `,
       }),
-      options: { macros: ['defineOptions'] },
+      options: {
+        macros: {
+          defineProps: false,
+          defineExpose: false,
+          defineOptions: true,
+        },
+      },
       errors: [
         { messageId: 'expectedNewlines', data: { name: 'defineOptions' } },
       ],
@@ -226,7 +325,8 @@ ${script}
       }),
     },
     {
-      description: 'checks multiple explicitly selected macros',
+      description:
+        'retains the default defineProps check when overriding other macros',
       code: createVueSFC({
         script: `
           <script setup lang="ts">
@@ -234,7 +334,7 @@ ${script}
           </script>
         `,
       }),
-      options: { macros: ['defineProps', 'defineOptions'] },
+      options: { macros: { defineExpose: false, defineOptions: true } },
       errors: [
         { messageId: 'expectedNewlines', data: { name: 'defineProps' } },
         { messageId: 'expectedNewlines', data: { name: 'defineOptions' } },
@@ -351,7 +451,7 @@ ${script}
           </script>
         `,
       }),
-      options: { macros: ['defineOptions'] },
+      options: { macros: { defineOptions: true } },
       errors: ['expectedNewlines'],
       output: createVueSFC({
         script: `
@@ -368,10 +468,21 @@ ${script}
 
 describe('define-macros-newline configuration', () => {
   it.each([
-    { macros: ['defineModel'] },
-    { macros: ['unknown'] },
-    { macros: ['defineProps', 'defineProps'] },
-    { macros: [1] },
+    { macros: { defineModel: true } },
+    { macros: [] },
+    { macros: ['defineProps'] },
+    { macros: [{ name: 'definePage', recursive: true }] },
+    { macros: { definePage: true } },
+    { macros: { defineOptions: { deep: true } } },
+    { customMacros: { defineProps: true } },
+    { customMacros: { defineOptions: true } },
+    { customMacros: { defineModel: true } },
+    { customMacros: { '': true } },
+    { customMacros: { 'api.definePage': true } },
+    { customMacros: { definePage: { recursive: 1 } } },
+    { customMacros: { definePage: { deep: true } } },
+    { customMacros: { definePage: 'recursive' } },
+    { customMacros: [] },
     { macros: 'defineProps' },
     { macros: null },
     { deep: true },
