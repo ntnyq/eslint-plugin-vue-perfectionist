@@ -183,6 +183,61 @@ function isBooleanCall(
   return hasBooleanValue(call)
 }
 
+function getResultBinding(
+  id: TSESTree.VariableDeclarator['id'],
+  index?: number,
+): TSESTree.Identifier | undefined {
+  const result =
+    index === undefined
+      ? id
+      : id.type === 'ArrayPattern'
+        ? id.elements[index]
+        : undefined
+  const binding = result?.type === 'AssignmentPattern' ? result.left : result
+
+  return binding?.type === 'Identifier' ? binding : undefined
+}
+
+function supportsToggleSetter(call: TSESTree.CallExpression): boolean {
+  if (call.typeArguments || call.arguments.length > 1) {
+    return false
+  }
+
+  // In (useToggle<T> as Factory)(), the type arguments belong to the callee.
+  for (
+    let wrapper = unwrapExpression(call.callee).parent;
+    wrapper && wrapper !== call;
+    wrapper = wrapper.parent
+  ) {
+    if (wrapper.type === 'TSInstantiationExpression') {
+      return false
+    }
+  }
+
+  const argument = call.arguments[0]
+
+  if (!argument) {
+    return true
+  }
+
+  // A dynamic initial value can still supply a state/setter pair.
+  const value = unwrapExpression(argument)
+
+  switch (value.type) {
+    case 'Literal':
+      return typeof value.value === 'boolean'
+    case 'ArrayExpression':
+    case 'ObjectExpression':
+    case 'SpreadElement':
+    case 'TemplateLiteral':
+      return false
+    case 'UnaryExpression':
+      return value.operator === '!' || value.operator === 'delete'
+    default:
+      return true
+  }
+}
+
 export const preferFunctionResultPattern = createRule<
   [PreferFunctionResultPatternOptions],
   PreferFunctionResultPatternMessageId
@@ -200,6 +255,11 @@ export const preferFunctionResultPattern = createRule<
         properties: {
           vueuse: {
             description: 'Override the shared VueUse integration setting.',
+            type: 'boolean',
+          },
+          useToggleSetter: {
+            description:
+              'Match the built-in useToggle setter to its state name.',
             type: 'boolean',
           },
           targets: {
@@ -252,6 +312,8 @@ export const preferFunctionResultPattern = createRule<
     messages: {
       unexpectedFunctionResultPattern:
         'Expected function result name "{{name}}" to match pattern "{{pattern}}".',
+      unexpectedToggleSetter:
+        'Expected setter "{{name}}" to be named "{{expected}}" for state "{{state}}".',
     },
   },
   defaultOptions: [{}],
@@ -308,24 +370,18 @@ export const preferFunctionResultPattern = createRule<
 
         for (const target of selected.values()) {
           // Select before filtering so an override cannot fall back to an earlier target.
-          if (
-            (identity.isUnbound && !target.globals.has(name)) ||
-            (target.booleanOnly && !isBooleanCall(call, target.source, name))
-          ) {
+          if (identity.isUnbound && !target.globals.has(name)) {
             continue
           }
 
-          const result =
-            target.returnIndex === undefined
-              ? node.id
-              : node.id.type === 'ArrayPattern'
-                ? node.id.elements[target.returnIndex]
-                : undefined
-          const binding =
-            result?.type === 'AssignmentPattern' ? result.left : result
+          const binding = getResultBinding(node.id, target.returnIndex)
+
+          if (!binding) {
+            continue
+          }
 
           if (
-            binding?.type === 'Identifier' &&
+            (!target.booleanOnly || isBooleanCall(call, target.source, name)) &&
             !target.matcher.test(binding.name)
           ) {
             context.report({
@@ -333,6 +389,25 @@ export const preferFunctionResultPattern = createRule<
               messageId: 'unexpectedFunctionResultPattern',
               data: { name: binding.name, pattern: target.pattern },
             })
+          }
+
+          if (
+            options.useToggleSetter &&
+            !options.targets &&
+            name === 'useToggle' &&
+            supportsToggleSetter(call)
+          ) {
+            const setter = getResultBinding(node.id, 1)
+            const state = binding.name
+            const expected = `set${state.replace(/^./u, first => first.toUpperCase())}`
+
+            if (setter && setter.name !== expected) {
+              context.report({
+                node: setter,
+                messageId: 'unexpectedToggleSetter',
+                data: { name: setter.name, expected, state },
+              })
+            }
           }
         }
       },

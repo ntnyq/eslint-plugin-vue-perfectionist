@@ -37,6 +37,12 @@ export interface PreferFunctionResultPatternOptions {
    */
   targets?: PreferFunctionResultPatternTarget[]
   /**
+   * Require the built-in VueUse useToggle setter to be named "set" followed
+   * by the state binding with its first character uppercased. Defaults to
+   * false. Explicit targets replace this check along with the built-ins.
+   */
+  useToggleSetter?: boolean
+  /**
    * Enable the built-in VueUse useToggle target. Overrides the shared vueuse
    * setting, which defaults to false. Explicit targets are unaffected.
    */
@@ -44,4 +50,5 @@ export interface PreferFunctionResultPatternOptions {
 }
 
 export type PreferFunctionResultPatternMessageId =
-  'unexpectedFunctionResultPattern'
+  | 'unexpectedFunctionResultPattern'
+  | 'unexpectedToggleSetter'

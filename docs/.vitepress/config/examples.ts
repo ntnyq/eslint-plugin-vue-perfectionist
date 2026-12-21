@@ -84,6 +84,10 @@ const EXAMPLE_PROFILES: Record<string, ExampleProfile> = {
     options: {},
     settings: { 'vue-perfectionist': { vueuse: true, autoImport: true } },
   },
+  'vueuse-toggle-setter': {
+    rule: 'prefer-function-result-pattern',
+    options: { vueuse: true, useToggleSetter: true },
+  },
   'vueuse-callback-style': {
     rule: 'callback-style',
     options: {},

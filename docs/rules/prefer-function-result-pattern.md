@@ -155,10 +155,11 @@ This enables the following built-in target from `@vueuse/core`:
 }
 ```
 
-Only array element zero is checked, for no arguments or one boolean literal
-argument. Explicit imports need only `vueuse: true`; unbound `useToggle` calls
-also require `autoImport: true`. Aliases, namespace calls, TypeScript wrappers,
-and shadowing follow the same identity checks as Vue APIs.
+The prefix check applies to the first array binding when the call has no
+arguments or one boolean literal. Explicit imports need only `vueuse: true`.
+Unbound `useToggle` calls also require `autoImport: true`. Aliases, namespace
+calls, TypeScript wrappers, and shadowing follow the same identity checks as
+Vue APIs.
 
 With the configuration above:
 
@@ -203,6 +204,57 @@ An explicit `targets` array replaces all built-ins, even with `vueuse: true`.
 Conversely, a custom target for `useToggle` or any other VueUse API remains
 active with `vueuse: false`, using its own pattern, return position, boolean
 filter, and auto-import policy.
+
+### `useToggleSetter`
+
+This boolean option defaults to `false`. Enable it with the built-in VueUse
+target to check the second array binding. Its name must match `set` followed
+by the full first binding name with only its first character uppercased.
+For example, `hasURL` requires `setHasURL`.
+
+```js
+const rules = {
+  'vue-perfectionist/prefer-function-result-pattern': [
+    'error',
+    { vueuse: true, useToggleSetter: true },
+  ],
+}
+```
+
+::: correct vueuse-toggle-setter
+
+```ts
+import { useToggle } from '@vueuse/core'
+
+const [isOpen, setIsOpen] = useToggle()
+const [isExpanded, setIsExpanded] = useToggle(props.isInitiallyExpanded)
+```
+
+:::
+
+::: incorrect vueuse-toggle-setter
+
+```ts
+import { useToggle } from '@vueuse/core'
+
+const [isOpen, setOpen] = useToggle()
+const [isExpanded, setExpanded] = useToggle(props.isInitiallyExpanded)
+```
+
+:::
+
+The rule reports the setter and shows the expected name without renaming it.
+The prefix check runs independently. For `[open, setOpen] = useToggle()`,
+only `open` is reported.
+
+Pairing accepts no arguments or one initial value, including a dynamic value
+such as a prop. It skips calls with explicit type arguments, a second argument,
+a spread, or a non-boolean literal. Both bindings must be identifiers, optionally
+with defaults. Missing elements, rest elements, nested patterns and direct
+assignments such as `const toggle = useToggle(isOpen)` are skipped.
+
+The same import and `autoImport` settings apply to both checks. Providing
+`targets` disables pairing even if a custom target includes `useToggle`.
 
 ### `targets`
 
@@ -358,8 +410,8 @@ inference. For Vue `ref` / `shallowRef` and custom methods:
 For `useToggle` from `@vueuse/core`, boolean filtering instead requires no
 arguments or one boolean literal argument, and no type arguments. Calls with
 options, custom truthy/falsy values, or unknown initial values are skipped.
-The built-in target, when enabled, checks only array element zero, so a direct function binding
-such as `const toggle = useToggle(isOpen)` is outside its scope.
+This filter applies to the state name. The optional `useToggleSetter` check
+also accepts dynamic initial values.
 Setting `booleanOnly: false` removes this filter, including for `useToggle`.
 A custom export named `useToggle` from another source uses the generic filter.
 

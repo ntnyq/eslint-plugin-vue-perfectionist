@@ -143,7 +143,7 @@ const open = Vue.shallowRef(false)
 }
 ```
 
-仅在无参数或只有一个布尔字面量参数时检查数组元素零。显式导入仅需 `vueuse: true`；未绑定的 `useToggle` 调用还需要 `autoImport: true`。别名、命名空间调用、TypeScript 包装和局部遮蔽均遵循与 Vue API 相同的身份检查。
+仅在无参数或只有一个布尔字面量参数时检查数组解构中第一个绑定的前缀。显式导入仅需 `vueuse: true`；未绑定的 `useToggle` 调用还需要 `autoImport: true`。别名、命名空间调用、TypeScript 包装和局部遮蔽均遵循与 Vue API 相同的身份检查。
 
 使用上述配置时：
 
@@ -184,6 +184,47 @@ const [open] = useToggle()
 :::
 
 显式 `targets` 数组替换全部内置目标，即使设置了 `vueuse: true`。反过来，显式配置的 `useToggle` 或其他 VueUse API 目标在 `vueuse: false` 时仍然生效，继续使用各自的命名模式、返回位置、布尔过滤及自动导入策略。
+
+### `useToggleSetter`
+
+此选项为布尔值，默认为 `false`。与内置 VueUse 目标一起启用后，规则会检查数组解构中的第二个绑定。规则将第一个绑定的首字母转为大写，保留其余字符，再在前面加上 `set`。名称必须完全匹配，例如 `hasURL` 对应 `setHasURL`。
+
+```js
+const rules = {
+  'vue-perfectionist/prefer-function-result-pattern': [
+    'error',
+    { vueuse: true, useToggleSetter: true },
+  ],
+}
+```
+
+::: correct vueuse-toggle-setter
+
+```ts
+import { useToggle } from '@vueuse/core'
+
+const [isOpen, setIsOpen] = useToggle()
+const [isExpanded, setIsExpanded] = useToggle(props.isInitiallyExpanded)
+```
+
+:::
+
+::: incorrect vueuse-toggle-setter
+
+```ts
+import { useToggle } from '@vueuse/core'
+
+const [isOpen, setOpen] = useToggle()
+const [isExpanded, setExpanded] = useToggle(props.isInitiallyExpanded)
+```
+
+:::
+
+规则在第二个绑定处提示预期名称，不自动重命名。状态名前缀独立检查。例如，`[open, setOpen] = useToggle()` 仅报告 `open`。
+
+配对检查适用于无参数或只有一个初始值的调用，初始值可以是组件 prop 等动态表达式。规则跳过带显式类型参数、第二个参数、展开参数或非布尔字面量的调用。前两个绑定都必须是标识符，可以带默认值。规则跳过缺失项、剩余元素、嵌套解构及 `const toggle = useToggle(isOpen)` 等直接绑定。
+
+两项检查沿用相同的导入识别方式和 `autoImport` 设置。显式配置 `targets` 会关闭配对检查，即使自定义目标中包含 `useToggle`。
 
 ### `targets`
 
@@ -319,7 +360,7 @@ const ready = makeFlag()
 - 否则首个参数必须是 `true` 或 `false`，包括括号及 TypeScript 包装。
 - 跳过未知初始值、比较、取反、别名及 `boolean | string` 等混合类型。后续参数和类型参数不作为证据。
 
-对 `@vueuse/core` 的 `useToggle`，布尔过滤要求无参数或仅一个布尔字面量参数，且无类型参数。带选项、自定义真/假值或未知初始值时跳过。内置目标启用时仅检查数组首元素，因此 `const toggle = useToggle(isOpen)` 等直接函数绑定不在范围内。`booleanOnly: false` 移除此过滤，也适用于 `useToggle`。其他来源的同名导出使用通用过滤。
+对 `@vueuse/core` 的 `useToggle`，布尔过滤要求无参数或仅一个布尔字面量参数，且无类型参数。带选项、自定义真/假值或未知初始值时跳过。该过滤条件用于状态名检查。可选的 `useToggleSetter` 配对检查也接受动态初始值。`booleanOnly: false` 移除此过滤，也适用于 `useToggle`。其他来源的同名导出使用通用过滤。
 
 #### 布尔计算属性 {#boolean-computed-values}
 

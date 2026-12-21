@@ -26,8 +26,9 @@ rules check definitions, not how a composable is imported or called.
 checks names bound to selected function results. Its defaults cover statically
 boolean Vue refs and supported computed getters. Enable `vueuse` in shared
 settings or this rule's options to include the built-in VueUse `useToggle`
-target. Configure `targets` for other libraries or naming conventions; these
-targets replace all built-ins and remain active regardless of `vueuse`.
+target. Enable [`useToggleSetter`](/rules/prefer-function-result-pattern#usetogglesetter)
+on the rule to require pairs such as `[isOpen, setIsOpen]`. Custom `targets`
+replace all built-ins and remain active regardless of `vueuse`.
 
 [`require-composable-return-bindings`](/rules/require-composable-return-bindings)
 checks that directly returned fields expose local bindings. Combine it with

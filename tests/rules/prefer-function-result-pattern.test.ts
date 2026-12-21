@@ -9,6 +9,11 @@ import type {
 } from '../../src/types/index.ts'
 
 const autoImport = { 'vue-perfectionist': { autoImport: true } }
+const toggleSetter = { vueuse: true, useToggleSetter: true }
+const setterError = {
+  messageId: 'unexpectedToggleSetter' as const,
+  data: { name: 'setOpen', expected: 'setIsOpen', state: 'isOpen' },
+}
 const pattern = '^(is|has|should|can)[A-Z]'
 const vueTarget = { source: 'vue', names: ['ref', 'shallowRef'], pattern }
 const toggleTarget = {
@@ -65,6 +70,65 @@ await run<
     }
   },
   valid: [
+    ...[
+      { vueuse: true },
+      { vueuse: true, useToggleSetter: false },
+      { useToggleSetter: true },
+      { ...toggleSetter, targets: [] },
+      { ...toggleSetter, targets: [toggleTarget] },
+    ].map(options => ({
+      description: 'requires both opt-ins and the built-in useToggle target',
+      code: withToggle('const [isOpen, setOpen] = useToggle()'),
+      options,
+    })),
+    {
+      description: 'rule opt-out overrides shared VueUse for setter checks',
+      code: withToggle('const [isOpen, setOpen] = useToggle()'),
+      settings: { 'vue-perfectionist': { vueuse: true } },
+      options: { vueuse: false, useToggleSetter: true },
+    },
+    {
+      description: 'unbound useToggle still requires autoImport',
+      code: 'const [isOpen, setOpen] = useToggle()',
+      options: toggleSetter,
+    },
+    ...[
+      'const [isOpen, setIsOpen] = useToggle()',
+      'const [hasURL, setHasURL] = useToggle(true)',
+      'const [open, setOpen] = useToggle(props.open)',
+      'const [isOpen] = useToggle()',
+      'const [, toggle] = useToggle()',
+      'const [{ value }, toggle] = useToggle()',
+      'const [isOpen, [toggle]] = useToggle()',
+      'const [isOpen, ...rest] = useToggle()',
+      'const toggle = useToggle(isOpen)',
+      'const [isOpen, toggle] = useToggle(false, options)',
+      'const [isOpen, toggle] = useToggle<boolean>(false)',
+      'const [isOpen, toggle] = (useToggle<boolean>)(false)',
+      'const [isOpen, toggle] = (useToggle<boolean> as Factory)(false)',
+      'const [isOpen, toggle] = useToggle(...args)',
+      'const [isOpen, toggle] = useToggle?.()',
+      'function f(useToggle) { const [isOpen, toggle] = useToggle() }',
+    ].map(code => ({
+      code: withToggle(code),
+      settings: autoImport,
+      options: toggleSetter,
+    })),
+    ...["'on' as const", '0', '-1', 'null', '`on`', '{}', '[]'].map(value => ({
+      description: 'skips non-boolean literals for setter pairing',
+      code: withToggle(`const [isOpen, toggle] = useToggle(${value})`),
+      options: toggleSetter,
+    })),
+    ...[
+      "import { useToggle } from './state'",
+      "import type { useToggle } from '@vueuse/core'",
+      "import useToggle from '@vueuse/core'",
+      'function useToggle() {}',
+    ].map(declaration => ({
+      code: `${declaration}\nconst [isOpen, setOpen] = useToggle()`,
+      settings: autoImport,
+      options: toggleSetter,
+    })),
     {
       description: 'autoImport alone does not enable built-in useToggle',
       code: 'const [open] = useToggle()',
@@ -405,6 +469,97 @@ const isReady = makeFlag()`,
     },
   ],
   invalid: [
+    {
+      description:
+        'reports the setter identifier and preserves the state prefix',
+      filename: 'test.js',
+      code: withToggle('const [isOpen, setOpen] = useToggle()'),
+      options: toggleSetter,
+      errors: [
+        { ...setterError, line: 2, column: 16, endLine: 2, endColumn: 23 },
+      ],
+      output: null,
+    },
+    {
+      description: 'checks a dynamic prop without requiring boolean evidence',
+      filename: 'Test.vue',
+      code: `<script setup lang="ts">
+import { useToggle as createToggle } from '@vueuse/core'
+const [isExpanded, setExpanded] = createToggle(props.isInitiallyExpanded)
+</script>`,
+      options: toggleSetter,
+      errors: [
+        {
+          messageId: 'unexpectedToggleSetter',
+          data: {
+            name: 'setExpanded',
+            expected: 'setIsExpanded',
+            state: 'isExpanded',
+          },
+        },
+      ],
+      output: null,
+    },
+    {
+      description: 'inherits shared VueUse and auto-import settings',
+      filename: 'Test.vue',
+      languageOptions: { parserOptions: { parser: null } },
+      code: '<script>const [isOpen, setOpen] = useToggle(false)</script>',
+      settings: { 'vue-perfectionist': { vueuse: true, autoImport: true } },
+      options: { useToggleSetter: true },
+      errors: [setterError],
+      output: null,
+    },
+    {
+      description: 'preserves acronyms and compares the entire setter name',
+      code: "import * as VueUse from '@vueuse/core'; const [hasURL, setHasUrl] = VueUse.useToggle(true)",
+      options: toggleSetter,
+      errors: [
+        {
+          messageId: 'unexpectedToggleSetter',
+          data: { name: 'setHasUrl', expected: 'setHasURL', state: 'hasURL' },
+        },
+      ],
+      output: null,
+    },
+    {
+      description: 'reads both identifiers through destructuring defaults',
+      code: withToggle(
+        'const [isOpen = false, setOpen = noop] = useToggle(initial) as Pair',
+      ),
+      options: toggleSetter,
+      errors: [setterError],
+      output: null,
+    },
+    {
+      description: 'checks a wrapped call without explicit type arguments',
+      code: withToggle(
+        'const [isOpen, setOpen] = (useToggle as Factory)(!hidden)',
+      ),
+      options: toggleSetter,
+      errors: [setterError],
+      output: null,
+    },
+    {
+      description: 'uses the actual state name even when its prefix fails',
+      code: withToggle('const [open, setOpen] = useToggle()'),
+      options: toggleSetter,
+      errors,
+      output: null,
+    },
+    {
+      description: 'reports prefix and setter mismatches independently',
+      code: withToggle('const [open, toggle] = useToggle(false)'),
+      options: toggleSetter,
+      errors: [
+        ...errors,
+        {
+          messageId: 'unexpectedToggleSetter',
+          data: { name: 'toggle', expected: 'setOpen', state: 'open' },
+        },
+      ],
+      output: null,
+    },
     {
       description:
         'custom useToggle still inherits shared autoImport with integration disabled',
@@ -923,6 +1078,9 @@ describe('prefer-function-result-pattern configuration', () => {
   it.each([
     ...['true', 1, null, [], {}].map(vueuse => ({
       vueuse,
+    })),
+    ...['true', 1, null, [], {}].map(useToggleSetter => ({
+      useToggleSetter,
     })),
     { unknown: true },
     { prefixes: ['is'] },
