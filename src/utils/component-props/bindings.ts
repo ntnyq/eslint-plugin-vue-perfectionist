@@ -16,6 +16,8 @@ import type {
 export interface ComponentPropBinding {
   presence: 'present' | 'absent' | 'unknown'
   value: ExpressionValueAnalysis
+  /** First known key, independent of later writes to the value. */
+  presenceLoc?: AST.VElement['loc']
   rawNames: Set<string>
 }
 
@@ -91,8 +93,13 @@ export function analyzeComponentBindings(
    *
    * @param rawName - The raw attribute or object property name.
    * @param value - The inferred value associated with the write.
+   * @param loc - Location of the prop key.
    */
-  function write(rawName: string, value: ExpressionValueAnalysis) {
+  function write(
+    rawName: string,
+    value: ExpressionValueAnalysis,
+    loc: AST.VElement['loc'],
+  ) {
     const name = normalizePropName(rawName)
     const binding = bindings.get(name)
 
@@ -100,6 +107,7 @@ export function analyzeComponentBindings(
       return
     }
 
+    binding.presenceLoc ??= loc
     binding.presence = 'present'
     binding.rawNames.add(rawName)
     // Vue normalizes aliases after raw-key merging. Do not invent precedence.
@@ -115,11 +123,13 @@ export function analyzeComponentBindings(
    *
    * @param rawName - The raw attribute or directive argument name.
    * @param value - The value supplied by the explicit binding.
+   * @param loc - Location of the prop key.
    * @param isStatic - Whether Vue deduplicates this key; defaults to true.
    */
   function writeExplicit(
     rawName: string,
     value: ExpressionValueAnalysis,
+    loc: AST.VElement['loc'],
     isStatic = true,
   ) {
     if (isStatic) {
@@ -130,7 +140,7 @@ export function analyzeComponentBindings(
       explicitNames.add(rawName)
     }
 
-    write(rawName, value)
+    write(rawName, value, loc)
   }
 
   /**
@@ -271,6 +281,7 @@ export function analyzeComponentBindings(
           property.kind === 'init'
             ? infer(property.value, container)
             : createUnknownValueAnalysis(property.value),
+          property.key.loc,
         )
       }
     }
@@ -284,6 +295,7 @@ export function analyzeComponentBindings(
           attribute.value?.value ?? '',
           attribute.value ?? attribute,
         ),
+        attribute.key.loc,
       )
       continue
     }
@@ -364,6 +376,7 @@ export function analyzeComponentBindings(
       attribute.value?.expression
         ? infer(attribute.value.expression, attribute.value)
         : createUnknownValueAnalysis(attribute),
+      argument?.loc ?? attribute.key.loc,
       !argument || argument.type === 'VIdentifier',
     )
 
@@ -376,6 +389,7 @@ export function analyzeComponentBindings(
           hasUnknownVariants: false,
           node: attribute,
         },
+        argument?.loc ?? attribute.key.loc,
         !argument || argument.type === 'VIdentifier',
       )
     }

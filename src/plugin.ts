@@ -11,6 +11,7 @@ import { maxLinesPerCallback } from './rules/max-lines-per-callback.ts'
 import { noComplexTemplateExpression } from './rules/no-complex-template-expression.ts'
 import { noComplexVForSource } from './rules/no-complex-v-for-source.ts'
 import { noReactiveComposableReturn } from './rules/no-reactive-composable-return.ts'
+import { noRestrictedComponentProps } from './rules/no-restricted-component-props.ts'
 import { noRestrictedHtmlElements } from './rules/no-restricted-html-elements.ts'
 import { noTemplateTypeAssertion } from './rules/no-template-type-assertion.ts'
 import { noWatcherCleanupAfterAwait } from './rules/no-watcher-cleanup-after-await.ts'
@@ -56,6 +57,7 @@ export const rules = {
   'no-complex-template-expression': noComplexTemplateExpression,
   'no-complex-v-for-source': noComplexVForSource,
   'no-reactive-composable-return': noReactiveComposableReturn,
+  'no-restricted-component-props': noRestrictedComponentProps,
   'no-restricted-html-elements': noRestrictedHtmlElements,
   'no-template-type-assertion': noTemplateTypeAssertion,
   'no-watcher-cleanup-after-await': noWatcherCleanupAfterAwait,

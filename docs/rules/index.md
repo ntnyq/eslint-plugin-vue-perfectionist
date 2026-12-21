@@ -80,13 +80,14 @@ also report problems that require manual changes. See
 
 ### Component Usage Contracts
 
-| Rule                                                    | Description                                                 | Scope    | Automatic fix |
-| ------------------------------------------------------- | ----------------------------------------------------------- | -------- | ------------- |
-| [component-prop-types](./component-prop-types.md)       | Enforce configured component prop value types.              | Template | —             |
-| [component-prop-values](./component-prop-values.md)     | Enforce configured component prop value constraints.        | Template | —             |
-| [require-component-props](./require-component-props.md) | Require configured props at component usage sites.          | Template | —             |
-| [require-component-slots](./require-component-slots.md) | Require configured slots at component usage sites.          | Template | —             |
-| [require-vue-generic](./require-vue-generic.md)         | Require explicit generic comments on configured components. | Template | —             |
+| Rule                                                                | Description                                                 | Scope    | Automatic fix |
+| ------------------------------------------------------------------- | ----------------------------------------------------------- | -------- | ------------- |
+| [component-prop-types](./component-prop-types.md)                   | Enforce configured component prop value types.              | Template | —             |
+| [component-prop-values](./component-prop-values.md)                 | Enforce configured component prop value constraints.        | Template | —             |
+| [no-restricted-component-props](./no-restricted-component-props.md) | Disallow configured props at component usage sites.         | Template | —             |
+| [require-component-props](./require-component-props.md)             | Require configured props at component usage sites.          | Template | —             |
+| [require-component-slots](./require-component-slots.md)             | Require configured slots at component usage sites.          | Template | —             |
+| [require-vue-generic](./require-vue-generic.md)                     | Require explicit generic comments on configured components. | Template | —             |
 
 ### Template Conventions
 

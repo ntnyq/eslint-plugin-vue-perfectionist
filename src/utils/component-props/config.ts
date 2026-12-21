@@ -5,6 +5,11 @@ import type {
   RequireComponentPropsTarget,
 } from '../../types/index.ts'
 
+interface CompiledPropTarget {
+  name: string
+  message: string | undefined
+}
+
 export interface CompiledPropConstraint {
   name: string
   types: ComponentPropType[]
@@ -46,28 +51,28 @@ export function validatePropName(name: string): string {
 }
 
 /**
- * Compile required props by normalized component and prop name.
+ * Compile prop presence contracts by normalized component and prop name.
  *
- * @param targets - The configured component targets and required prop names.
+ * @param targets - The configured component targets and prop names.
  * @returns Component maps retaining the first raw spelling for each normalized
  * prop.
  * @throws {Error} If a configured prop name is unsupported.
  */
-export function compileRequiredProps(
-  targets: RequireComponentPropsTarget[],
-): Map<string, Map<string, string>> {
-  const result = new Map<string, Map<string, string>>()
+export function compilePropTargets(
+  targets: (RequireComponentPropsTarget & { message?: string })[],
+): Map<string, Map<string, CompiledPropTarget>> {
+  const result = new Map<string, Map<string, CompiledPropTarget>>()
 
   for (const target of targets) {
     for (const component of target.components) {
       const key = hyphenateName(component)
-      const props = result.get(key) ?? new Map<string, string>()
+      const props = result.get(key) ?? new Map<string, CompiledPropTarget>()
 
       for (const name of target.props) {
         const normalized = validatePropName(name)
 
         if (!props.has(normalized)) {
-          props.set(normalized, name)
+          props.set(normalized, { name, message: target.message })
         }
       }
 

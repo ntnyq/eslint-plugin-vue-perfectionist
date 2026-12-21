@@ -147,13 +147,14 @@ and automatic fix support, and individual rule pages for options and defaults.
 
 ### Component Usage Contracts
 
-| Rule                                                                                         | Description                                                 | Autofix |
-| -------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | ------- |
-| [component-prop-types](https://vue-perfectionist.ntnyq.dev/rules/component-prop-types)       | Enforce configured component prop value types.              | —       |
-| [component-prop-values](https://vue-perfectionist.ntnyq.dev/rules/component-prop-values)     | Enforce configured component prop value constraints.        | —       |
-| [require-component-props](https://vue-perfectionist.ntnyq.dev/rules/require-component-props) | Require configured props at component usage sites.          | —       |
-| [require-component-slots](https://vue-perfectionist.ntnyq.dev/rules/require-component-slots) | Require configured slots at component usage sites.          | —       |
-| [require-vue-generic](https://vue-perfectionist.ntnyq.dev/rules/require-vue-generic)         | Require explicit generic comments on configured components. | —       |
+| Rule                                                                                                     | Description                                                 | Autofix |
+| -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | ------- |
+| [component-prop-types](https://vue-perfectionist.ntnyq.dev/rules/component-prop-types)                   | Enforce configured component prop value types.              | —       |
+| [component-prop-values](https://vue-perfectionist.ntnyq.dev/rules/component-prop-values)                 | Enforce configured component prop value constraints.        | —       |
+| [no-restricted-component-props](https://vue-perfectionist.ntnyq.dev/rules/no-restricted-component-props) | Disallow configured props at component usage sites.         | —       |
+| [require-component-props](https://vue-perfectionist.ntnyq.dev/rules/require-component-props)             | Require configured props at component usage sites.          | —       |
+| [require-component-slots](https://vue-perfectionist.ntnyq.dev/rules/require-component-slots)             | Require configured slots at component usage sites.          | —       |
+| [require-vue-generic](https://vue-perfectionist.ntnyq.dev/rules/require-vue-generic)                     | Require explicit generic comments on configured components. | —       |
 
 ### Template Conventions
 

@@ -43,13 +43,14 @@ description: 组合相关规则、配置组件使用约定，并了解自动修�
 
 以下规则需要显式配置组件 `targets`，默认目标列表为空：
 
-| 关注点                   | 规则                                                           | 无法确定输入时的选项                      |
-| ------------------------ | -------------------------------------------------------------- | ----------------------------------------- |
-| 必需的 prop              | [`require-component-props`](/zh/rules/require-component-props) | `unknownBindings`                         |
-| 传入 prop 的类型         | [`component-prop-types`](/zh/rules/component-prop-types)       | `unknownValues`                           |
-| 传入 prop 的值约束       | [`component-prop-values`](/zh/rules/component-prop-values)     | `unknownValues`                           |
-| 必需的具名插槽或默认插槽 | [`require-component-slots`](/zh/rules/require-component-slots) | `unknownSlots`                            |
-| 显式泛型注释             | [`require-vue-generic`](/zh/rules/require-vue-generic)         | `ignoreWhen` 豁免条件中的 `unknownValues` |
+| 关注点                   | 规则                                                                       | 无法确定输入时的选项                      |
+| ------------------------ | -------------------------------------------------------------------------- | ----------------------------------------- |
+| 必需的 prop              | [`require-component-props`](/zh/rules/require-component-props)             | `unknownBindings`                         |
+| 禁用的 prop              | [`no-restricted-component-props`](/zh/rules/no-restricted-component-props) | `unknownBindings`                         |
+| 传入 prop 的类型         | [`component-prop-types`](/zh/rules/component-prop-types)                   | `unknownValues`                           |
+| 传入 prop 的值约束       | [`component-prop-values`](/zh/rules/component-prop-values)                 | `unknownValues`                           |
+| 必需的具名插槽或默认插槽 | [`require-component-slots`](/zh/rules/require-component-slots)             | `unknownSlots`                            |
+| 显式泛型注释             | [`require-vue-generic`](/zh/rules/require-vue-generic)                     | `ignoreWhen` 豁免条件中的 `unknownValues` |
 
 类型或值约束不会要求 prop 必须存在。如果既要检查是否存在，又要约束传入值，请与 `require-component-props` 组合使用。例如，在 Vue 配置的 `rules` 对象中添加：
 

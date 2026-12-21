@@ -78,13 +78,14 @@ them automatically. API recognition follows the
 These rules require explicit component `targets`; their default target lists
 are empty:
 
-| Concern                         | Rule                                                        | Uncertain input option                      |
-| ------------------------------- | ----------------------------------------------------------- | ------------------------------------------- |
-| Required props                  | [`require-component-props`](/rules/require-component-props) | `unknownBindings`                           |
-| Supplied prop types             | [`component-prop-types`](/rules/component-prop-types)       | `unknownValues`                             |
-| Supplied prop value constraints | [`component-prop-values`](/rules/component-prop-values)     | `unknownValues`                             |
-| Required named or default slots | [`require-component-slots`](/rules/require-component-slots) | `unknownSlots`                              |
-| Explicit generic comments       | [`require-vue-generic`](/rules/require-vue-generic)         | `unknownValues` for `ignoreWhen` exemptions |
+| Concern                         | Rule                                                                    | Uncertain input option                      |
+| ------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------- |
+| Required props                  | [`require-component-props`](/rules/require-component-props)             | `unknownBindings`                           |
+| Restricted props                | [`no-restricted-component-props`](/rules/no-restricted-component-props) | `unknownBindings`                           |
+| Supplied prop types             | [`component-prop-types`](/rules/component-prop-types)                   | `unknownValues`                             |
+| Supplied prop value constraints | [`component-prop-values`](/rules/component-prop-values)                 | `unknownValues`                             |
+| Required named or default slots | [`require-component-slots`](/rules/require-component-slots)             | `unknownSlots`                              |
+| Explicit generic comments       | [`require-vue-generic`](/rules/require-vue-generic)                     | `unknownValues` for `ignoreWhen` exemptions |
 
 A type or value constraint does not require the prop to be present. Combine it
 with `require-component-props` when both presence and a supplied value matter.

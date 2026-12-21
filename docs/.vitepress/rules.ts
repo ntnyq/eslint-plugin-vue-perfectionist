@@ -397,6 +397,22 @@ export const RULE_DOCS: RuleDocumentation[] = [
     typeInformation: false,
   },
   {
+    name: 'no-restricted-component-props',
+    group: 'component-usage-contracts',
+    description: {
+      en: 'Disallow configured props at component usage sites.',
+      zh: '禁止向指定组件传入配置的 prop。',
+    },
+    scope: 'Template',
+    fix: '—',
+    defaults: {
+      en: 'No checks until component targets are configured.',
+      zh: '配置组件 targets 后才执行检查。',
+    },
+    requiresOptions: true,
+    typeInformation: false,
+  },
+  {
     name: 'require-component-props',
     group: 'component-usage-contracts',
     description: {

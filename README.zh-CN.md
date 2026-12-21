@@ -139,13 +139,14 @@ pnpm exec eslint . --fix
 
 ### 组件使用约定
 
-| 规则                                                                                            | 描述                               | 自动修复 |
-| ----------------------------------------------------------------------------------------------- | ---------------------------------- | -------- |
-| [component-prop-types](https://vue-perfectionist.ntnyq.dev/zh/rules/component-prop-types)       | 强制组件 prop 的值符合配置的类型。 | —        |
-| [component-prop-values](https://vue-perfectionist.ntnyq.dev/zh/rules/component-prop-values)     | 强制组件 prop 的值符合配置的约束。 | —        |
-| [require-component-props](https://vue-perfectionist.ntnyq.dev/zh/rules/require-component-props) | 要求使用组件时提供配置的 prop。    | —        |
-| [require-component-slots](https://vue-perfectionist.ntnyq.dev/zh/rules/require-component-slots) | 要求使用组件时提供配置的插槽。     | —        |
-| [require-vue-generic](https://vue-perfectionist.ntnyq.dev/zh/rules/require-vue-generic)         | 要求为配置的组件添加显式泛型注释。 | —        |
+| 规则                                                                                                        | 描述                               | 自动修复 |
+| ----------------------------------------------------------------------------------------------------------- | ---------------------------------- | -------- |
+| [component-prop-types](https://vue-perfectionist.ntnyq.dev/zh/rules/component-prop-types)                   | 强制组件 prop 的值符合配置的类型。 | —        |
+| [component-prop-values](https://vue-perfectionist.ntnyq.dev/zh/rules/component-prop-values)                 | 强制组件 prop 的值符合配置的约束。 | —        |
+| [no-restricted-component-props](https://vue-perfectionist.ntnyq.dev/zh/rules/no-restricted-component-props) | 禁止向指定组件传入配置的 prop。    | —        |
+| [require-component-props](https://vue-perfectionist.ntnyq.dev/zh/rules/require-component-props)             | 要求使用组件时提供配置的 prop。    | —        |
+| [require-component-slots](https://vue-perfectionist.ntnyq.dev/zh/rules/require-component-slots)             | 要求使用组件时提供配置的插槽。     | —        |
+| [require-vue-generic](https://vue-perfectionist.ntnyq.dev/zh/rules/require-vue-generic)                     | 要求为配置的组件添加显式泛型注释。 | —        |
 
 ### 模板规范
 

@@ -1,6 +1,6 @@
 import { COMPONENT_NAMES_SCHEMA } from '../constants/component-schema.ts'
 import { analyzeComponentBindings } from '../utils/component-props/bindings.ts'
-import { compileRequiredProps } from '../utils/component-props/config.ts'
+import { compilePropTargets } from '../utils/component-props/config.ts'
 import { createRule } from '../utils/create-rule.ts'
 import { resolveComponentName } from '../utils/vue/component.ts'
 import { hasTemplateVisitor } from '../utils/vue/parser-services.ts'
@@ -59,7 +59,7 @@ export const requireComponentProps = createRule<
   },
   defaultOptions: [{}],
   create(context, [options]) {
-    const targets = compileRequiredProps(options.targets ?? [])
+    const targets = compilePropTargets(options.targets ?? [])
     const services = context.sourceCode.parserServices
 
     if (!hasTemplateVisitor(services)) {
@@ -110,7 +110,7 @@ export const requireComponentProps = createRule<
                 : 'unverifiableRequiredProp',
             data: {
               component: node.rawName,
-              prop: props.get(name) ?? name,
+              prop: props.get(name)?.name ?? name,
             },
           })
         }

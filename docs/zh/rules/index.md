@@ -69,13 +69,14 @@ description: 按用途、文件范围及自动修复支持情况浏览所有 Vue
 
 ### 组件使用约定 {#component-usage-contracts}
 
-| 规则                                                    | 描述                               | 范围 | 自动修复 |
-| ------------------------------------------------------- | ---------------------------------- | ---- | -------- |
-| [component-prop-types](./component-prop-types.md)       | 强制组件 prop 的值符合配置的类型。 | 模板 | —        |
-| [component-prop-values](./component-prop-values.md)     | 强制组件 prop 的值符合配置的约束。 | 模板 | —        |
-| [require-component-props](./require-component-props.md) | 要求使用组件时提供配置的 prop。    | 模板 | —        |
-| [require-component-slots](./require-component-slots.md) | 要求使用组件时提供配置的插槽。     | 模板 | —        |
-| [require-vue-generic](./require-vue-generic.md)         | 要求为配置的组件添加显式泛型注释。 | 模板 | —        |
+| 规则                                                                | 描述                               | 范围 | 自动修复 |
+| ------------------------------------------------------------------- | ---------------------------------- | ---- | -------- |
+| [component-prop-types](./component-prop-types.md)                   | 强制组件 prop 的值符合配置的类型。 | 模板 | —        |
+| [component-prop-values](./component-prop-values.md)                 | 强制组件 prop 的值符合配置的约束。 | 模板 | —        |
+| [no-restricted-component-props](./no-restricted-component-props.md) | 禁止向指定组件传入配置的 prop。    | 模板 | —        |
+| [require-component-props](./require-component-props.md)             | 要求使用组件时提供配置的 prop。    | 模板 | —        |
+| [require-component-slots](./require-component-slots.md)             | 要求使用组件时提供配置的插槽。     | 模板 | —        |
+| [require-vue-generic](./require-vue-generic.md)                     | 要求为配置的组件添加显式泛型注释。 | 模板 | —        |
 
 ### 模板规范 {#template-conventions}
 
