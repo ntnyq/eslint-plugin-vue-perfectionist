@@ -17,6 +17,7 @@ import { noWatcherCleanupAfterAwait } from './rules/no-watcher-cleanup-after-awa
 import { paddingLineBetweenTags } from './rules/padding-line-between-tags.ts'
 import { preferComposableOptions } from './rules/prefer-composable-options.ts'
 import { preferDefineModel } from './rules/prefer-define-model.ts'
+import { preferExplicitComponent } from './rules/prefer-explicit-component.ts'
 import { preferFunctionDeclaration } from './rules/prefer-function-declaration.ts'
 import { preferFunctionResultPattern } from './rules/prefer-function-result-pattern.ts'
 import { preferOnScopeDispose } from './rules/prefer-on-scope-dispose.ts'
@@ -61,6 +62,7 @@ export const rules = {
   'padding-line-between-tags': paddingLineBetweenTags,
   'prefer-composable-options': preferComposableOptions,
   'prefer-define-model': preferDefineModel,
+  'prefer-explicit-component': preferExplicitComponent,
   'prefer-function-declaration': preferFunctionDeclaration,
   'prefer-function-result-pattern': preferFunctionResultPattern,
   'prefer-on-scope-dispose': preferOnScopeDispose,

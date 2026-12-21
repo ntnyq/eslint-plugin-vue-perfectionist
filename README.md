@@ -165,6 +165,7 @@ and automatic fix support, and individual rule pages for options and defaults.
 | [no-restricted-html-elements](https://vue-perfectionist.ntnyq.dev/rules/no-restricted-html-elements)                           | Disallow specified native HTML elements in Vue templates.          | —       |
 | [no-template-type-assertion](https://vue-perfectionist.ntnyq.dev/rules/no-template-type-assertion)                             | Disallow as type assertions in Vue templates.                      | —       |
 | [padding-line-between-tags](https://vue-perfectionist.ntnyq.dev/rules/padding-line-between-tags)                               | Enforce blank-line counts between consecutive template tags.       | ✅      |
+| [prefer-explicit-component](https://vue-perfectionist.ntnyq.dev/rules/prefer-explicit-component)                               | Prefer explicit component tags over complex or static is values.   | —       |
 | [prefer-simple-event-handler](https://vue-perfectionist.ntnyq.dev/rules/prefer-simple-event-handler)                           | Require simple expressions in named template event handlers.       | —       |
 | [prefer-template-literal-in-interpolation](https://vue-perfectionist.ntnyq.dev/rules/prefer-template-literal-in-interpolation) | Prefer a single template literal for mixed text and interpolation. | ✅      |
 | [require-props-prefix](https://vue-perfectionist.ntnyq.dev/rules/require-props-prefix)                                         | Require explicit props object prefixes in Vue templates.           | 🟡      |

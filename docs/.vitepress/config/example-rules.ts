@@ -54,6 +54,7 @@ export const EXAMPLE_RULES: Record<string, Linter.RuleEntry> = {
   'vue-perfectionist/padding-line-between-tags': 'error',
   'vue-perfectionist/prefer-composable-options': 'error',
   'vue-perfectionist/prefer-define-model': 'error',
+  'vue-perfectionist/prefer-explicit-component': 'error',
   'vue-perfectionist/prefer-function-declaration': 'error',
   'vue-perfectionist/prefer-function-result-pattern': 'error',
   'vue-perfectionist/prefer-on-scope-dispose': 'error',

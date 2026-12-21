@@ -52,6 +52,10 @@ const EXAMPLE_PROFILES: Record<string, ExampleProfile> = {
     rule: 'require-composable-return-bindings',
     options: { functionPattern: '^create[A-Z]', ignoreNames: ['createLegacy'] },
   },
+  'explicit-components-only': {
+    rule: 'prefer-explicit-component',
+    options: { allow: [] },
+  },
   'props-prefix-autofix': {
     rule: 'require-props-prefix',
     options: { autofix: true },

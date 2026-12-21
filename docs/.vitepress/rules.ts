@@ -541,6 +541,22 @@ export const RULE_DOCS: RuleDocumentation[] = [
     typeInformation: false,
   },
   {
+    name: 'prefer-explicit-component',
+    group: 'template-conventions',
+    description: {
+      en: 'Prefer explicit component tags over complex or static is values.',
+      zh: '当 is 为复杂表达式或静态名称时，优先使用显式组件标签。',
+    },
+    scope: 'Template',
+    fix: '—',
+    defaults: {
+      en: 'Allow identifiers, member access, and computed member access.',
+      zh: '允许标识符、点号访问和方括号访问。',
+    },
+    requiresOptions: false,
+    typeInformation: false,
+  },
+  {
     name: 'prefer-simple-event-handler',
     group: 'template-conventions',
     description: {

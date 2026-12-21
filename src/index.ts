@@ -43,6 +43,8 @@ export type {
   PaddingLineBetweenTagsOptions,
   PreferComposableOptionsOptions,
   PreferDefineModelOptions,
+  PreferExplicitComponentOptions,
+  PreferExplicitComponentReference,
   PreferFunctionDeclarationOptions,
   PreferFunctionDeclarationScope,
   PreferFunctionResultPatternOptions,

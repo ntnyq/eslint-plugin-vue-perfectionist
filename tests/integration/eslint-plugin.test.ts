@@ -29,6 +29,7 @@ describe('plugin contract', () => {
       'padding-line-between-tags',
       'prefer-composable-options',
       'prefer-define-model',
+      'prefer-explicit-component',
       'prefer-function-declaration',
       'prefer-function-result-pattern',
       'prefer-on-scope-dispose',
