@@ -2,6 +2,7 @@ import { meta } from './meta.ts'
 import { callbackStyle } from './rules/callback-style.ts'
 import { componentPropTypes } from './rules/component-prop-types.ts'
 import { componentPropValues } from './rules/component-prop-values.ts'
+import { consistentComposableBindings } from './rules/consistent-composable-bindings.ts'
 import { consistentTemplateElementLayout } from './rules/consistent-template-element-layout.ts'
 import { consistentTemplateRefName } from './rules/consistent-template-ref-name.ts'
 import { defineMacrosNewline } from './rules/define-macros-newline.ts'
@@ -49,6 +50,7 @@ export const rules = {
   'callback-style': callbackStyle,
   'component-prop-types': componentPropTypes,
   'component-prop-values': componentPropValues,
+  'consistent-composable-bindings': consistentComposableBindings,
   'consistent-template-element-layout': consistentTemplateElementLayout,
   'consistent-template-ref-name': consistentTemplateRefName,
   'define-macros-newline': defineMacrosNewline,

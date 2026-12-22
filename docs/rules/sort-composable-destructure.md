@@ -290,7 +290,8 @@ validate Vue lifecycle placement.
 
 Named imports match their original exported names, including aliases. Namespace
 imports support non-computed member calls. Default imports, including `import { default as usePage }`, match their local
-names. Unbound calls match by name for auto-imports. Arbitrary `obj.usePage()`,
+names. Unbound calls match by name for auto-imports. Names with only type aliases or interfaces are skipped.
+Inner type aliases and interfaces do not hide outer runtime bindings. Arbitrary `obj.usePage()`,
 optional calls, computed namespace members, type imports, array/assignment
 destructuring, indirect variable initializers, and wrappers such as
 `toRefs(usePage())` are outside scope.

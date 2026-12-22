@@ -47,7 +47,7 @@ export function resolveVueUse(
  * @returns The configured boolean, or undefined when absent.
  * @throws {Error} If the configured value is not a boolean.
  */
-function getSharedBooleanSetting(
+export function getSharedBooleanSetting(
   settings: Record<string, unknown>,
   name: 'autoImport' | 'vueuse',
 ): boolean | undefined {

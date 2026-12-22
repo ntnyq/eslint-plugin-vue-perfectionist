@@ -38,6 +38,7 @@ description: 按用途、文件范围及自动修复支持情况浏览所有 Vue
 | 规则                                                                          | 描述                                                        | 范围 | 自动修复     |
 | ----------------------------------------------------------------------------- | ----------------------------------------------------------- | ---- | ------------ |
 | [callback-style](./callback-style.md)                                         | 强制 Vue API 的回调函数使用指定风格。                       | 脚本 | 支持部分情况 |
+| [consistent-composable-bindings](./consistent-composable-bindings.md)         | 约束组合式函数返回值的接收方式和变量命名。                  | 脚本 | —            |
 | [max-lines-per-callback](./max-lines-per-callback.md)                         | 限制 Vue API 内联回调函数的行数。                           | 脚本 | —            |
 | [no-reactive-composable-return](./no-reactive-composable-return.md)           | 禁止组合式函数直接返回 Vue 响应式代理。                     | 脚本 | —            |
 | [no-watcher-cleanup-after-await](./no-watcher-cleanup-after-await.md)         | 禁止在 Vue 内联侦听回调的 await 之后调用 onWatcherCleanup。 | 脚本 | —            |

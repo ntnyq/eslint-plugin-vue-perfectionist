@@ -18,6 +18,32 @@ interface ExampleProfile {
 }
 
 const EXAMPLE_PROFILES: Record<string, ExampleProfile> = {
+  'composable-bindings': {
+    rule: 'consistent-composable-bindings',
+    options: {
+      targets: [
+        {
+          functionPattern: '^use[A-Z].*Store$',
+          mode: 'direct',
+          name: 'derived',
+        },
+        {
+          names: ['useRequest'],
+          mode: 'destructure',
+          destructure: {
+            allowedKeys: ['data', 'loading', 'error', 'total'],
+            allowRest: false,
+            rename: 'never',
+            properties: {
+              data: { rename: 'always', pattern: '^[a-z][a-zA-Z0-9]*Data$' },
+              loading: { rename: 'always', pattern: '^is[A-Z]' },
+              error: { rename: 'allow' },
+            },
+          },
+        },
+      ],
+    },
+  },
   'recursive-page': {
     rule: 'define-macros-newline',
     options: { customMacros: { definePage: { recursive: true } } },

@@ -38,6 +38,12 @@ await run<SortComposableDestructureOptions, SortComposableDestructureMessageId>(
     },
     valid: [
       {
+        description:
+          'ignores type-only declarations even with explicit member kinds',
+        code: 'type usePage = () => void; const { submit, state } = usePage()',
+        options: { memberKinds },
+      },
+      {
         description: 'does not infer own properties from a prototype setter',
         code: 'function usePage() { return { __proto__: { ["__proto__"]() {} }, state: 1 } }; const { __proto__, state } = usePage()',
       },
@@ -125,6 +131,14 @@ state } = usePage()
       },
     ],
     invalid: [
+      {
+        description:
+          'an inner interface does not hide an outer composable import',
+        code: 'import { usePage } from "./page"; function f() { interface usePage {} const { submit, state } = usePage() }',
+        options: { memberKinds, importSourcePattern: '^\\./page$' },
+        errors: ['unexpectedGroupOrder'],
+        output: null,
+      },
       ...[false, true].map(awaitFirst => {
         const direct =
           'const { submit: directSubmit, state: directState } = usePage()'

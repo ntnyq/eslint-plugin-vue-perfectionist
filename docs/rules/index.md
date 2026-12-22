@@ -49,6 +49,7 @@ also report problems that require manual changes. See
 | Rule                                                                          | Description                                                                    | Scope   | Automatic fix   |
 | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------- | --------------- |
 | [callback-style](./callback-style.md)                                         | Enforce callback styles for Vue APIs.                                          | Scripts | Supported cases |
+| [consistent-composable-bindings](./consistent-composable-bindings.md)         | Enforce binding forms and names for composable results.                        | Scripts | —               |
 | [max-lines-per-callback](./max-lines-per-callback.md)                         | Limit the length of inline callbacks for Vue APIs.                             | Scripts | —               |
 | [no-reactive-composable-return](./no-reactive-composable-return.md)           | Disallow returning Vue reactive proxies directly from composables.             | Scripts | —               |
 | [no-watcher-cleanup-after-await](./no-watcher-cleanup-after-await.md)         | Disallow calling onWatcherCleanup after await in inline Vue watcher callbacks. | Scripts | —               |

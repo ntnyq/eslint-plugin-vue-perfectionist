@@ -19,6 +19,7 @@ description: 配置解析器、文件范围、自动导入识别和公共 TypeSc
 <!-- standalone:start -->
 
 - [`callback-style`](/zh/rules/callback-style)
+- [`consistent-composable-bindings`](/zh/rules/consistent-composable-bindings)
 - [`max-lines-per-callback`](/zh/rules/max-lines-per-callback)
 - [`no-reactive-composable-return`](/zh/rules/no-reactive-composable-return)
 - [`no-watcher-cleanup-after-await`](/zh/rules/no-watcher-cleanup-after-await)

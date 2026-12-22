@@ -116,6 +116,7 @@ and automatic fix support, and individual rule pages for options and defaults.
 | Rule                                                                                                               | Description                                                                    | Autofix |
 | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------- |
 | [callback-style](https://vue-perfectionist.ntnyq.dev/rules/callback-style)                                         | Enforce callback styles for Vue APIs.                                          | ✅      |
+| [consistent-composable-bindings](https://vue-perfectionist.ntnyq.dev/rules/consistent-composable-bindings)         | Enforce binding forms and names for composable results.                        | —       |
 | [max-lines-per-callback](https://vue-perfectionist.ntnyq.dev/rules/max-lines-per-callback)                         | Limit the length of inline callbacks for Vue APIs.                             | —       |
 | [no-reactive-composable-return](https://vue-perfectionist.ntnyq.dev/rules/no-reactive-composable-return)           | Disallow returning Vue reactive proxies directly from composables.             | —       |
 | [no-watcher-cleanup-after-await](https://vue-perfectionist.ntnyq.dev/rules/no-watcher-cleanup-after-await)         | Disallow calling onWatcherCleanup after await in inline Vue watcher callbacks. | —       |

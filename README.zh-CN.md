@@ -108,6 +108,7 @@ pnpm exec eslint . --fix
 | 规则                                                                                                                  | 描述                                                        | 自动修复 |
 | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | -------- |
 | [callback-style](https://vue-perfectionist.ntnyq.dev/zh/rules/callback-style)                                         | 强制 Vue API 的回调函数使用指定风格。                       | ✅       |
+| [consistent-composable-bindings](https://vue-perfectionist.ntnyq.dev/zh/rules/consistent-composable-bindings)         | 约束组合式函数返回值的接收方式和变量命名。                  | —        |
 | [max-lines-per-callback](https://vue-perfectionist.ntnyq.dev/zh/rules/max-lines-per-callback)                         | 限制 Vue API 内联回调函数的行数。                           | —        |
 | [no-reactive-composable-return](https://vue-perfectionist.ntnyq.dev/zh/rules/no-reactive-composable-return)           | 禁止组合式函数直接返回 Vue 响应式代理。                     | —        |
 | [no-watcher-cleanup-after-await](https://vue-perfectionist.ntnyq.dev/zh/rules/no-watcher-cleanup-after-await)         | 禁止在 Vue 内联侦听回调的 await 之后调用 onWatcherCleanup。 | —        |

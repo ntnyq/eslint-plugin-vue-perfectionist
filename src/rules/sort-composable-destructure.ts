@@ -1,4 +1,3 @@
-import { unwrapExpression } from '../utils/ast/expressions.ts'
 import { createRule } from '../utils/create-rule.ts'
 import { createMemberClassifier } from '../utils/sort-composable/classify.ts'
 import {
@@ -6,8 +5,7 @@ import {
   SORT_COMPOSABLE_MESSAGES,
 } from '../utils/sort-composable/report.ts'
 import { SORT_COMPOSABLE_PROPERTIES } from '../utils/sort-composable/schema.ts'
-import { getCallIdentity } from '../utils/vue/call-identity.ts'
-import { getScriptVariableDefinitions } from '../utils/vue/script-scope.ts'
+import { getComposableCall } from '../utils/vue/composable-call.ts'
 import type {
   SortComposableDestructureMessageId,
   SortComposableDestructureOptions,
@@ -61,43 +59,13 @@ export const sortComposableDestructure = createRule<
           return
         }
 
-        const initializer = unwrapExpression(node.init)
-        const awaited = initializer.type === 'AwaitExpression'
-        const call = awaited
-          ? unwrapExpression(initializer.argument)
-          : initializer
+        const resolved = getComposableCall(node.init, context.sourceCode)
 
-        if (call.type !== 'CallExpression') {
+        if (!resolved) {
           return
         }
 
-        const callee = unwrapExpression(call.callee)
-        const identity = getCallIdentity(call, context.sourceCode)
-
-        if (!identity || (callee.type !== 'Identifier' && !identity.source)) {
-          return
-        }
-
-        if (callee.type === 'Identifier') {
-          const definitions = getScriptVariableDefinitions(
-            callee,
-            context.sourceCode,
-          )
-
-          if (
-            definitions.some(
-              definition => definition.type === 'ImportBinding',
-            ) &&
-            !identity.source
-          ) {
-            return
-          }
-        }
-
-        const name =
-          callee.type === 'Identifier' && identity.exportedName === 'default'
-            ? identity.localName
-            : identity.classificationName
+        const { call, awaited, identity, name } = resolved
 
         if (
           !pattern.test(name) ||

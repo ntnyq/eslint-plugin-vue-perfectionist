@@ -107,6 +107,10 @@ pnpm exec eslint .
 pnpm exec eslint . --fix
 ```
 
+Use [consistent-composable-bindings](/rules/consistent-composable-bindings)
+to specify which calls require a single variable or object destructuring,
+which keys are allowed, and how to name bindings. Configure `targets` to enable checks.
+
 For composable return objects and consumer destructuring, enable
 [sort-composable-return](/rules/sort-composable-return) and
 [sort-composable-destructure](/rules/sort-composable-destructure) independently.

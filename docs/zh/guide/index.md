@@ -97,6 +97,9 @@ pnpm exec eslint .
 pnpm exec eslint . --fix
 ```
 
+使用 [consistent-composable-bindings](/zh/rules/consistent-composable-bindings)
+的 `targets` 指定哪些组合式函数需要直接接收或对象解构，并约束可解构的属性和变量名。
+
 组合式函数的返回对象和消费端解构可以分别启用
 [sort-composable-return](/zh/rules/sort-composable-return) 与
 [sort-composable-destructure](/zh/rules/sort-composable-destructure)。

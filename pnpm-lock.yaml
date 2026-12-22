@@ -200,6 +200,9 @@ importers:
       natural-orderby:
         specifier: ^5.0.0
         version: 5.0.0
+      reserved-identifiers:
+        specifier: ^1.2.0
+        version: 1.2.0
       uncase:
         specifier: ^0.3.0
         version: 0.3.0

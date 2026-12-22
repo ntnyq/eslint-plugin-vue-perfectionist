@@ -79,6 +79,7 @@
     "@typescript-eslint/scope-manager": "^8.77.0",
     "@typescript-eslint/utils": "^8.77.0",
     "natural-orderby": "^5.0.0",
+    "reserved-identifiers": "^1.2.0",
     "uncase": "^0.3.0"
   },
   "devDependencies": {

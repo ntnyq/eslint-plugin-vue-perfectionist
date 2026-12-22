@@ -26,6 +26,7 @@ The following rules also work in standalone scripts:
 <!-- standalone:start -->
 
 - [`callback-style`](/rules/callback-style)
+- [`consistent-composable-bindings`](/rules/consistent-composable-bindings)
 - [`max-lines-per-callback`](/rules/max-lines-per-callback)
 - [`no-reactive-composable-return`](/rules/no-reactive-composable-return)
 - [`no-watcher-cleanup-after-await`](/rules/no-watcher-cleanup-after-await)

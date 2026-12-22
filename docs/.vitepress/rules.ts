@@ -77,6 +77,22 @@ export const RULE_DOCS: RuleDocumentation[] = [
     typeInformation: false,
   },
   {
+    name: 'consistent-composable-bindings',
+    group: 'callbacks-and-composables',
+    description: {
+      en: 'Enforce binding forms and names for composable results.',
+      zh: '约束组合式函数返回值的接收方式和变量命名。',
+    },
+    scope: 'Scripts',
+    fix: '—',
+    defaults: {
+      en: 'No checks until targets are configured.',
+      zh: '默认 targets 为空，配置目标后才执行检查。',
+    },
+    requiresOptions: true,
+    typeInformation: false,
+  },
+  {
     name: 'max-lines-per-callback',
     group: 'callbacks-and-composables',
     description: {
