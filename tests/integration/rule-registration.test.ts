@@ -26,6 +26,12 @@ it.each([
     messageIds: ['expectedFunctionDeclaration', 'expectedFunctionDeclaration'],
   },
   {
+    name: 'prefer-await-next-tick',
+    source: '<script setup>nextTick(update)</script>',
+    options: [],
+    messageIds: ['unexpectedCallback'],
+  },
+  {
     name: 'prefer-composable-options',
     source: '<script setup>function useComments(id, thread = "") {}</script>',
     options: [{ maxPositionalParams: 2 }],

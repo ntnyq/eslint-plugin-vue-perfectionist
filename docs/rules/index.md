@@ -52,6 +52,7 @@ also report problems that require manual changes. See
 | [max-lines-per-callback](./max-lines-per-callback.md)                         | Limit the length of inline callbacks for Vue APIs.                             | Scripts | —               |
 | [no-reactive-composable-return](./no-reactive-composable-return.md)           | Disallow returning Vue reactive proxies directly from composables.             | Scripts | —               |
 | [no-watcher-cleanup-after-await](./no-watcher-cleanup-after-await.md)         | Disallow calling onWatcherCleanup after await in inline Vue watcher callbacks. | Scripts | —               |
+| [prefer-await-next-tick](./prefer-await-next-tick.md)                         | Prefer await nextTick() for Vue DOM updates.                                   | Scripts | —               |
 | [prefer-composable-options](./prefer-composable-options.md)                   | Prefer a final options object for composable parameters.                       | Scripts | —               |
 | [prefer-function-declaration](./prefer-function-declaration.md)               | Require function declarations in SFCs and composables.                         | Scripts | —               |
 | [prefer-on-scope-dispose](./prefer-on-scope-dispose.md)                       | Prefer scope-based cleanup in named Vue composables.                           | Scripts | —               |

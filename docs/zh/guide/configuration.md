@@ -22,6 +22,7 @@ description: 配置解析器、文件范围、自动导入识别和公共 TypeSc
 - [`max-lines-per-callback`](/zh/rules/max-lines-per-callback)
 - [`no-reactive-composable-return`](/zh/rules/no-reactive-composable-return)
 - [`no-watcher-cleanup-after-await`](/zh/rules/no-watcher-cleanup-after-await)
+- [`prefer-await-next-tick`](/zh/rules/prefer-await-next-tick)
 - [`prefer-composable-options`](/zh/rules/prefer-composable-options)
 - [`prefer-function-declaration`](/zh/rules/prefer-function-declaration)
 - [`prefer-on-scope-dispose`](/zh/rules/prefer-on-scope-dispose)
@@ -91,7 +92,7 @@ export default defineConfig([
 ])
 ```
 
-`autoImport` 为布尔值，默认为 `false`。启用后，`sort-script-setup`、`callback-style`、`max-lines-per-callback`、`consistent-template-ref-name`、`prefer-ref-pattern`、`prefer-use-template-ref-inference`、`prefer-watch-effect-alias`、`require-injection-key`、`prefer-on-scope-dispose`、`no-reactive-composable-return` 和 `no-watcher-cleanup-after-await` 会识别它们已支持的、未绑定且名称相同的 Vue API。两条回调规则还会识别 `customCallbacks` 配置的名称。`prefer-function-result-pattern` 会识别所有已配置目标名称，默认包括 `ref`、`shallowRef` 和 `computed`；其内置 VueUse `useToggle` 目标还需要 `vueuse: true`。这也包括 ESLint `languageOptions.globals` 声明的未绑定名称，但仅声明全局变量不会启用 API 识别。局部声明、参数、其他模块的导入及仅类型导入仍优先，不会被视为自动导入。
+`autoImport` 为布尔值，默认为 `false`。启用后，`sort-script-setup`、`callback-style`、`max-lines-per-callback`、`consistent-template-ref-name`、`prefer-ref-pattern`、`prefer-use-template-ref-inference`、`prefer-await-next-tick`、`prefer-watch-effect-alias`、`require-injection-key`、`prefer-on-scope-dispose`、`no-reactive-composable-return` 和 `no-watcher-cleanup-after-await` 会识别它们已支持的、未绑定且名称相同的 Vue API。两条回调规则还会识别 `customCallbacks` 配置的名称。`prefer-function-result-pattern` 会识别所有已配置目标名称，默认包括 `ref`、`shallowRef` 和 `computed`；其内置 VueUse `useToggle` 目标还需要 `vueuse: true`。这也包括 ESLint `languageOptions.globals` 声明的未绑定名称，但仅声明全局变量不会启用 API 识别。局部声明、参数、其他模块的导入及仅类型导入仍优先，不会被视为自动导入。
 
 `require-composable-return-bindings` 会识别其 `allowWrappers` 选项中 `vue` 来源下配置的未绑定名称。
 

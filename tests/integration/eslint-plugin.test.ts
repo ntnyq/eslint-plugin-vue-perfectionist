@@ -28,6 +28,7 @@ describe('plugin contract', () => {
       'no-template-type-assertion',
       'no-watcher-cleanup-after-await',
       'padding-line-between-tags',
+      'prefer-await-next-tick',
       'prefer-composable-options',
       'prefer-define-model',
       'prefer-explicit-component',

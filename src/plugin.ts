@@ -16,6 +16,7 @@ import { noRestrictedHtmlElements } from './rules/no-restricted-html-elements.ts
 import { noTemplateTypeAssertion } from './rules/no-template-type-assertion.ts'
 import { noWatcherCleanupAfterAwait } from './rules/no-watcher-cleanup-after-await.ts'
 import { paddingLineBetweenTags } from './rules/padding-line-between-tags.ts'
+import { preferAwaitNextTick } from './rules/prefer-await-next-tick.ts'
 import { preferComposableOptions } from './rules/prefer-composable-options.ts'
 import { preferDefineModel } from './rules/prefer-define-model.ts'
 import { preferExplicitComponent } from './rules/prefer-explicit-component.ts'
@@ -62,6 +63,7 @@ export const rules = {
   'no-template-type-assertion': noTemplateTypeAssertion,
   'no-watcher-cleanup-after-await': noWatcherCleanupAfterAwait,
   'padding-line-between-tags': paddingLineBetweenTags,
+  'prefer-await-next-tick': preferAwaitNextTick,
   'prefer-composable-options': preferComposableOptions,
   'prefer-define-model': preferDefineModel,
   'prefer-explicit-component': preferExplicitComponent,

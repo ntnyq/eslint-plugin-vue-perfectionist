@@ -87,6 +87,7 @@ export default defineConfig([
       'vue-perfectionist/no-complex-template-expression': 'error',
       'vue-perfectionist/no-template-type-assertion': 'error',
       'vue-perfectionist/no-watcher-cleanup-after-await': 'error',
+      'vue-perfectionist/prefer-await-next-tick': 'error',
       'vue-perfectionist/require-props-prefix': 'error',
     },
   },

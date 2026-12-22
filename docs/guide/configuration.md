@@ -29,6 +29,7 @@ The following rules also work in standalone scripts:
 - [`max-lines-per-callback`](/rules/max-lines-per-callback)
 - [`no-reactive-composable-return`](/rules/no-reactive-composable-return)
 - [`no-watcher-cleanup-after-await`](/rules/no-watcher-cleanup-after-await)
+- [`prefer-await-next-tick`](/rules/prefer-await-next-tick)
 - [`prefer-composable-options`](/rules/prefer-composable-options)
 - [`prefer-function-declaration`](/rules/prefer-function-declaration)
 - [`prefer-on-scope-dispose`](/rules/prefer-on-scope-dispose)
@@ -114,7 +115,7 @@ export default defineConfig([
 unbound, same-name Vue APIs already supported by `sort-script-setup`,
 `callback-style`, `max-lines-per-callback`, `consistent-template-ref-name`,
 `prefer-ref-pattern`, `prefer-use-template-ref-inference`,
-`prefer-watch-effect-alias`, `require-injection-key`, `prefer-on-scope-dispose`,
+`prefer-await-next-tick`, `prefer-watch-effect-alias`, `require-injection-key`, `prefer-on-scope-dispose`,
 `no-reactive-composable-return`, and `no-watcher-cleanup-after-await`.
 `callback-style` and `max-lines-per-callback` also recognize configured `customCallbacks` names.
 `prefer-function-result-pattern` recognizes all configured target names under this

@@ -56,6 +56,7 @@ export const EXAMPLE_RULES: Record<string, Linter.RuleEntry> = {
   'vue-perfectionist/no-template-type-assertion': 'error',
   'vue-perfectionist/no-watcher-cleanup-after-await': 'error',
   'vue-perfectionist/padding-line-between-tags': 'error',
+  'vue-perfectionist/prefer-await-next-tick': 'error',
   'vue-perfectionist/prefer-composable-options': 'error',
   'vue-perfectionist/prefer-define-model': 'error',
   'vue-perfectionist/prefer-explicit-component': 'error',

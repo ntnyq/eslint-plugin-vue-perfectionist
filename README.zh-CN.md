@@ -111,6 +111,7 @@ pnpm exec eslint . --fix
 | [max-lines-per-callback](https://vue-perfectionist.ntnyq.dev/zh/rules/max-lines-per-callback)                         | 限制 Vue API 内联回调函数的行数。                           | —        |
 | [no-reactive-composable-return](https://vue-perfectionist.ntnyq.dev/zh/rules/no-reactive-composable-return)           | 禁止组合式函数直接返回 Vue 响应式代理。                     | —        |
 | [no-watcher-cleanup-after-await](https://vue-perfectionist.ntnyq.dev/zh/rules/no-watcher-cleanup-after-await)         | 禁止在 Vue 内联侦听回调的 await 之后调用 onWatcherCleanup。 | —        |
+| [prefer-await-next-tick](https://vue-perfectionist.ntnyq.dev/zh/rules/prefer-await-next-tick)                         | 优先使用 await nextTick() 等待 Vue 更新 DOM。               | —        |
 | [prefer-composable-options](https://vue-perfectionist.ntnyq.dev/zh/rules/prefer-composable-options)                   | 优先使用末尾的选项对象传递组合式函数参数。                  | —        |
 | [prefer-function-declaration](https://vue-perfectionist.ntnyq.dev/zh/rules/prefer-function-declaration)               | 要求在单文件组件和组合式函数中使用函数声明。                | —        |
 | [prefer-on-scope-dispose](https://vue-perfectionist.ntnyq.dev/zh/rules/prefer-on-scope-dispose)                       | 优先在具名 Vue 组合式函数中使用基于作用域的清理方式。       | —        |

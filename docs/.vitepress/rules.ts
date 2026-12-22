@@ -125,6 +125,22 @@ export const RULE_DOCS: RuleDocumentation[] = [
     typeInformation: false,
   },
   {
+    name: 'prefer-await-next-tick',
+    group: 'callbacks-and-composables',
+    description: {
+      en: 'Prefer await nextTick() for Vue DOM updates.',
+      zh: '优先使用 await nextTick() 等待 Vue 更新 DOM。',
+    },
+    scope: 'Scripts',
+    fix: '—',
+    defaults: {
+      en: 'Report arguments, .then() calls, and standalone nextTick() statements.',
+      zh: '报告传参调用、直接链式调用 .then() 和独立的 nextTick() 语句。',
+    },
+    requiresOptions: false,
+    typeInformation: false,
+  },
+  {
     name: 'prefer-composable-options',
     group: 'callbacks-and-composables',
     description: {

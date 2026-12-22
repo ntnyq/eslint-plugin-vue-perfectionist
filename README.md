@@ -119,6 +119,7 @@ and automatic fix support, and individual rule pages for options and defaults.
 | [max-lines-per-callback](https://vue-perfectionist.ntnyq.dev/rules/max-lines-per-callback)                         | Limit the length of inline callbacks for Vue APIs.                             | —       |
 | [no-reactive-composable-return](https://vue-perfectionist.ntnyq.dev/rules/no-reactive-composable-return)           | Disallow returning Vue reactive proxies directly from composables.             | —       |
 | [no-watcher-cleanup-after-await](https://vue-perfectionist.ntnyq.dev/rules/no-watcher-cleanup-after-await)         | Disallow calling onWatcherCleanup after await in inline Vue watcher callbacks. | —       |
+| [prefer-await-next-tick](https://vue-perfectionist.ntnyq.dev/rules/prefer-await-next-tick)                         | Prefer await nextTick() for Vue DOM updates.                                   | —       |
 | [prefer-composable-options](https://vue-perfectionist.ntnyq.dev/rules/prefer-composable-options)                   | Prefer a final options object for composable parameters.                       | —       |
 | [prefer-function-declaration](https://vue-perfectionist.ntnyq.dev/rules/prefer-function-declaration)               | Require function declarations in SFCs and composables.                         | —       |
 | [prefer-on-scope-dispose](https://vue-perfectionist.ntnyq.dev/rules/prefer-on-scope-dispose)                       | Prefer scope-based cleanup in named Vue composables.                           | —       |
