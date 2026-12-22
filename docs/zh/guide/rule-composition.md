@@ -142,5 +142,6 @@ export default defineConfig([
 | [`sort-composable-destructure`](/zh/rules/sort-composable-destructure#automatic-fixes-and-formatting)                           | 仅调整组间及组内空白；成员顺序问题需手动修改。                               |
 | [`sort-composable-return`](/zh/rules/sort-composable-return#automatic-fixes-and-formatting)                                     | 仅调整组间及组内空白；成员顺序问题需手动修改。                               |
 | [`sort-script-setup`](/zh/rules/sort-script-setup#partitions-and-automatic-fixes)                                               | 在安全的连续片段内重排符合条件的声明，并调整支持的间距。                     |
+| [`template-binding-object-newline`](/zh/rules/template-binding-object-newline#automatic-fixes-and-formatting)                   | 仅在可安全调整空白时，为绑定中的对象和外层数组添加换行。                     |
 
 可自动修复的规则仍可能报告无法修复的情况。例如，`sort-script-setup` 会报告无法确定安全性的运行时移动，但不调整其顺序；`fix: 'none'` 会禁用包括间距在内的全部修复。模型名称大小写修复会改变公共组件约定，因此需要单独启用。其他命名、类型风格、组件约定、回调行数和函数声明问题均需手动修改。

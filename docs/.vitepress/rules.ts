@@ -653,6 +653,22 @@ export const RULE_DOCS: RuleDocumentation[] = [
     typeInformation: false,
   },
   {
+    name: 'template-binding-object-newline',
+    group: 'template-conventions',
+    description: {
+      en: 'Require line breaks in object literals within Vue template bindings.',
+      zh: '要求 Vue 模板绑定中的对象字面量使用多行格式。',
+    },
+    scope: 'Template',
+    fix: 'Whitespace only',
+    defaults: {
+      en: 'Expand nonempty objects and their enclosing arrays in all bindings with static arguments.',
+      zh: '展开所有带静态参数的绑定中的非空对象及其外层数组。',
+    },
+    requiresOptions: false,
+    typeInformation: false,
+  },
+  {
     name: 'sort-composable-body',
     group: 'statement-ordering',
     description: {

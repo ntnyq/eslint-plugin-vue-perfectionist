@@ -85,6 +85,7 @@ export type {
   SortComposableOptions,
   SortComposableReturnOptions,
   SortScriptSetupOptions,
+  TemplateBindingObjectNewlineOptions,
   TemplateElementLayout,
   TemplateElementLayoutGroup,
   VuePerfectionistPlugin,

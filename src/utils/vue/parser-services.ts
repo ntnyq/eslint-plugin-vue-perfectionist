@@ -55,3 +55,18 @@ export function hasTemplateVisitor(services: unknown): services is {
     isCallable(services.defineTemplateBodyVisitor)
   )
 }
+
+type VueParserServices = NonNullable<
+  ReturnType<typeof import('vue-eslint-parser').parseForESLint>['services']
+>
+
+export function hasTemplateTokenStore(
+  services: unknown,
+): services is Pick<VueParserServices, 'getTemplateBodyTokenStore'> {
+  return (
+    services !== null &&
+    typeof services === 'object' &&
+    'getTemplateBodyTokenStore' in services &&
+    isCallable(services.getTemplateBodyTokenStore)
+  )
+}

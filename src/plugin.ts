@@ -40,6 +40,7 @@ import { sortComposableBody } from './rules/sort-composable-body.ts'
 import { sortComposableDestructure } from './rules/sort-composable-destructure.ts'
 import { sortComposableReturn } from './rules/sort-composable-return.ts'
 import { sortScriptSetup } from './rules/sort-script-setup.ts'
+import { templateBindingObjectNewline } from './rules/template-binding-object-newline.ts'
 import type { ESLint } from 'eslint'
 import type { VuePerfectionistPlugin } from './types/index.ts'
 
@@ -89,6 +90,7 @@ export const rules = {
   'sort-composable-destructure': sortComposableDestructure,
   'sort-composable-return': sortComposableReturn,
   'sort-script-setup': sortScriptSetup,
+  'template-binding-object-newline': templateBindingObjectNewline,
 }
 
 export const plugin: VuePerfectionistPlugin = {

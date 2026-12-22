@@ -94,6 +94,7 @@ description: 按用途、文件范围及自动修复支持情况浏览所有 Vue
 | [prefer-simple-event-handler](./prefer-simple-event-handler.md)                           | 要求具名模板事件处理器使用简单表达式。                  | 模板 | —            |
 | [prefer-template-literal-in-interpolation](./prefer-template-literal-in-interpolation.md) | 优先使用单个模板字面量表示混合的文本与插值。            | 模板 | 支持部分情况 |
 | [require-props-prefix](./require-props-prefix.md)                                         | 要求在 Vue 模板中显式使用 props 对象前缀。              | 模板 | 需显式启用   |
+| [template-binding-object-newline](./template-binding-object-newline.md)                   | 要求 Vue 模板绑定中的对象字面量使用多行格式。           | 模板 | 仅空白       |
 
 ### 语句排序 {#statement-ordering}
 

@@ -129,6 +129,10 @@ For direct statements inside named composables, enable
 [sort-composable-body](/rules/sort-composable-body). It shares setup sorting
 preferences and applies conservative movement fixes independently of member sorting.
 
+Use [template-binding-object-newline](/rules/template-binding-object-newline)
+to expand nonempty objects and enclosing arrays in template bindings.
+Set `attributes` to limit checks to specific names.
+
 Use [consistent-template-element-layout](/rules/consistent-template-element-layout)
 for complete inline or expanded block layouts and separated block siblings.
 It defaults to formatter-compatible reporting; safe closing-tag fixes and

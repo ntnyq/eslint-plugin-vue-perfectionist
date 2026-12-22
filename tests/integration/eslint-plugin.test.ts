@@ -52,6 +52,7 @@ describe('plugin contract', () => {
       'sort-composable-destructure',
       'sort-composable-return',
       'sort-script-setup',
+      'template-binding-object-newline',
     ])
   })
 

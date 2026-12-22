@@ -63,6 +63,14 @@ const EXAMPLE_PROFILES: Record<string, ExampleProfile> = {
       customMacros: { definePage: 'Page', definePageMeta: 'PageMeta' },
     },
   },
+  'class-style-bindings': {
+    rule: 'template-binding-object-newline',
+    options: {
+      attributes: ['class', 'style'],
+      minProperties: 2,
+      multilineArray: false,
+    },
+  },
   'element-layout-strict': {
     rule: 'consistent-template-element-layout',
     options: { mode: 'strict' },

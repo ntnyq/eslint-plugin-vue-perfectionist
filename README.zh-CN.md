@@ -164,6 +164,7 @@ pnpm exec eslint . --fix
 | [prefer-simple-event-handler](https://vue-perfectionist.ntnyq.dev/zh/rules/prefer-simple-event-handler)                           | 要求具名模板事件处理器使用简单表达式。                  | —        |
 | [prefer-template-literal-in-interpolation](https://vue-perfectionist.ntnyq.dev/zh/rules/prefer-template-literal-in-interpolation) | 优先使用单个模板字面量表示混合的文本与插值。            | ✅       |
 | [require-props-prefix](https://vue-perfectionist.ntnyq.dev/zh/rules/require-props-prefix)                                         | 要求在 Vue 模板中显式使用 props 对象前缀。              | 🟡       |
+| [template-binding-object-newline](https://vue-perfectionist.ntnyq.dev/zh/rules/template-binding-object-newline)                   | 要求 Vue 模板绑定中的对象字面量使用多行格式。           | 🟡       |
 
 ### 语句排序
 

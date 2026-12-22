@@ -205,6 +205,7 @@ their documented boundaries:
 | [`sort-composable-destructure`](/rules/sort-composable-destructure#automatic-fixes-and-formatting)                           | Adjust group and within-group whitespace only; member reordering requires manual changes.                         |
 | [`sort-composable-return`](/rules/sort-composable-return#automatic-fixes-and-formatting)                                     | Adjust group and within-group whitespace only; member reordering requires manual changes.                         |
 | [`sort-script-setup`](/rules/sort-script-setup#partitions-and-automatic-fixes)                                               | Reorder eligible declarations within safe contiguous fragments and adjust supported spacing.                      |
+| [`template-binding-object-newline`](/rules/template-binding-object-newline#automatic-fixes-and-formatting)                   | Insert line breaks in binding objects and enclosing arrays where only whitespace changes.                         |
 
 A fixable rule can still report cases without a fix. In particular,
 `sort-script-setup` reports uncertain runtime movement without reordering it;
