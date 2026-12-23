@@ -29,10 +29,23 @@ export interface SortComposableBodyMatchCondition extends Omit<
  * A named statement group with ANDed filters or ORed conditions.
  */
 export type SortComposableBodyCustomGroup = GroupOverrides & {
+  /**
+   * Name used to reference this custom group in `groups`.
+   */
   groupName: string
 } & (
-    | (SortComposableBodyMatchCondition & { anyOf?: never })
-    | { anyOf: SortComposableBodyMatchCondition[] }
+    | (SortComposableBodyMatchCondition & {
+        /**
+         * Direct filters exclude the list of alternative conditions.
+         */
+        anyOf?: never
+      })
+    | {
+        /**
+         * At least one of these conditions must match.
+         */
+        anyOf: SortComposableBodyMatchCondition[]
+      }
   )
 
 /**
@@ -69,5 +82,12 @@ export interface SortComposableBodyOptions extends CommonSortOptions {
   vueImportSources?: string[]
 }
 
+/**
+ * ESLint options tuple for sorting statements in composable bodies.
+ */
 export type SortComposableBodyRuleOptions = [SortComposableBodyOptions]
+
+/**
+ * Diagnostic message IDs for `sort-composable-body`.
+ */
 export type SortComposableBodyMessageId = SortScriptSetupMessageId

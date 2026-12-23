@@ -39,6 +39,9 @@ export interface ComponentPropValueConstraint {
   pattern?: string
 }
 
+/**
+ * Value constraints for props supplied to the listed components.
+ */
 export interface ComponentPropValuesTarget {
   /**
    * Explicit component names; PascalCase and kebab-case are equivalent.
@@ -50,17 +53,24 @@ export interface ComponentPropValuesTarget {
   props: Record<string, ComponentPropValueConstraint>
 }
 
+/**
+ * Prop value checks and handling of statically unknown values.
+ */
 export interface ComponentPropValuesOptions {
   /**
    * Component contracts. Defaults to []; an empty list disables checks.
    */
   targets?: ComponentPropValuesTarget[]
   /**
-   * Handle values that cannot be established statically. Defaults to 'ignore'.
+   * Handle values that cannot be established statically.
+   * @default 'ignore'
    */
   unknownValues?: 'ignore' | 'report'
 }
 
+/**
+ * Diagnostic message IDs for `component-prop-values`.
+ */
 export type ComponentPropValuesMessageId =
   | 'invalidPropValue'
   | 'possiblyInvalidPropValue'

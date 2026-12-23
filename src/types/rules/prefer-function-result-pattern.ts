@@ -1,3 +1,6 @@
+/**
+ * Naming pattern for a direct result or one array binding of a call.
+ */
 export interface PreferFunctionResultPatternTarget {
   /**
    * Original export names, or "default" for a default import. Must not be empty.
@@ -20,7 +23,8 @@ export interface PreferFunctionResultPatternTarget {
    * Vue computed also recognizes inline getters with an explicit boolean return
    * type or a syntactically boolean result.
    * VueUse useToggle instead requires no arguments or one boolean literal and no
-   * type arguments. Defaults to false.
+   * type arguments.
+   * @default false
    */
   booleanOnly?: boolean
   /**
@@ -29,6 +33,9 @@ export interface PreferFunctionResultPatternTarget {
   returnIndex?: number
 }
 
+/**
+ * Naming requirements for bindings initialized by function calls.
+ */
 export interface PreferFunctionResultPatternOptions {
   /**
    * Replaces all built-in targets, independently of the vueuse setting.
@@ -49,6 +56,9 @@ export interface PreferFunctionResultPatternOptions {
   vueuse?: boolean
 }
 
+/**
+ * Diagnostic message IDs for `prefer-function-result-pattern`.
+ */
 export type PreferFunctionResultPatternMessageId =
   | 'unexpectedFunctionResultPattern'
   | 'unexpectedToggleSetter'

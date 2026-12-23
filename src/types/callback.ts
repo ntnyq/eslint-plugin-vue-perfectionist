@@ -3,6 +3,9 @@
  */
 export type CallbackGroup = 'cleanup' | 'lifecycle' | 'scheduler' | 'watch'
 
+/**
+ * Callback arguments of a specific module export.
+ */
 export interface CustomCallback {
   /**
    * Zero-based callback argument positions.
@@ -22,6 +25,9 @@ export interface CustomCallback {
   autoImport?: boolean
 }
 
+/**
+ * Shared API selection for callback style and length checks.
+ */
 export interface CallbackTargetOptions {
   /**
    * Additional callback targets, independent of built-in groups.
@@ -32,7 +38,8 @@ export interface CallbackTargetOptions {
    */
   exclude?: string[]
   /**
-   * Enabled built-in groups. Defaults to lifecycle and watch.
+   * Enabled built-in groups.
+   * @default ['lifecycle', 'watch']
    */
   groups?: CallbackGroup[]
   /**
@@ -41,7 +48,8 @@ export interface CallbackTargetOptions {
    */
   vueGlobals?: string[]
   /**
-   * Modules exposing Vue's named APIs. Defaults to ["vue"].
+   * Modules exposing Vue's named APIs.
+   * @default ['vue']
    */
   vueImportSources?: string[]
   /**

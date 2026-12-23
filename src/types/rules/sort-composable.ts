@@ -17,6 +17,9 @@ export type ComposableSortType =
  */
 export type ComposableNewlines = 'ignore' | number
 
+/**
+ * Comparison and spacing settings shared by the rule and its groups.
+ */
 export interface ComposableGroupOverrides {
   /**
    * Override the rule-wide blank-line count inside this group.
@@ -38,9 +41,22 @@ export interface ComposableGroupOverrides {
 export type ComposableGroupEntry =
   | string
   | string[]
-  | (ComposableGroupOverrides & { group: string | string[] })
-  | { newlinesBetween: ComposableNewlines }
+  | (ComposableGroupOverrides & {
+      /**
+       * Group names sharing this priority and its overrides.
+       */
+      group: string | string[]
+    })
+  | {
+      /**
+       * Blank lines between the groups on either side of this entry.
+       */
+      newlinesBetween: ComposableNewlines
+    }
 
+/**
+ * Named subset of a confirmed composable member category.
+ */
 export interface ComposableCustomGroup {
   /**
    * Unique group name referenced by groups.
@@ -56,6 +72,9 @@ export interface ComposableCustomGroup {
   elementNamePattern?: string
 }
 
+/**
+ * Fallback classification for members of matching composables.
+ */
 export interface ComposableMemberKindOverride {
   /**
    * Regular expression source matching the public property name.
@@ -78,15 +97,18 @@ export interface ComposableMemberKindOverride {
  */
 export interface SortComposableOptions extends ComposableGroupOverrides {
   /**
-   * First matching entry subdivides a known category. Defaults to an empty list.
+   * First matching entry subdivides a known category.
+   * @default []
    */
   customGroups?: ComposableCustomGroup[]
   /**
-   * Safe whitespace fixes or diagnostics only. Defaults to 'safe'.
+   * Safe whitespace fixes or diagnostics only.
+   * @default 'safe'
    */
   fix?: 'none' | 'safe'
   /**
-   * Function-name regular expression source. Defaults to '^use[A-Z]'.
+   * Function-name regular expression source.
+   * @default '^use[A-Z]'
    */
   functionPattern?: string
   /**
@@ -95,27 +117,35 @@ export interface SortComposableOptions extends ComposableGroupOverrides {
    */
   groups?: ComposableGroupEntry[]
   /**
-   * Exact normalized names to exclude. Defaults to an empty list.
+   * Exact normalized names to exclude.
+   * @default []
    */
   ignoreNames?: string[]
   /**
-   * First matching entry supplements unknown kinds. Defaults to an empty list.
+   * First matching entry supplements unknown kinds.
+   * @default []
    */
   memberKinds?: ComposableMemberKindOverride[]
   /**
-   * Nonnegative blank-line count between groups. Defaults to 1.
+   * Nonnegative blank-line count between groups.
+   * @default 1
    */
   newlinesBetween?: ComposableNewlines
   /**
-   * Require and use complete TypeScript parser services. Defaults to false.
+   * Require and use complete TypeScript parser services.
+   * @default false
    */
   typeInformation?: boolean
   /**
-   * Whether to report unclassified members. Defaults to 'ignore'.
+   * Whether to report unclassified members.
+   * @default 'ignore'
    */
   unknownMembers?: 'ignore' | 'report'
 }
 
+/**
+ * Diagnostic message IDs shared by composable member sorting rules.
+ */
 export type SortComposableMessageId =
   | 'unexpectedGroupOrder'
   | 'unexpectedNewlinesBetween'

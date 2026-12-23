@@ -1,3 +1,6 @@
+/**
+ * Line breaks for object literals and arrays in template bindings.
+ */
 export interface TemplateBindingObjectNewlineOptions {
   /**
    * Exact, case-sensitive binding names. An empty list disables checks.
@@ -16,6 +19,9 @@ export interface TemplateBindingObjectNewlineOptions {
   multilineArray?: boolean
 }
 
+/**
+ * Diagnostic message IDs for `template-binding-object-newline`.
+ */
 export type TemplateBindingObjectNewlineMessageId =
   | 'expectedMultilineArray'
   | 'expectedMultilineObject'

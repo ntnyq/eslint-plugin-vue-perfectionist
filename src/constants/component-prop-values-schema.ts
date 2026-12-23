@@ -1,5 +1,9 @@
 import type { JSONSchema } from '@typescript-eslint/utils'
 
+/**
+ * Schema for one or more constraints on a single prop value.
+ * Shared by `component-prop-values` and `require-vue-generic`.
+ */
 export const PROP_VALUE_CONSTRAINT_SCHEMA: JSONSchema.JSONSchema4 = {
   additionalProperties: false,
   minProperties: 1,

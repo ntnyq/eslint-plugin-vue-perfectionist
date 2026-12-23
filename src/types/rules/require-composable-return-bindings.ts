@@ -3,15 +3,18 @@
  */
 export interface RequireComposableReturnBindingsOptions {
   /**
-   * Allow public keys to differ from binding names. Defaults to true.
+   * Allow public keys to differ from binding names.
+   * @default true
    */
   allowAliases?: boolean
   /**
-   * Allow bindings from the current function's parameters. Defaults to false.
+   * Allow bindings from the current function's parameters.
+   * @default false
    */
   allowParameters?: boolean
   /**
-   * Regular expression matching function binding names. Defaults to ^use[A-Z].
+   * Regular expression matching function binding names.
+   * @default '^use[A-Z]'
    */
   functionPattern?: string
   /**
@@ -34,6 +37,9 @@ export interface RequireComposableReturnBindingsOptions {
   }[]
 }
 
+/**
+ * Diagnostic message IDs for `require-composable-return-bindings`.
+ */
 export type RequireComposableReturnBindingsMessageId =
   | 'dynamicKey'
   | 'expectedBinding'

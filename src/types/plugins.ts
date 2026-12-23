@@ -22,8 +22,17 @@ export interface VuePerfectionistSettings {
  * Public plugin contract keeps ESLint's host types portable in declarations.
  */
 export interface VuePerfectionistPlugin extends Omit<ESLint.Plugin, 'configs'> {
+  /**
+   * Package identity exposed to ESLint.
+   */
   meta: {
+    /**
+     * Published package name.
+     */
     name: string
+    /**
+     * Installed plugin version.
+     */
     version: string
   }
 }

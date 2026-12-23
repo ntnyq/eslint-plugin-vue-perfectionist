@@ -1,3 +1,7 @@
+/**
+ * Both macro type rules skip these calls based on the callee, arguments,
+ * local bindings, or position in the setup script.
+ */
 export const skippedMacroTypes = [
   'defineProps()',
   'defineProps({ title: String })',
@@ -35,6 +39,10 @@ export const skippedMacroTypes = [
   'const defineProps = fn; withDefaults(defineProps<{}>(), {})',
 ]
 
+/**
+ * Both rules check these top-level `defineProps` calls, including those
+ * wrapped in TypeScript expressions or passed to `withDefaults`.
+ */
 export const checkedMacroTypes = [
   'defineProps<{}>()',
   'const props = defineProps<{}>()',
@@ -49,6 +57,10 @@ export const checkedMacroTypes = [
   'const props = (withDefaults(defineProps<{}>(), {}))!',
 ]
 
+/**
+ * Both rules skip these calls even when `definePage` is configured as a
+ * custom macro. Only `defineProps` is recognized inside `withDefaults`.
+ */
 export const skippedCustomMacroTypes = [
   'definePage<{}, {}>()',
   'definePage<{}>({})',

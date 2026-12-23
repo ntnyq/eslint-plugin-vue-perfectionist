@@ -1,3 +1,6 @@
+/**
+ * Slots that callers must provide for the listed components.
+ */
 export interface RequireComponentSlotsTarget {
   /**
    * Explicit component names; PascalCase and kebab-case are equivalent.
@@ -10,6 +13,9 @@ export interface RequireComponentSlotsTarget {
   slots: string[]
 }
 
+/**
+ * Required slots and handling of uncertain slot presence.
+ */
 export interface RequireComponentSlotsOptions {
   /**
    * Component contracts. Defaults to []; an empty list disables checks.
@@ -22,6 +28,9 @@ export interface RequireComponentSlotsOptions {
   unknownSlots?: 'ignore' | 'report'
 }
 
+/**
+ * Diagnostic message IDs for `require-component-slots`.
+ */
 export type RequireComponentSlotsMessageId =
   | 'missingSlot'
   | 'unverifiableRequiredSlot'

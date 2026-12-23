@@ -1,3 +1,6 @@
+/**
+ * Composable signatures that require a trailing options object.
+ */
 export interface PreferComposableOptionsOptions {
   /**
    * JavaScript regular expression source matched against declaration bindings.
@@ -16,6 +19,9 @@ export interface PreferComposableOptionsOptions {
   maxPositionalParams?: number
 }
 
+/**
+ * Diagnostic message IDs for `prefer-composable-options`.
+ */
 export type PreferComposableOptionsMessageId =
   | 'exceededMaxPositionalParams'
   | 'expectedOptionsObject'

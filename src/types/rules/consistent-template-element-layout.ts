@@ -17,6 +17,9 @@ export interface TemplateElementLayoutGroup {
   tags: string[]
 }
 
+/**
+ * Layout and whitespace fixes for template elements.
+ */
 export interface ConsistentTemplateElementLayoutOptions {
   /**
    * Only report by default. Safe enables closing-tag whitespace fixes only.
@@ -34,6 +37,9 @@ export interface ConsistentTemplateElementLayoutOptions {
   mode?: 'compatible' | 'strict'
 }
 
+/**
+ * Diagnostic message IDs for `consistent-template-element-layout`.
+ */
 export type ConsistentTemplateElementLayoutMessageId =
   | 'expectedContentLayout'
   | 'expectedSiblingNewline'

@@ -1,3 +1,6 @@
+/**
+ * Vue API sources used to identify `watchEffect` calls.
+ */
 export interface PreferWatchEffectAliasOptions {
   /**
    * Unbound API names supplied by auto-import tooling. Replaces the shared
@@ -12,4 +15,7 @@ export interface PreferWatchEffectAliasOptions {
   vueImportSources?: string[]
 }
 
+/**
+ * Diagnostic message IDs for `prefer-watch-effect-alias`.
+ */
 export type PreferWatchEffectAliasMessageId = 'preferredAlias'

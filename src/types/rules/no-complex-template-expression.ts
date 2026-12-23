@@ -1,3 +1,6 @@
+/**
+ * Directive names without the `v-` prefix eligible for complexity checks.
+ */
 export type NoComplexTemplateExpressionDirective =
   | 'bind'
   | 'else-if'
@@ -8,9 +11,13 @@ export type NoComplexTemplateExpressionDirective =
   | 'show'
   | 'text'
 
+/**
+ * Expression selection and complexity limits in Vue templates.
+ */
 export interface NoComplexTemplateExpressionOptions {
   /**
-   * Check mustache interpolation expressions. Defaults to true.
+   * Check mustache interpolation expressions.
+   * @default true
    */
   checkInterpolations?: boolean
   /**
@@ -18,19 +25,25 @@ export interface NoComplexTemplateExpressionOptions {
    */
   directives?: NoComplexTemplateExpressionDirective[]
   /**
-   * Skip expressions referencing v-for or slot variables. Defaults to false.
+   * Skip expressions referencing v-for or slot variables.
+   * @default false
    */
   ignoreScopeReferences?: boolean
   /**
-   * Maximum nested conditional expressions, including their tests. Defaults to 1.
+   * Maximum nested conditional expressions, including their tests.
+   * @default 1
    */
   maxConditionalDepth?: number
   /**
-   * Maximum total &&, ||, and ?? operators per expression. Defaults to 2.
+   * Maximum total &&, ||, and ?? operators per expression.
+   * @default 2
    */
   maxLogicalExpressions?: number
 }
 
+/**
+ * Diagnostic message IDs for `no-complex-template-expression`.
+ */
 export type NoComplexTemplateExpressionMessageId =
   | 'tooDeepConditional'
   | 'tooManyLogicalExpressions'

@@ -3,7 +3,8 @@
  */
 export interface NoReactiveComposableReturnOptions {
   /**
-   * Regular expression matching function binding names. Defaults to ^use[A-Z].
+   * Regular expression matching function binding names.
+   * @default '^use[A-Z]'
    */
   functionPattern?: string
   /**
@@ -12,4 +13,7 @@ export interface NoReactiveComposableReturnOptions {
   ignoreNames?: string[]
 }
 
+/**
+ * Diagnostic message IDs for `no-reactive-composable-return`.
+ */
 export type NoReactiveComposableReturnMessageId = 'unexpectedReactiveReturn'

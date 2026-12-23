@@ -1,6 +1,10 @@
+/**
+ * Injection key checks, string exceptions, and Vue API resolution.
+ */
 export interface RequireInjectionKeyOptions {
   /**
-   * Exact string keys allowed for third-party contracts. Defaults to [].
+   * Exact string keys allowed for third-party contracts.
+   * @default []
    */
   allowStrings?: string[]
   /**
@@ -18,6 +22,9 @@ export interface RequireInjectionKeyOptions {
   vueImportSources?: string[]
 }
 
+/**
+ * Diagnostic message IDs for `require-injection-key`.
+ */
 export type RequireInjectionKeyMessageId =
   | 'expectedInjectionKey'
   | 'unexpectedStringKey'

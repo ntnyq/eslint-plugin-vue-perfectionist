@@ -14,7 +14,8 @@ export type PaddingLineBetweenTagsBlankLine =
  */
 export type PaddingLineBetweenTagsEntry = {
   /**
-   * Blank-line policy for this pair. Defaults to 1.
+   * Blank-line policy for this pair.
+   * @default 1
    */
   blankLine?: PaddingLineBetweenTagsBlankLine
 } & (
@@ -23,7 +24,13 @@ export type PaddingLineBetweenTagsEntry = {
        * Concrete source tag name to match on both sides; '*' is not accepted.
        */
       tag: string
+      /**
+       * Only the ordered pair form accepts a separate next tag.
+       */
       next?: never
+      /**
+       * Only the ordered pair form accepts a separate previous tag.
+       */
       prev?: never
     }
   | {
@@ -35,14 +42,21 @@ export type PaddingLineBetweenTagsEntry = {
        * Previous source tag name, or '*' to match any tag.
        */
       prev: string
+      /**
+       * The ordered pair already specifies both tag names.
+       */
       tag?: never
     }
 )
 
+/**
+ * Blank-line requirements for adjacent template tags.
+ */
 export interface PaddingLineBetweenTagsOptions {
   /**
    * Check tag pairs across HTML comments, counting only blank lines outside
-   * comments. Defaults to false.
+   * comments.
+   * @default false
    */
   ignoreComments?: boolean
   /**
@@ -53,6 +67,9 @@ export interface PaddingLineBetweenTagsOptions {
   targets?: PaddingLineBetweenTagsEntry[]
 }
 
+/**
+ * Diagnostic message IDs for `padding-line-between-tags`.
+ */
 export type PaddingLineBetweenTagsMessageId =
   | 'expectedAtLeastOneBlankLine'
   | 'expectedBlankLines'

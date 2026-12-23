@@ -1,3 +1,6 @@
+/**
+ * A prohibited native HTML tag with an optional diagnostic hint.
+ */
 export interface RestrictedHtmlElement {
   /**
    * Exact lowercase native HTML name. Vue structure tags are not accepted.
@@ -9,6 +12,9 @@ export interface RestrictedHtmlElement {
   message?: string
 }
 
+/**
+ * Native HTML elements to report in templates.
+ */
 export interface NoRestrictedHtmlElementsOptions {
   /**
    * Native elements to disallow. Default: []; an empty array checks nothing.
@@ -17,4 +23,7 @@ export interface NoRestrictedHtmlElementsOptions {
   elements?: (string | RestrictedHtmlElement)[]
 }
 
+/**
+ * Diagnostic message IDs for `no-restricted-html-elements`.
+ */
 export type NoRestrictedHtmlElementsMessageId = 'restrictedHtmlElement'
