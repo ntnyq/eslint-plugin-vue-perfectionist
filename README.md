@@ -165,6 +165,7 @@ and automatic fix support, and individual rule pages for options and defaults.
 | [consistent-template-element-layout](https://vue-perfectionist.ntnyq.dev/rules/consistent-template-element-layout)             | Enforce consistent template element layouts.                         | 🟡      |
 | [no-complex-template-expression](https://vue-perfectionist.ntnyq.dev/rules/no-complex-template-expression)                     | Limit logical operators and conditional nesting in Vue templates.    | —       |
 | [no-complex-v-for-source](https://vue-perfectionist.ntnyq.dev/rules/no-complex-v-for-source)                                   | Disallow complex expressions in Vue v-for sources.                   | —       |
+| [no-restricted-components](https://vue-perfectionist.ntnyq.dev/rules/no-restricted-components)                                 | Disallow specified components in Vue templates.                      | —       |
 | [no-restricted-html-elements](https://vue-perfectionist.ntnyq.dev/rules/no-restricted-html-elements)                           | Disallow specified native HTML elements in Vue templates.            | —       |
 | [no-template-type-assertion](https://vue-perfectionist.ntnyq.dev/rules/no-template-type-assertion)                             | Disallow as type assertions in Vue templates.                        | —       |
 | [padding-line-between-tags](https://vue-perfectionist.ntnyq.dev/rules/padding-line-between-tags)                               | Enforce blank-line counts between consecutive template tags.         | ✅      |

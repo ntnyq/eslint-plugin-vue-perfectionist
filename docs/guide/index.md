@@ -129,6 +129,10 @@ For direct statements inside named composables, enable
 [sort-composable-body](/rules/sort-composable-body). It shares setup sorting
 preferences and applies conservative movement fixes independently of member sorting.
 
+Use [no-restricted-components](/rules/no-restricted-components) to disallow
+specific components and recommend replacements through `message`. For native
+HTML tags, use [no-restricted-html-elements](/rules/no-restricted-html-elements).
+
 Use [template-binding-object-newline](/rules/template-binding-object-newline)
 to expand nonempty objects and enclosing arrays in template bindings.
 Set `attributes` to limit checks to specific names.

@@ -114,6 +114,8 @@ pnpm exec eslint . --fix
 使用 [sort-composable-body](/zh/rules/sort-composable-body) 检查具名组合式函数体的
 直接语句。它沿用 setup 排序偏好，独立于成员排序应用保守的移动修复。
 
+使用 [no-restricted-components](/zh/rules/no-restricted-components) 禁用指定组件，并通过 `message` 推荐替代组件。禁用原生 HTML 元素请使用 [no-restricted-html-elements](/zh/rules/no-restricted-html-elements)。
+
 使用 [template-binding-object-newline](/zh/rules/template-binding-object-newline)
 将模板绑定中的非空对象及其外层数组展开为多行。可通过 `attributes` 限定属性名。
 

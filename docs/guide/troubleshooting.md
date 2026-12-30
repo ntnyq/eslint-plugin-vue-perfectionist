@@ -22,7 +22,8 @@ Check these conditions in order:
    excludes it. A config for `**/*.vue` does not enable checks in composable `.ts` files.
 2. **Parser:** `.vue` files use `vue-eslint-parser` as the outer parser. TypeScript
    scripts use `@typescript-eslint/parser` through `parserOptions.parser`.
-3. **Required options:** component contract rules need `targets`, and
+3. **Required options:** component contract rules need `targets`,
+   `no-restricted-components` needs `components`, and
    `no-restricted-html-elements` needs `elements`. Their empty defaults check nothing.
 4. **API recognition:** import Vue APIs explicitly, or opt into
    `settings['vue-perfectionist'].autoImport`. Declaring ESLint globals alone is

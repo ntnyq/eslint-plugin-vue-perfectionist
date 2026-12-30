@@ -100,8 +100,12 @@ function renderSummary(rule: RuleDocumentation, locale: 'en' | 'zh'): string {
       : 'No type services; inference requires Vue 3.5+ and Vue language tools 2.1+.'
   }
 
+  const optionNames: Record<string, string> = {
+    'no-restricted-components': 'components',
+    'no-restricted-html-elements': 'elements',
+  }
   const required = rule.requiresOptions
-    ? `\`${rule.name === 'no-restricted-html-elements' ? 'elements' : 'targets'}\``
+    ? `\`${optionNames[rule.name] ?? 'targets'}\``
     : isChinese
       ? '无；启用后即使用默认选项。'
       : 'None; enabling the rule uses its defaults.'

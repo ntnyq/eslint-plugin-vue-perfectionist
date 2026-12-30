@@ -64,7 +64,7 @@ it.each([
 )
 
 describe('individual rules through the public namespace', () => {
-  it('checks exact native HTML names through an aliased plugin without fixes', () => {
+  it('checks native HTML and component names independently through an aliased plugin without fixes', () => {
     const linter = new Linter()
     const source = '<template><button /><Button /><input /></template>'
     const configuration: Linter.Config = {
@@ -72,6 +72,7 @@ describe('individual rules through the public namespace', () => {
       languageOptions: vueLanguageOptions,
       plugins: { vp: plugin },
       rules: {
+        'vp/no-restricted-components': ['error', { components: ['Button'] }],
         'vp/no-restricted-html-elements': [
           'error',
           {
@@ -87,10 +88,12 @@ describe('individual rules through the public namespace', () => {
 
     expect(result.messages.map(message => message.message)).toEqual([
       'Native HTML element <button> is not allowed.',
+      'Component <Button> is not allowed.',
       'Native HTML element <input> is not allowed. Use <AppInput> instead.',
     ])
     expect(result.messages.map(message => message.ruleId)).toEqual([
       'vp/no-restricted-html-elements',
+      'vp/no-restricted-components',
       'vp/no-restricted-html-elements',
     ])
     expect(result.fixed).toBe(false)

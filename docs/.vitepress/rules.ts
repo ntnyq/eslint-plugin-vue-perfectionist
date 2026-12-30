@@ -541,6 +541,22 @@ export const RULE_DOCS: RuleDocumentation[] = [
     typeInformation: false,
   },
   {
+    name: 'no-restricted-components',
+    group: 'template-conventions',
+    description: {
+      en: 'Disallow specified components in Vue templates.',
+      zh: '禁止在 Vue 模板中使用指定的组件。',
+    },
+    scope: 'Template',
+    fix: '—',
+    defaults: {
+      en: 'No checks until a components list is configured.',
+      zh: '配置 components 列表后才执行检查。',
+    },
+    requiresOptions: true,
+    typeInformation: false,
+  },
+  {
     name: 'no-restricted-html-elements',
     group: 'template-conventions',
     description: {

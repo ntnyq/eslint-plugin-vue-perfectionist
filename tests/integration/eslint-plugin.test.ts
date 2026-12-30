@@ -25,6 +25,7 @@ describe('plugin contract', () => {
       'no-complex-v-for-source',
       'no-reactive-composable-return',
       'no-restricted-component-props',
+      'no-restricted-components',
       'no-restricted-html-elements',
       'no-template-type-assertion',
       'no-watcher-cleanup-after-await',

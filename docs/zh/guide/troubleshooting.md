@@ -19,7 +19,7 @@ pnpm exec eslint src/App.vue
 
 1. **文件匹配**：配置中的 `files` 匹配该文件，且文件未被忽略。`**/*.vue` 配置不会启用组合式函数 `.ts` 文件的检查。
 2. **解析器**：`.vue` 文件以 `vue-eslint-parser` 为外层解析器；TypeScript 脚本通过 `parserOptions.parser` 使用 `@typescript-eslint/parser`。
-3. **必需选项**：组件约定规则需要 `targets`，`no-restricted-html-elements` 需要 `elements`。默认空列表不执行检查。
+3. **必需选项**：组件约定规则需要 `targets`，`no-restricted-components` 需要 `components`，`no-restricted-html-elements` 需要 `elements`。默认空列表不执行检查。
 4. **API 识别**：显式导入 Vue API，或启用 `settings['vue-perfectionist'].autoImport`。仅声明 ESLint 全局变量不够。局部遮蔽和不支持的导入形式也可能阻止匹配。
 5. **规则范围**：仅检查 setup 的规则需要 `<script setup>`，模板规则需要 Vue 模板。其他限制见各规则的速览和范围章节。
 

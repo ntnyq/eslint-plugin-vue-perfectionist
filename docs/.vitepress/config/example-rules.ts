@@ -45,6 +45,15 @@ export const EXAMPLE_RULES: Record<string, Linter.RuleEntry> = {
     'error',
     { targets: [{ components: ['ElForm'], props: ['status-icon'] }] },
   ],
+  'vue-perfectionist/no-restricted-components': [
+    'error',
+    {
+      components: [
+        'LegacyInput',
+        { name: 'ElButton', message: 'Use <AppButton> instead.' },
+      ],
+    },
+  ],
   'vue-perfectionist/no-restricted-html-elements': [
     'error',
     {
