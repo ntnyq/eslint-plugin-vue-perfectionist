@@ -246,7 +246,7 @@ export default defineConfig([
 - 匹配模板标签名：`AppDialog` 与 `app-dialog` 等价，`appdialog` 和未配置导入别名不匹配。不解析导入，不使用正则、glob 或跨文件分析。
 - 插槽名保留精确大小写及写法，`Header`、`header`、`itemName`、`item-name` 不同。`#item.name` 等静态名中的点属于名称。
 - 跳过原生 HTML/SVG/MathML 和 `v-pre` 子树。不解析编译器自定义元素设置，显式配置的自定义标签仍检查。
-- 跳过动态组件，包括 `<component is="AppDialog">` 和 `<component :is="'AppDialog'">`。不检查独立 JS/TS、JSX 或渲染函数。
+- 原生标签上的静态属性 `is="vue:AppButton"` 指定组件 `AppButton`。跳过动态组件，包括 `<component is="AppDialog">` 和 `<component :is="'AppDialog'">`。不检查独立 JS/TS、JSX 或渲染函数。
 - 跳过 `<slot>` 出口，不检查组件 `defineSlots` 或后备内容。组件定义中的默认内容不满足调用方必须提供的要求。
 - 重复插槽、错误 `v-slot` 位置及无效模板交由 Vue 语法规则。
 

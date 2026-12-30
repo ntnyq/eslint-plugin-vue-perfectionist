@@ -199,6 +199,12 @@ await run<RequireComponentSlotsOptions, RequireComponentSlotsMessageId>({
     { code: 'const value = <AppDialog />', filename: 'test.tsx', options },
   ],
   invalid: [
+    {
+      code: sfc('<button is="vue:AppButton" />'),
+      options: defaultOptions,
+      errors: ['missingSlot'],
+      output: null,
+    },
     ...argumentlessSlotCases.map(({ code, description, slot }) => ({
       description: `does not accept a literal name from ${description}`,
       code,

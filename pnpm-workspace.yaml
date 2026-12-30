@@ -4,7 +4,7 @@ packages:
 
 overrides:
   # GHSA-238p-pmpm-9mq7, through Markdown linting's math renderer.
-  katex@>=0.11.0 <0.18.2: ^0.19.1
+  katex@>=0.11.0 <0.18.2: ^0.19.5
 
 allowBuilds:
   unrs-resolver: true

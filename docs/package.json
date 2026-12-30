@@ -8,22 +8,22 @@
     "dev": "vitepress dev ."
   },
   "dependencies": {
-    "@shikijs/magic-move": "^4.7.0",
+    "@shikijs/magic-move": "^4.8.3",
     "@vueuse/core": "^15.1.0",
-    "shiki": "^4.7.0",
+    "shiki": "^4.8.3",
     "vue": "^3.5.48"
   },
   "devDependencies": {
     "@iconify-json/ri": "^1.2.10",
-    "@shikijs/transformers": "^4.7.0",
-    "@shikijs/vitepress-twoslash": "^4.7.0",
+    "@shikijs/transformers": "^4.8.3",
+    "@shikijs/vitepress-twoslash": "^4.8.3",
     "@types/markdown-it-container": "^4.0.1",
     "markdown-it-container": "^4.0.0",
     "twoslash": "^0.3.10",
     "twoslash-eslint": "^0.3.10",
-    "unocss": "^66.14.0",
+    "unocss": "^66.15.0",
     "unplugin-vue-components": "^32.1.0",
-    "vite": "^8.4.5",
+    "vite": "^8.4.6",
     "vitepress": "^2.0.0-alpha.21",
     "vitepress-plugin-group-icons": "^1.8.2"
   }

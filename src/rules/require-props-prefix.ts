@@ -256,6 +256,7 @@ export const requirePropsPrefix = createRule<
           options.autofix &&
           prefix &&
           !shadowed &&
+          !TEMPLATE_GLOBALS.has(id.name) &&
           reference.mode === 'r' &&
           !isUnsafeReference(id) &&
           (!attribute?.directive || attribute.key.name.name !== 'model') &&

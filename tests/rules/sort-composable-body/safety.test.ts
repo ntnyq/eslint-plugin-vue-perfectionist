@@ -81,6 +81,12 @@ await run<SortComposableBodyOptions, SortComposableBodyMessageId>({
     },
   ],
   invalid: [
+    ...['<number>foo()', '<T>(x: T) => x'].map(next => ({
+      description: `preserves the statement boundary before ${next}`,
+      code: body(`const x = 1\ninterface T {}\n${next}`),
+      errors: ['unsafeReorder' as const],
+      output: null,
+    })),
     ...[
       '// body explanation',
       '/* body explanation */',

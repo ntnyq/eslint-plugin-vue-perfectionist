@@ -114,7 +114,7 @@ export default defineConfig([
 
 ## 适用范围 {#scope}
 
-规则检查 Vue 单文件组件的模板。组件名 `ElForm` 与 `el-form` 等价，prop 名 `statusIcon` 与 `status-icon` 等价。规则跳过原生元素、`v-pre` 子树和名称无法确定的动态组件，支持 `<component is="ElForm">` 等静态选择器。
+规则检查 Vue 单文件组件的模板。组件名 `ElForm` 与 `el-form` 等价，prop 名 `statusIcon` 与 `status-icon` 等价。规则跳过原生元素、`v-pre` 子树和名称无法确定的动态组件，支持 `<div is="vue:ElForm">`、`<component is="ElForm">` 等静态选择器。
 
 规则与 [require-component-props](./require-component-props.md#scope) 共用绑定分析逻辑和保留名称限制，识别静态属性、具名绑定、对象字面量、键名已知的嵌套展开以及 `v-model` 传入的 prop。使用 `.prop` 或 `.attr` 修饰符时，规则将该 prop 视为存在性未知。
 

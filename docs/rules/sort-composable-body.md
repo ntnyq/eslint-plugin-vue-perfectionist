@@ -281,7 +281,7 @@ Movement requires a contiguous replacement containing only independent type or
 interface declarations, primitive constants, and ordinary function declarations.
 Function-valued variables, destructuring, runtime calls, property reads,
 classes, and enums do not gain movement fixes. Comments, directives, ambiguous
-separators, and automatic semicolon insertion can prevent an otherwise safe fix.
+separators, and automatic semicolon insertion can prevent an otherwise safe fix. This includes moves immediately before a TypeScript assertion such as `<number>foo()` or a generic arrow function starting with `<`.
 Comments on the function body opening-brace line remain fixed; documentation
 attached to a declaration can move with that declaration.
 

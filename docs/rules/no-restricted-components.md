@@ -120,6 +120,12 @@ hint.
 
 ## Scope
 
+- A static `is="vue:AppButton"` on a tag such as `<button>` selects
+  `AppButton`. On `<component>` and `<Component>`, Vue uses the literal
+  string as written, including any `vue:` prefix.
+- Component selectors require lowercase `is` or a static `:is` argument.
+  Modifiers such as `.camel` and `.prop` preserve the selector. An uppercase
+  `IS` attribute or a computed argument such as `:['is']` is an ordinary prop.
 - Checks Vue template tags and static strings such as `<component is="ElButton" />`
   and `<Component :is="'el-button'" />`. Runtime expressions such as `:is="active"`
   are skipped.

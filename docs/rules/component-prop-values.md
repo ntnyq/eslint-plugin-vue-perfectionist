@@ -282,7 +282,7 @@ Combine the two rules for required props with strict value checking.
   scripts, setup scripts, dual scripts, or no script. Standalone JS/TS, JSX, and
   render functions are outside the scope.
 - Native HTML/SVG/MathML tags and `v-pre` subtrees are skipped. Static dynamic
-  component identities such as `<component is="AppStepCounter">` and
+  component identities such as `<div is="vue:AppStepCounter">`, `<component is="AppStepCounter">` and
   `<component :is="'AppStepCounter'">` are recognized; variable identities are skipped.
 - Lowercase `<slot>` outlets are skipped even when `Slot` is configured.
   Capitalized `<Slot>` components and components in slot fallback content are

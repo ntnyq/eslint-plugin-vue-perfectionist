@@ -170,6 +170,8 @@ await run<RequireComponentPropsOptions, RequireComponentPropsMessageId>({
     },
     ...[
       '<app-counter />',
+      '<div is="vue:AppCounter" />',
+      `<component :is.camel="'AppCounter'" />`,
       '<component is="AppCounter" />',
       '<component :is="\'AppCounter\'" />',
       '<AppCounter v-bind="{ other: 1 }" />',

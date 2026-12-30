@@ -1,5 +1,6 @@
 import { createRuleTester } from 'eslint-vitest-rule-tester'
 import { expect, it } from 'vitest'
+import { compileTemplate } from 'vue/compiler-sfc'
 import { noRestrictedComponents } from '../../src/rules/no-restricted-components.ts'
 import { run, vueLanguageOptions } from '../helpers/rule-tester.ts'
 import type {
@@ -22,6 +23,17 @@ await run<NoRestrictedComponentsOptions, NoRestrictedComponentsMessageId>({
     }
   },
   valid: [
+    {
+      code: `<template>
+        <component IS="ElButton" />
+        <component :['is']="'ElButton'" />
+        <div is="ElButton" />
+        <div :is="'vue:ElButton'" />
+        <div v-pre is="vue:ElButton" />
+        <component is="vue:ElButton" />
+      </template>`,
+      options: { components: ['ElButton'] },
+    },
     { code: '<template><ElButton /></template>' },
     { code: '<template><ElButton /></template>', options: { components: [] } },
     {
@@ -47,6 +59,31 @@ await run<NoRestrictedComponentsOptions, NoRestrictedComponentsMessageId>({
     })),
   ],
   invalid: [
+    ...[
+      '<div is="vue:ElButton" />',
+      '<tr is="vue:el-button" />',
+      '<Widget is="vue:ElButton" />',
+      `<Component :is.camel="'ElButton'" />`,
+      `<component :is.prop="'ElButton'" />`,
+      `<component :is.attr="'ElButton'" />`,
+    ].map(tag => ({
+      code: `<template>${tag}</template>`,
+      options: { components: ['ElButton'] },
+      errors: ['restrictedComponent' as const],
+      output: null,
+      after() {
+        const { code, errors } = compileTemplate({
+          source: tag,
+          filename: 'Test.vue',
+          id: 'component-identity',
+        })
+
+        expect(errors).toEqual([])
+        expect(code).toMatch(
+          /_resolve(?:Dynamic)?Component\(["'](?:ElButton|el-button)["']\)/u,
+        )
+      },
+    })),
     {
       description:
         'reports each opening name once and appends the configured hint',

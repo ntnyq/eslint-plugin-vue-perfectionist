@@ -171,6 +171,12 @@ Type: `'report' | 'ignore'`. Default: `'report'`.
 - Prop names use Vue-style camelization: `pageSize` and `page-size` match; `pagesize` and `page_size` do not.
 - Skips native HTML, SVG, and MathML tags and `v-pre` subtrees. Custom-element compiler settings are not resolved; a custom tag explicitly listed in `targets` is checked.
 - Skips lowercase `<slot>` outlets even when `Slot` is configured. Capitalized `<Slot>` components and components in slot fallback content are still checked.
+- A static `is="vue:AppButton"` on a tag such as `<button>` selects
+  `AppButton`. On `<component>` and `<Component>`, Vue uses the literal
+  string as written, including any `vue:` prefix.
+- Component selectors require lowercase `is` or a static `:is` argument.
+  Modifiers such as `.camel` and `.prop` preserve the selector. An uppercase
+  `IS` attribute or a computed argument such as `:['is']` is an ordinary prop.
 - Supports `<component is="AppCounter">` and `<component :is="'AppCounter'">`. A dynamic component identity such as `:is="current"` is skipped. The `is` selector must be explicit, not supplied through an object binding.
 - Recognizes static attributes, `v-bind:prop`, same-name `:prop`, object literal bindings, static computed string keys, and nested object literal spreads. Unknown spreads, computed names, and getter side effects make the affected presence uncertain. Methods, setters, and a sole getter with a known key still provide their keys.
 - Recognizes default `v-model` as `modelValue` and named `v-model:count` as `count`. With modifiers, also recognizes the generated `modelModifiers` or `<argument>Modifiers` prop. Update listeners are not inferred.

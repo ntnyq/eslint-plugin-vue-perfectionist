@@ -114,7 +114,7 @@ The default `"ignore"` skips uncertain keys such as `v-bind="attrs"` and `:[key]
 
 ## Scope
 
-The rule checks Vue SFC templates. It matches `ElForm` and `el-form`, as well as `statusIcon` and `status-icon`. It skips native elements, `v-pre` subtrees and unresolved dynamic components. Static selectors such as `<component is="ElForm">` are supported.
+The rule checks Vue SFC templates. It matches `ElForm` and `el-form`, as well as `statusIcon` and `status-icon`. It skips native elements, `v-pre` subtrees and unresolved dynamic components. Static selectors such as `<div is="vue:ElForm">` and `<component is="ElForm">` are supported.
 
 The rule shares [require-component-props](./require-component-props.md#scope) binding analysis and reserved-name restrictions. It recognizes static attributes, named bindings, object literals, nested spreads with known keys and `v-model` props. The `.prop` and `.attr` modifiers make presence uncertain.
 

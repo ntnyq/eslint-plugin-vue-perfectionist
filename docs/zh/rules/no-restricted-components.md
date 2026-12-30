@@ -112,6 +112,8 @@ interface RestrictedComponent {
 
 ## 适用范围
 
+- 在 `<button>` 等标签上，静态属性 `is="vue:AppButton"` 指定组件 `AppButton`。在 `<component>` 和 `<Component>` 上，Vue 使用完整字符串，保留 `vue:` 前缀。
+- 组件选择器要求小写的 `is` 或静态参数 `:is`。`.camel`、`.prop` 等修饰符不影响组件识别。大写属性 `IS` 和计算参数 `:['is']` 按普通 prop 处理。
 - 检查 Vue 模板中的组件标签，以及 `<component is="ElButton" />` 和 `<Component :is="'el-button'" />` 等静态字符串。跳过 `:is="active"` 等运行时表达式。
 - 按模板中的名称匹配，不追踪导入来源和别名。跳过原生标签、插槽出口、`v-pre` 子树、JSX 和渲染函数。禁用原生 HTML 元素请使用 [no-restricted-html-elements](./no-restricted-html-elements)。
 - 替换组件可能改变属性、事件和插槽的行为。规则仅提供诊断文本，不提供自动修复或编辑器快速修复建议。

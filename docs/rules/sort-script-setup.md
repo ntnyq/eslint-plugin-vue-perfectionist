@@ -303,7 +303,7 @@ For recognized Vue calls, dependency analysis follows inline and locally declare
 
 Movement fixes are limited to contiguous, proven-safe fragments of independent type/interface declarations, primitive constant declarations, and ordinary function declarations. Runtime calls, compiler macros, destructuring, property reads, class/enum initialization, and other uncertain moves produce an `unsafeReorder` diagnostic without a fix or suggestion. In particular, recognizing `ref`, `watchEffect`, a lifecycle hook, or a composable never grants permission to move it automatically.
 
-Safe fixes preserve original statement text, attached comments, and line endings. Potential automatic-semicolon-insertion hazards suppress movement fixes. Whitespace fixes do not rewrite statement interiors or script tag padding.
+Safe fixes preserve original statement text, attached comments, and line endings. Potential automatic-semicolon-insertion hazards suppress movement fixes. This includes moves immediately before a TypeScript assertion such as `<number>foo()` or a generic arrow function starting with `<`. Whitespace fixes do not rewrite statement interiors or script tag padding.
 
 Each whitespace replacement is limited to 65,536 characters, including line endings and preserved indentation. Larger configured newline counts still produce diagnostics but do not generate an automatic fix.
 

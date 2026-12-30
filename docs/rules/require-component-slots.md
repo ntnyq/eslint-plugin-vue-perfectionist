@@ -246,7 +246,7 @@ Type: `'report' | 'ignore'`. Default: `'report'`.
 - Matches template tag names: `AppDialog` and `app-dialog` are equivalent. `appdialog` and unconfigured import aliases do not match. No import resolution, regular expressions, glob patterns, or cross-file analysis is performed.
 - Slot names retain their exact case and spelling: `Header`, `header`, `itemName`, and `item-name` are distinct. Dots in static names, such as `#item.name`, are part of the slot name.
 - Skips native HTML, SVG, and MathML tags and `v-pre` subtrees. Explicitly configured custom tags are checked without resolving compiler custom-element settings.
-- Skips dynamic components, including `<component is="AppDialog">` and `<component :is="'AppDialog'">`. Standalone JavaScript, TypeScript, JSX, and render functions are outside the rule's scope.
+- A static `is="vue:AppButton"` on a native tag selects `AppButton`. Skips dynamic components, including `<component is="AppDialog">` and `<component :is="'AppDialog'">`. Standalone JavaScript, TypeScript, JSX, and render functions are outside the rule's scope.
 - Skips `<slot>` outlets and does not inspect a component's `defineSlots` or fallback content. Defaults in the component definition do not satisfy a caller-side requirement.
 - Duplicate slots, invalid `v-slot` placements, and malformed templates remain the responsibility of Vue syntax rules.
 

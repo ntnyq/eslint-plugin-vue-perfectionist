@@ -221,6 +221,12 @@ await runSortScriptSetup({
     },
   ],
   invalid: [
+    ...['<number>foo()', '<T>(x: T) => x'].map(next => ({
+      description: `preserves the statement boundary before ${next}`,
+      code: `<script setup lang="ts">\nconst x = 1\ninterface T {}\n${next}\n</script>`,
+      errors: ['unsafeReorder' as const],
+      output: null,
+    })),
     ...['g', 'y', 'gy'].map(flags => ({
       description: `keeps repeated comment partitions with cached ${flags} patterns`,
       code: '<script setup>\n// region\nconst z = 1\nconst a = 2\n// region\nconst y = 1\nconst b = 2\n</script>',

@@ -84,7 +84,8 @@ function createReplacement(
 
   const next = sourceCode.getTokenAfter(last.node)
 
-  if (next && /^[([/`+\-]/u.test(next.value)) {
+  // A type assertion or generic arrow can become a comparison after a move.
+  if (next && (next.value === '<' || /^[([/`+\-]/u.test(next.value))) {
     return undefined
   }
 

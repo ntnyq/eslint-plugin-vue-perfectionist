@@ -243,7 +243,7 @@ PascalCase 和 kebab-case 等价。规范化组件名在全部目标间必须唯
 
 - 检查 SFC 模板，包括纯模板、普通脚本、setup 及双脚本。跳过原生标签及 `v-pre` 子树，不检查独立脚本、渲染函数和 TSX。
 - 跳过小写 `<slot>` 出口，即使配置 `Slot`。大写 `<Slot>` 及插槽后备内容中的组件仍检查。
-- 显式匹配组件写法，不解析导入或别名。通过共享匹配器支持 `<component is="ElTableColumn">` 和 `<component :is="'ElTableColumn'">`，跳过未解析动态身份。
+- 显式匹配组件写法，不解析导入或别名。通过共享匹配器支持 `<div is="vue:ElTableColumn">`、`<component is="ElTableColumn">` 和 `<component :is="'ElTableColumn'">`，跳过未解析动态身份。
 - 即使 prop 可推断泛型或脚本绑定已特化组件，仍要求显式注释。仅配置需要此规范的组件名。
 - 当前组件的 `<script setup generic="T">`、`generic` 属性及 `:generic` 绑定不满足要求。
 - 不验证组件实际支持泛型，语言特性见 [Vue 泛型组件文档](https://vuejs.org/api/sfc-script-setup.html#generics)。

@@ -78,6 +78,20 @@ await run<RequirePropsPrefixOptions, RequirePropsPrefixMessageId>({
   rule: requirePropsPrefix,
   valid: [],
   invalid: [
+    {
+      description: 'preserves template globals that share names with props',
+      code: `<script setup>const props = defineProps(['title', 'items', 'console', 'Infinity', 'parseInt', 'undefined'])</script>
+<template>{{ typeof console.log }} {{ Infinity + 1 }} {{ typeof parseInt }} {{ undefined ?? 42 }}</template>`,
+      options: { autofix: true },
+      errors: Array.from({ length: 4 }, () => 'requirePropsPrefix' as const),
+      output: null,
+      async after(result: Linter.FixReport) {
+        expect(await renderSfc(result.output, false)).toEqual({
+          html: 'function Infinity function 42',
+          warnings: [],
+        })
+      },
+    },
     ...['Math', 'undefined', 'console', 'Symbol'].map(name => {
       const code = `<script setup lang="ts">const ${name} = defineProps<{ title: string; items: string[] }>()</script><template>{{ title }}</template>`
 

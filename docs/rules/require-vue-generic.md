@@ -299,7 +299,7 @@ partial matches from different conditions. With no exemption conditions,
 - Skips lowercase `<slot>` outlets even when `Slot` is configured. Capitalized
   `<Slot>` components and components in slot fallback content are still checked.
 - Matches explicit component spellings without resolving imports or aliases.
-  Supports static `<component is="ElTableColumn">` and
+  Supports static `<div is="vue:ElTableColumn">`, `<component is="ElTableColumn">`, and
   `<component :is="'ElTableColumn'">` selectors through the shared component
   matcher. Unresolved dynamic component identities are skipped.
 - Requires an explicit comment even if props could infer the generic or a

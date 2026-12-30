@@ -235,7 +235,7 @@ export default defineConfig([
 ## 适用范围 {#scope}
 
 - 检查 Vue SFC 模板，支持 JavaScript、TypeScript、普通脚本、setup 脚本、双脚本及无脚本文件。不检查独立 JS/TS、JSX 或渲染函数。
-- 跳过原生 HTML/SVG/MathML 标签及 `v-pre` 子树。识别 `<component is="AppStepCounter">` 和 `<component :is="'AppStepCounter'">` 等静态动态组件，跳过变量身份。
+- 跳过原生 HTML/SVG/MathML 标签及 `v-pre` 子树。识别 `<div is="vue:AppStepCounter">`、`<component is="AppStepCounter">` 和 `<component :is="'AppStepCounter'">` 等静态动态组件，跳过变量身份。
 - 即使配置 `Slot`，也跳过小写 `<slot>` 出口；大写 `<Slot>` 组件及插槽后备内容中的组件仍会检查。
 - 支持静态属性、具名 `v-bind`、已知键的内联对象展开、静态计算参数及 `v-model`。默认 `v-model` 提供 `modelValue`，修饰符不表示值已转换。修饰符还会生成对象类型的 `modelModifiers` 或 `<参数名>Modifiers` prop，遵循显式绑定的去重和合并顺序。
 - 未知展开、计算键、`v-bind` 的 `.prop`/`.attr` 或同一规范化 prop 的混合原始写法会使相关值无法确定。原始键遵循 Vue 的去重和合并顺序，不执行 getter。不能将保留属性或事件监听器名称配置为 prop 约定。
