@@ -152,20 +152,21 @@ pnpm exec eslint . --fix
 
 ### 模板规范
 
-| 规则                                                                                                                              | 描述                                                    | 自动修复 |
-| --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | -------- |
-| [consistent-template-element-layout](https://vue-perfectionist.ntnyq.dev/zh/rules/consistent-template-element-layout)             | 强制模板元素使用一致的布局。                            | 🟡       |
-| [no-complex-template-expression](https://vue-perfectionist.ntnyq.dev/zh/rules/no-complex-template-expression)                     | 限制 Vue 模板中逻辑运算符的数量和条件表达式的嵌套层数。 | —        |
-| [no-complex-v-for-source](https://vue-perfectionist.ntnyq.dev/zh/rules/no-complex-v-for-source)                                   | 禁止在 Vue v-for 数据源中使用复杂表达式。               | —        |
-| [no-restricted-components](https://vue-perfectionist.ntnyq.dev/zh/rules/no-restricted-components)                                 | 禁止在 Vue 模板中使用指定的组件。                       | —        |
-| [no-restricted-html-elements](https://vue-perfectionist.ntnyq.dev/zh/rules/no-restricted-html-elements)                           | 禁止在 Vue 模板中使用指定的原生 HTML 元素。             | —        |
-| [no-template-type-assertion](https://vue-perfectionist.ntnyq.dev/zh/rules/no-template-type-assertion)                             | 禁止在 Vue 模板中使用 as 类型断言。                     | —        |
-| [padding-line-between-tags](https://vue-perfectionist.ntnyq.dev/zh/rules/padding-line-between-tags)                               | 强制相邻模板标签之间使用指定数量的空行。                | ✅       |
-| [prefer-explicit-component](https://vue-perfectionist.ntnyq.dev/zh/rules/prefer-explicit-component)                               | 当 is 为复杂表达式或静态名称时，优先使用显式组件标签。  | —        |
-| [prefer-simple-event-handler](https://vue-perfectionist.ntnyq.dev/zh/rules/prefer-simple-event-handler)                           | 要求具名模板事件处理器使用简单表达式。                  | —        |
-| [prefer-template-literal-in-interpolation](https://vue-perfectionist.ntnyq.dev/zh/rules/prefer-template-literal-in-interpolation) | 优先使用单个模板字面量表示混合的文本与插值。            | ✅       |
-| [require-props-prefix](https://vue-perfectionist.ntnyq.dev/zh/rules/require-props-prefix)                                         | 要求在 Vue 模板中显式使用 props 对象前缀。              | 🟡       |
-| [template-binding-object-newline](https://vue-perfectionist.ntnyq.dev/zh/rules/template-binding-object-newline)                   | 要求 Vue 模板绑定中的对象字面量使用多行格式。           | 🟡       |
+| 规则                                                                                                                              | 描述                                                              | 自动修复 |
+| --------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | -------- |
+| [consistent-template-element-layout](https://vue-perfectionist.ntnyq.dev/zh/rules/consistent-template-element-layout)             | 强制模板元素使用一致的布局。                                      | 🟡       |
+| [no-complex-template-expression](https://vue-perfectionist.ntnyq.dev/zh/rules/no-complex-template-expression)                     | 限制 Vue 模板中逻辑运算符的数量和条件表达式的嵌套层数。           | —        |
+| [no-complex-v-for-source](https://vue-perfectionist.ntnyq.dev/zh/rules/no-complex-v-for-source)                                   | 禁止在 Vue v-for 数据源中使用复杂表达式。                         | —        |
+| [no-duplicate-v-if-keys](https://vue-perfectionist.ntnyq.dev/zh/rules/no-duplicate-v-if-keys)                                     | 禁止在同一条件链的 v-if、v-else-if 和 v-else 分支中重复使用 key。 | —        |
+| [no-restricted-components](https://vue-perfectionist.ntnyq.dev/zh/rules/no-restricted-components)                                 | 禁止在 Vue 模板中使用指定的组件。                                 | —        |
+| [no-restricted-html-elements](https://vue-perfectionist.ntnyq.dev/zh/rules/no-restricted-html-elements)                           | 禁止在 Vue 模板中使用指定的原生 HTML 元素。                       | —        |
+| [no-template-type-assertion](https://vue-perfectionist.ntnyq.dev/zh/rules/no-template-type-assertion)                             | 禁止在 Vue 模板中使用 as 类型断言。                               | —        |
+| [padding-line-between-tags](https://vue-perfectionist.ntnyq.dev/zh/rules/padding-line-between-tags)                               | 强制相邻模板标签之间使用指定数量的空行。                          | ✅       |
+| [prefer-explicit-component](https://vue-perfectionist.ntnyq.dev/zh/rules/prefer-explicit-component)                               | 当 is 为复杂表达式或静态名称时，优先使用显式组件标签。            | —        |
+| [prefer-simple-event-handler](https://vue-perfectionist.ntnyq.dev/zh/rules/prefer-simple-event-handler)                           | 要求具名模板事件处理器使用简单表达式。                            | —        |
+| [prefer-template-literal-in-interpolation](https://vue-perfectionist.ntnyq.dev/zh/rules/prefer-template-literal-in-interpolation) | 优先使用单个模板字面量表示混合的文本与插值。                      | ✅       |
+| [require-props-prefix](https://vue-perfectionist.ntnyq.dev/zh/rules/require-props-prefix)                                         | 要求在 Vue 模板中显式使用 props 对象前缀。                        | 🟡       |
+| [template-binding-object-newline](https://vue-perfectionist.ntnyq.dev/zh/rules/template-binding-object-newline)                   | 要求 Vue 模板绑定中的对象字面量使用多行格式。                     | 🟡       |
 
 ### 语句排序
 

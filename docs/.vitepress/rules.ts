@@ -541,6 +541,22 @@ export const RULE_DOCS: RuleDocumentation[] = [
     typeInformation: false,
   },
   {
+    name: 'no-duplicate-v-if-keys',
+    group: 'template-conventions',
+    description: {
+      en: 'Disallow duplicate keys across v-if, v-else-if and v-else branches.',
+      zh: '禁止在同一条件链的 v-if、v-else-if 和 v-else 分支中重复使用 key。',
+    },
+    scope: 'Template',
+    fix: '—',
+    defaults: {
+      en: 'Compare static values and dynamic expressions within each conditional chain.',
+      zh: '在每条条件链内比较静态值和动态表达式。',
+    },
+    requiresOptions: false,
+    typeInformation: false,
+  },
+  {
     name: 'no-restricted-components',
     group: 'template-conventions',
     description: {

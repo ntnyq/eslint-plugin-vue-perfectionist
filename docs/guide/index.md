@@ -129,6 +129,9 @@ For direct statements inside named composables, enable
 [sort-composable-body](/rules/sort-composable-body). It shares setup sorting
 preferences and applies conservative movement fixes independently of member sorting.
 
+Use [no-duplicate-v-if-keys](/rules/no-duplicate-v-if-keys) to detect repeated
+keys across branches of the same conditional chain.
+
 Use [no-restricted-components](/rules/no-restricted-components) to disallow
 specific components and recommend replacements through `message`. For native
 HTML tags, use [no-restricted-html-elements](/rules/no-restricted-html-elements).

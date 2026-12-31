@@ -98,6 +98,7 @@ also report problems that require manual changes. See
 | [consistent-template-element-layout](./consistent-template-element-layout.md)             | Enforce consistent template element layouts.                         | Template | Opt-in          |
 | [no-complex-template-expression](./no-complex-template-expression.md)                     | Limit logical operators and conditional nesting in Vue templates.    | Template | —               |
 | [no-complex-v-for-source](./no-complex-v-for-source.md)                                   | Disallow complex expressions in Vue v-for sources.                   | Template | —               |
+| [no-duplicate-v-if-keys](./no-duplicate-v-if-keys.md)                                     | Disallow duplicate keys across v-if, v-else-if and v-else branches.  | Template | —               |
 | [no-restricted-components](./no-restricted-components.md)                                 | Disallow specified components in Vue templates.                      | Template | —               |
 | [no-restricted-html-elements](./no-restricted-html-elements.md)                           | Disallow specified native HTML elements in Vue templates.            | Template | —               |
 | [no-template-type-assertion](./no-template-type-assertion.md)                             | Disallow as type assertions in Vue templates.                        | Template | —               |
